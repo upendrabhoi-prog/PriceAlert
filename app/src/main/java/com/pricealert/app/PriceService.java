@@ -103,7 +103,7 @@ public class PriceService extends Service {
         long pollMs = store.pollMs();
         try { Sheets.maybeSync(this); } catch (Exception ignored) { }
 
-        if (!marketOnly || Market.isOpen(now)) {
+        if (Market.isOpen(now)) {
             wakeLock.acquire(Math.max(120_000L, pollMs * 3));
             try {
                 Checker.Result r = Checker.run(this, true);
