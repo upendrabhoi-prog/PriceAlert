@@ -240,29 +240,6 @@ nav.bot button.on{color:var(--acc);font-weight:600}
 .wtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:8px 0 12px}
 .wtabs button{height:40px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-weight:700;font-size:13px}
 .wtabs button.on{background:var(--acc);color:#0A0F1C}
-.chov{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;display:none;padding-bottom:20px}
-.chov.on{display:block}
-.chov .ctop{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:10px;padding:14px 14px 6px}
-.chov .cbk{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:22px;line-height:1;flex-shrink:0}
-.chov .cnm{flex:1;min-width:0}.chov .cnm b{font-size:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chov .cnm small{color:var(--mut);font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chov .cty{display:flex;gap:4px}.chov .cty button{border:0;font-size:11.5px;font-weight:700;padding:6px 9px;border-radius:8px;background:var(--card);color:var(--mut)}
-.chov .cty button.on{background:#38BDF8;color:#0A0F1C}
-.chov .cpx{padding:2px 16px 8px}.chov .cpx .v{font-family:var(--mono);font-size:28px;font-weight:800}
-.chov .cpx .c{font-family:var(--mono);font-size:13px;font-weight:700}
-.chov .crg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:0 12px 8px}
-.chov .crg button{border:0;font-size:12px;font-weight:700;padding:8px 0;border-radius:9px;color:var(--mut);background:var(--card)}
-.chov .crg button.on{background:#E6EAF2;color:#0A0F1C}
-.chov .ctip{margin:0 12px 6px;background:#1E293B;border-radius:10px;padding:6px 8px;font-size:10px;display:flex;justify-content:space-between;gap:6px;font-family:var(--mono);min-height:16px;white-space:nowrap;overflow:hidden}
-.chov .cwrap{position:relative;margin:0 6px;height:300px}
-.chov canvas{width:100%;height:100%;display:block;touch-action:pan-y}
-.chov .cmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:13px;padding:20px;line-height:1.5}
-.chov .cft{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 12px 8px}
-.chov .cft div{background:var(--card);border-radius:10px;padding:8px 10px;min-width:0}
-.chov .cft small{display:block;color:var(--mut);font-size:10.5px}.chov .cft b{font-family:var(--mono);font-size:13px;white-space:nowrap}
-.chov .cbtn{display:flex;gap:6px;padding:0 12px 10px}.chov .cbtn button{flex:1;border:0;border-radius:11px;padding:12px 0;font-weight:700;font-size:13px;background:var(--card);color:#7DD3FC}
-.chov .cnote{font-size:10.5px;color:var(--mut);text-align:center;padding:0 16px}
-.idx{cursor:pointer}
 .idxs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 2px}
 .idx{border-radius:11px;padding:6px 8px;border:1px solid var(--line);background:var(--card);min-width:0}
 .idx.up{background:#0E2A22;border-color:#1F5C45}.idx.dn{background:#2E1418;border-color:#6B2530}
@@ -459,17 +436,6 @@ nav.bot button.on{color:var(--acc);font-weight:600}
 </head>
 <body>
 <div class="app">
-  <div class="chov" id="chov" role="dialog" aria-label="Price chart">
-    <div class="ctop"><button class="cbk" id="chBack" aria-label="Back">‹</button><div class="cnm"><b id="chSym"></b><small id="chSub"></small></div>
-      <div class="cty"><button data-ct="c" class="on">Candles</button><button data-ct="l">Line</button></div></div>
-    <div class="cpx"><div class="v" id="chPx">—</div><div class="c" id="chChg"></div></div>
-    <div class="crg" id="chRg"><button data-r="1d" class="on">1D</button><button data-r="5d">5D</button><button data-r="1mo">1M</button><button data-r="6mo">6M</button><button data-r="1y">1Y</button><button data-r="5y">5Y</button></div>
-    <div class="ctip" id="chTip"></div>
-    <div class="cwrap"><canvas id="chCv"></canvas><div class="cmsg" id="chMsg">Loading chart…</div></div>
-    <div class="cft" id="chFt"></div>
-    <div class="cbtn" id="chBtns"></div>
-    <div class="cnote">Chart data from Yahoo Finance · may be a few minutes behind NSE</div>
-  </div>
   <header class="top" id="top">
     <div class="brand">
       <div class="logo">
@@ -602,7 +568,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
       </div>
 
       <div class="panel" style="padding:4px 16px">
-        <div class="trow"><div><b>Market hours only</b><small>Prices are checked automatically only Mon–Fri, 9:00 AM – 3:30 PM IST, to save battery. Outside these hours the last prices are shown.</small></div></div>
+        <div class="trow"><div><b>Market hours only</b><small>Prices are fetched only Mon–Fri, 9:12 AM – 3:45 PM IST. Outside these hours nothing is fetched (not even with Refresh) and the last prices are shown.</small></div></div>
         <div class="trow"><div><b>Alert sound</b><small>Play a tone with each alert</small></div><button class="sw" data-k="sound" aria-label="Alert sound"></button></div>
         <div class="trow"><div><b>Vibrate</b><small>Vibrate with each alert</small></div><button class="sw" data-k="vibrate" aria-label="Vibrate"></button></div>
         <div class="trow"><div><b>Early warning</b><small id="nearSub">Heads-up when price is within 2% of alert</small></div><button class="sw" data-k="nearWarn" aria-label="Early warning"></button></div>
@@ -671,7 +637,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.0 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v2.9 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -946,7 +912,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     if (mon) {
       $('monText').textContent = S.marketOpen
         ? 'Monitoring on · checks every ' + pollLabel()
-        : 'Monitoring on · market closed, resumes 9:00 AM (Mon–Fri)';
+        : 'Monitoring on · market closed, resumes 9:12 AM (Mon–Fri)';
       $('monBtn').textContent = 'Stop';
     } else {
       $('monText').textContent = 'Monitoring is off. Alerts won\'t arrive.';
@@ -1086,179 +1052,6 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     }).join('');
   }
 
-  // ---------- candlestick chart screen ----------
-  var CH = { sym: '', range: '1d', type: 'c', data: null, token: '', sel: -1, ctx: null };
-  var RNAME = { '1d': 'today · 5-min candles', '5d': '5 days · 15-min candles', '1mo': '1 month · daily candles', '6mo': '6 months · daily candles', '1y': '1 year · daily candles', '5y': '5 years · monthly candles' };
-  var RLONG = { '1d': 'today', '5d': 'in 5 days', '1mo': 'in 1 month', '6mo': 'in 6 months', '1y': 'in 1 year', '5y': 'in 5 years' };
-  function openChart(sym, ctx) {
-    if (!sym) return;
-    CH.sym = sym; CH.ctx = ctx || {}; CH.data = null; CH.sel = -1; CH.range = '1d';
-    $('chov').classList.add('on');
-    document.body.style.overflow = 'hidden';
-    $('chSym').textContent = sym;
-    chartHead(); chartFooter(); loadChart();
-  }
-  function closeChart() { $('chov').classList.remove('on'); document.body.style.overflow = ''; CH.sym = ''; }
-  function chartOpen() { return $('chov').classList.contains('on'); }
-  function loadChart() {
-    CH.token = 'c' + Date.now(); CH.data = null; CH.sel = -1;
-    $('chMsg').style.display = 'flex'; $('chMsg').textContent = 'Loading chart…'; $('chTip').innerHTML = '';
-    Array.prototype.forEach.call($('chRg').children, function (b) { b.className = b.dataset.r === CH.range ? 'on' : ''; });
-    drawChart();
-    if (A.chart) A.chart(CH.sym, CH.range, CH.token);
-    else { $('chMsg').textContent = 'Update the app to see charts.'; }
-  }
-  function chartHead() {
-    var q = S.quotes[CH.sym], d = CH.data;
-    var isIdx = /NIFTY|SENSEX/.test(CH.sym);
-    var name = (q && q.name) || (d && d.name) || '';
-    $('chSub').textContent = (name && name !== CH.sym ? name + ' · ' : '') + (isIdx ? 'Index · ' : 'NSE · ') + RNAME[CH.range];
-    var px = q && q.price ? q.price : d && d.price ? d.price : 0;
-    $('chPx').textContent = px ? (isIdx ? '' : '₹') + fmt(px) : '—';
-    var ch = '', up = true;
-    if (CH.range === '1d' && q && q.hasChg) { up = q.chg >= 0; ch = (up ? '▲ +' : '▼ −') + fmt(Math.abs(q.chg)) + ' (' + (up ? '+' : '−') + Math.abs(q.pchg).toFixed(2) + '%) today'; }
-    else if (d && d.c && d.c.length) {
-      var first = CH.range === '1d' && d.prev ? d.prev : d.o[0], last = px || d.c[d.c.length - 1], pc = (last - first) / first * 100;
-      up = pc >= 0; ch = (up ? '▲ +' : '▼ −') + Math.abs(pc).toFixed(2) + '% ' + RLONG[CH.range];
-    }
-    $('chChg').textContent = ch; $('chChg').style.color = up ? '#34D399' : '#F87171';
-  }
-  function chartFooter() {
-    var q = S.quotes[CH.sym], d = CH.data, ft = '', bt = '';
-    if (d && d.c && d.c.length && CH.range === '1d') {
-      ft += '<div><small>Day range</small><b>' + fmt(Math.min.apply(null, d.l)) + ' – ' + fmt(Math.max.apply(null, d.h)) + '</b></div>';
-      ft += '<div><small>Prev close</small><b>' + (d.prev ? fmt(d.prev) : '—') + '</b></div>';
-    } else if (d && d.c && d.c.length) {
-      ft += '<div><small>' + RNAME[CH.range].split(' · ')[0] + ' high</small><b>' + fmt(Math.max.apply(null, d.h)) + '</b></div>';
-      ft += '<div><small>' + RNAME[CH.range].split(' · ')[0] + ' low</small><b>' + fmt(Math.min.apply(null, d.l)) + '</b></div>';
-    }
-    var hs = holdings().filter(function (h) { return h.sym === CH.sym && h.qty > 0; });
-    if (hs.length && q && q.price) {
-      var qty = 0, inv = 0; hs.forEach(function (h) { qty += h.qty; inv += h.qty * h.buy; });
-      var avg = inv / qty, pl = (q.price - avg) * qty, pp = pl / inv * 100;
-      ft += '<div><small>Your buy' + (hs.length === 1 ? ' · ' + esc(acctName(acctOf(hs[0]))) : ' · ' + hs.length + ' entries') + '</small><b>₹' + fmt(avg) + ' · ' + qty + ' sh</b></div>';
-      ft += '<div><small>P&amp;L</small><b style="color:' + (pl >= 0 ? '#34D399' : '#F87171') + '">' + signed(pl) + ' (' + (pp >= 0 ? '+' : '') + pp.toFixed(2) + '%)</b></div>';
-    }
-    $('chFt').innerHTML = ft;
-    var si = -1; S.slots.forEach(function (x, k) { if (x.sym === CH.sym && si < 0) si = k; });
-    var hi = -1; holdings().forEach(function (x, k) { if (x.sym === CH.sym && hi < 0) hi = k; });
-    bt += '<button id="chAl">' + (si >= 0 ? 'Edit alert' : 'Set alert') + '</button>';
-    if (hi >= 0) bt += '<button id="chMy">Edit in My Stocks</button>';
-    $('chBtns').innerHTML = bt;
-    $('chAl').onclick = function () {
-      closeChart();
-      if (si >= 0) { focusSlot(si); return; }
-      var free = -1; S.slots.forEach(function (x, k) { if (!x.sym && free < 0) free = k; });
-      show('alerts');
-      if (free >= 0) { focusSlot(free); var c = $('c' + free); if (c) { c.querySelector('.sym').value = CH.sym; } }
-    };
-    if ($('chMy')) $('chMy').onclick = function () { closeChart(); focusHolding(hi); };
-  }
-  function chartLines() {
-    var out = [];
-    var hs = holdings().filter(function (h) { return h.sym === CH.sym && h.qty > 0; });
-    if (hs.length) {
-      var qty = 0, inv = 0, tg = 0; hs.forEach(function (h) { qty += h.qty; inv += h.qty * h.buy; if (h.target > 0) tg = h.target; });
-      out.push({ v: inv / qty, c: '#FCD34D', t: 'Your buy ' + fmt(inv / qty) });
-      if (tg) out.push({ v: tg, c: '#C4B5FD', t: 'Target ' + fmt(tg) });
-    }
-    S.slots.forEach(function (x) { if (x.sym === CH.sym && x.alert > 0) out.push({ v: x.alert, c: '#F472B6', t: 'Alert ' + fmt(x.alert) }); });
-    return out;
-  }
-  function tLabel(t, full) {
-    var d = new Date(t * 1000);
-    var hm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-    if (CH.range === '1d') return hm;
-    if (CH.range === '5d') return d.getDate() + ' ' + MON[d.getMonth()] + (full ? ' ' + hm : '');
-    if (CH.range === '5y') return MON[d.getMonth()] + ' ' + d.getFullYear();
-    return d.getDate() + ' ' + MON[d.getMonth()] + (full && CH.range !== '1mo' ? ' ' + String(d.getFullYear()).slice(2) : '');
-  }
-  function drawChart() {
-    var cv = $('chCv'), wrap = cv.parentNode, dpr = window.devicePixelRatio || 1;
-    var W = wrap.clientWidth, Hh = wrap.clientHeight;
-    cv.width = W * dpr; cv.height = Hh * dpr;
-    var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, Hh);
-    var d = CH.data; if (!d || !d.c || !d.c.length) return;
-    var n = d.c.length, axW = 52, volH = 44, top = 8, bot = 18, plotW = W - axW, plotH = Hh - volH - top - bot;
-    var lines = chartLines();
-    var hi = Math.max.apply(null, d.h), lo = Math.min.apply(null, d.l);
-    lines.forEach(function (x) { if (x.v < hi * 1.25 && x.v > lo * 0.8) { hi = Math.max(hi, x.v); lo = Math.min(lo, x.v); } });
-    var pad = (hi - lo) * 0.06 || hi * 0.01; hi += pad; lo -= pad;
-    var y = function (v) { return top + (hi - v) / (hi - lo) * plotH; };
-    var bw = plotW / n;
-    g.font = '10px monospace'; g.textBaseline = 'middle';
-    for (var k = 0; k <= 4; k++) {
-      var v = lo + (hi - lo) * k / 4, yy = y(v);
-      g.strokeStyle = '#1E293B'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, yy); g.lineTo(plotW, yy); g.stroke();
-      g.fillStyle = '#64748B'; g.fillText(v >= 1000 ? Math.round(v).toLocaleString('en-IN') : v.toFixed(1), plotW + 4, yy);
-    }
-    var vmax = Math.max.apply(null, d.v.concat([1]));
-    for (var i = 0; i < n; i++) {
-      var o = d.o[i], c = d.c[i], up = c >= o, col = up ? '#22C55E' : '#EF4444', x = i * bw + bw / 2;
-      var vh = d.v[i] / vmax * (volH - 4);
-      g.globalAlpha = 0.35; g.fillStyle = col; g.fillRect(x - Math.max(0.5, bw * 0.36), Hh - bot - vh, Math.max(1, bw * 0.72), vh); g.globalAlpha = 1;
-      if (CH.type === 'c') {
-        g.strokeStyle = col; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y(d.h[i])); g.lineTo(x, y(d.l[i])); g.stroke();
-        var t = y(Math.max(o, c)), b = y(Math.min(o, c));
-        g.fillStyle = col; g.fillRect(x - Math.max(0.5, bw * 0.36), t, Math.max(1, bw * 0.72), Math.max(1, b - t));
-      }
-    }
-    if (CH.type === 'l') {
-      var upAll = d.c[n - 1] >= d.c[0], lc = upAll ? '#34D399' : '#F87171';
-      g.beginPath(); for (var j = 0; j < n; j++) { var xx = j * bw + bw / 2; if (j) g.lineTo(xx, y(d.c[j])); else g.moveTo(xx, y(d.c[j])); }
-      g.strokeStyle = lc; g.lineWidth = 2; g.stroke();
-      g.lineTo((n - 1) * bw + bw / 2, top + plotH); g.lineTo(bw / 2, top + plotH); g.closePath();
-      g.globalAlpha = 0.12; g.fillStyle = lc; g.fill(); g.globalAlpha = 1;
-    }
-    if (CH.range === '1d' && d.prev && d.prev < hi && d.prev > lo) {
-      g.setLineDash([2, 4]); g.strokeStyle = '#64748B'; g.beginPath(); g.moveTo(0, y(d.prev)); g.lineTo(plotW, y(d.prev)); g.stroke(); g.setLineDash([]);
-    }
-    lines.forEach(function (x) {
-      if (x.v > hi || x.v < lo) return;
-      var yy = y(x.v); g.setLineDash([5, 3]); g.strokeStyle = x.c; g.lineWidth = 1; g.beginPath(); g.moveTo(0, yy); g.lineTo(plotW, yy); g.stroke(); g.setLineDash([]);
-      g.font = 'bold 10px sans-serif'; g.fillStyle = x.c; g.textBaseline = 'bottom'; g.fillText(x.t, 4, yy - 2); g.textBaseline = 'middle';
-    });
-    var last = d.c[n - 1], yl = y(last);
-    g.setLineDash([2, 3]); g.strokeStyle = '#38BDF8'; g.beginPath(); g.moveTo(0, yl); g.lineTo(plotW, yl); g.stroke(); g.setLineDash([]);
-    g.fillStyle = '#38BDF8'; g.fillRect(plotW, yl - 8, axW, 16);
-    g.fillStyle = '#0A0F1C'; g.font = 'bold 10px monospace'; g.fillText(last >= 1000 ? Math.round(last).toLocaleString('en-IN') : last.toFixed(1), plotW + 3, yl);
-    g.font = '10px sans-serif'; g.fillStyle = '#64748B'; g.textBaseline = 'alphabetic';
-    var steps = 4; for (var s2 = 0; s2 <= steps; s2++) {
-      var ii = Math.min(n - 1, Math.round(s2 * (n - 1) / steps)), lx = ii * bw + bw / 2, lab = tLabel(d.t[ii]);
-      var tw = g.measureText(lab).width; g.fillText(lab, Math.max(0, Math.min(plotW - tw, lx - tw / 2)), Hh - 3);
-    }
-    if (CH.sel >= 0 && CH.sel < n) {
-      var sx = CH.sel * bw + bw / 2; g.setLineDash([3, 3]); g.strokeStyle = '#94A3B8'; g.beginPath(); g.moveTo(sx, 0); g.lineTo(sx, Hh - bot); g.stroke(); g.setLineDash([]);
-    }
-  }
-  function chartTip(i) {
-    var d = CH.data; if (!d || i < 0 || i >= d.c.length) { $('chTip').innerHTML = ''; return; }
-    var up = d.c[i] >= d.o[i];
-    $('chTip').innerHTML = '<span>' + tLabel(d.t[i], true) + '</span><span>O ' + fmt(d.o[i]) + '</span><span>H ' + fmt(d.h[i]) + '</span><span>L ' + fmt(d.l[i]) + '</span><span style="color:' + (up ? '#22C55E' : '#EF4444') + '">C ' + fmt(d.c[i]) + '</span>';
-  }
-  (function () {
-    var cv = $('chCv');
-    var pick = function (ev) {
-      var d = CH.data; if (!d || !d.c.length) return;
-      var r = cv.getBoundingClientRect(), pt = ev.touches ? ev.touches[0] : ev;
-      var i = Math.floor((pt.clientX - r.left) / ((r.width - 52) / d.c.length));
-      CH.sel = Math.max(0, Math.min(d.c.length - 1, i)); chartTip(CH.sel); drawChart();
-    };
-    cv.addEventListener('touchstart', pick, { passive: true });
-    cv.addEventListener('touchmove', pick, { passive: true });
-    cv.addEventListener('mousedown', pick);
-    $('chBack').onclick = closeChart;
-    Array.prototype.forEach.call($('chRg').children, function (b) { b.onclick = function () { CH.range = b.dataset.r; chartHead(); loadChart(); }; });
-    Array.prototype.forEach.call(document.querySelectorAll('#chov .cty button'), function (b) {
-      b.onclick = function () { CH.type = b.dataset.ct; Array.prototype.forEach.call(b.parentNode.children, function (x) { x.className = x === b ? 'on' : ''; }); drawChart(); };
-    });
-    window.addEventListener('resize', function () { if (chartOpen()) drawChart(); });
-    $('idxBar').addEventListener('click', function (e) {
-      var t = e.target.closest('.idx'); if (!t) return;
-      openChart(t.getAttribute('aria-label') === 'BANK NIFTY' ? 'BANKNIFTY' : 'NIFTY');
-    });
-  })();
-
   function renderDashboard() {
     renderIdx();
     var el = $('dash'), html = '';
@@ -1336,7 +1129,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     html += '<div class="wtabs dtabs"><button data-dt="target" class="' + (dtab === 'target' ? 'on' : '') + '">% Target left (' + nT + ')' + badge(gT) + '</button>' +
       '<button data-dt="dist" class="' + (dtab === 'dist' ? 'on' : '') + '">Distance from buy (' + nD + ')' + badge(gD) + '</button></div>';
     html += dtab === 'dist' ? dHtml : tgHtml;
-    html += '<p style="font-size:11px;color:var(--mut);text-align:center;margin:14px 8px;line-height:1.5">CMP = current market price. % Target left = how much the price still has to rise to reach your target (My Stocks). Buy = your alert price. Prices update Mon–Fri, 9:00 AM – 3:30 PM. Tap a row to edit it.</p>';
+    html += '<p style="font-size:11px;color:var(--mut);text-align:center;margin:14px 8px;line-height:1.5">CMP = current market price. % Target left = how much the price still has to rise to reach your target (My Stocks). Buy = your alert price. Prices update Mon–Fri, 9:12 AM – 3:45 PM. Tap a row to edit it.</p>';
     el.innerHTML = html;
     Array.prototype.forEach.call(el.querySelectorAll('.dtabs button'), function (b) {
       b.onclick = function () { dtab = b.dataset.dt; try { localStorage.setItem('dtab', dtab); } catch (e) { } renderDashboard(); window.scrollTo(0, 0); };
@@ -1888,7 +1681,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
         });
       } else items.forEach(function (x) { html += row(x); });
       html += '</div><p style="font-size:11px;color:var(--mut);text-align:center;margin:14px 8px;line-height:1.5">Green = trading above yesterday\'s close. Red = trading below it. ' +
-        (wtab === 'mine' ? 'Buy = your purchase price.' : 'Alert = your alert price.') + ' Tap a stock to see its chart.</p>';
+        (wtab === 'mine' ? 'Buy = your purchase price.' : 'Alert = your alert price.') + ' Tap a row to edit it.</p>';
     }
     el.innerHTML = html;
     Array.prototype.forEach.call(el.querySelectorAll('.wtabs button'), function (b) {
@@ -1902,7 +1695,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
       b.onclick = function () { wsort = b.dataset.w; renderWatch(); };
     });
     Array.prototype.forEach.call(el.querySelectorAll('.wrow'), function (b) {
-      b.onclick = function () { var i = +b.dataset.i, x = wtab === 'mine' ? holdings()[i] : S.slots[i]; if (x && x.sym) openChart(x.sym); };
+      b.onclick = function () { if (wtab === 'mine') focusHolding(+b.dataset.i); else focusSlot(+b.dataset.i); };
     });
   }
 
@@ -2385,11 +2178,6 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     } else if (ev === 'restored') {
       toast('✓ Restored ' + d.alerts + ' alerts and ' + d.stocks + ' stocks');
       load();
-    } else if (ev === 'chart') {
-      if (!chartOpen() || d.token !== CH.token) return;
-      if (!d.ok) { $('chMsg').style.display = 'flex'; $('chMsg').textContent = (d.err || 'Couldn\'t load the chart') + '. Check your internet and tap a range to try again.'; return; }
-      CH.data = d; $('chMsg').style.display = 'none';
-      chartHead(); chartFooter(); drawChart(); chartTip(d.c.length - 1);
     } else if (ev === 'realisedAdded') {
       ra.busy = false;
       if (d.ok) { ra.open = false; toast('✓ Saved to your sheet' + (d.sr ? ' as Sr. No. ' + d.sr : '')); rbusy = true; }
@@ -2410,6 +2198,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     } else if (ev === 'refreshed') {
       $('refreshBtn').classList.remove('spin');
       if (autoRef) { autoRef = false; load(); return; }
+      if (d.closed) { toast('Market closed · prices are fetched Mon–Fri, 9:12 AM – 3:45 PM'); load(); return; }
       if (d.asked && d.got < d.asked) toast('Got ' + d.got + ' of ' + d.asked + ' prices' + (d.err ? ' · ' + d.err : ''), true);
       else if (d.asked) toast('Prices updated');
       else toast('Add a stock to get prices');
@@ -2419,7 +2208,6 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     }
   };
   window.goBack = function () {
-    if (chartOpen()) { closeChart(); return true; }
     if (view !== 'dashboard') { show('dashboard'); return true; }
     return false;
   };
