@@ -191,6 +191,7 @@ public class Bridge {
                 r.put("asked", res.asked);
                 r.put("got", res.got);
                 r.put("err", res.error);
+                r.put("closed", res.closed);
             } catch (Exception e) {
                 try { r.put("err", String.valueOf(e.getMessage())); } catch (JSONException ignored) { }
             }
@@ -198,23 +199,6 @@ public class Bridge {
             if (Store.get(ctx()).monitoring() && PriceService.running == null) {
                 act.runOnUiThread(() -> PriceService.start(act));
             }
-        });
-    }
-
-    /** Loads candles for the chart screen. Result: "chart" event. */
-    @JavascriptInterface
-    public void chart(String sym, String range, String token) {
-        bg.execute(() -> {
-            JSONObject r;
-            try {
-                r = PriceFetcher.candles(sym, range);
-                r.put("ok", true);
-            } catch (Exception e) {
-                r = new JSONObject();
-                try { r.put("ok", false); r.put("err", e.getMessage() == null ? "Couldn't load the chart" : e.getMessage()); } catch (Exception ignored) { }
-            }
-            try { r.put("sym", sym); r.put("range", range); r.put("token", token); } catch (Exception ignored) { }
-            emit("chart", r.toString());
         });
     }
 
