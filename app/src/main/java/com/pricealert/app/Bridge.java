@@ -77,6 +77,7 @@ public class Bridge {
             o.put("realised", Sheets.state(ctx()));
             o.put("fundLog", s.fundLog());
             o.put("lock", Lock.state(ctx()));
+            try { o.put("appVersion", act.getPackageManager().getPackageInfo(act.getPackageName(), 0).versionName); } catch (Exception ignored) { }
             JSONObject bk = s.backupInfo();
             JSONObject bo = new JSONObject();
             bo.put("last", bk.optLong("last", 0));
