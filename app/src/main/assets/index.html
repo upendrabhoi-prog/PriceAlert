@@ -164,6 +164,9 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
 .bal button.ok{background:#123B2E;color:#34D399}
 .upd{font-size:10.5px;color:var(--mut);margin-top:6px}
 .fnote{font-size:11px;color:#FDBA74;background:#2A1A0A;border-radius:10px;padding:7px 10px;margin-top:10px}
+.stag{display:inline-flex;align-items:center;gap:4px;margin-right:6px;font-weight:600;color:#C9D1E0}
+.stag:after{content:'·';margin-left:2px;color:var(--mut);font-weight:400}
+.stag i{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .afoot{font-size:11px;color:var(--mut);text-align:center;line-height:1.5;margin:14px 6px}
 .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:8px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}
 .toast{position:fixed;left:16px;right:16px;bottom:84px;z-index:9;background:#1F2A44;border:1px solid #2F3D5C;color:var(--tx);border-radius:12px;padding:12px 14px;font-size:13px;opacity:0;transform:translateY(10px);transition:all .25s;pointer-events:none}
@@ -692,7 +695,7 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v2.9.3 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v2.9.4 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -1727,22 +1730,12 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
         var cls = x.p == null || x.p === 0 ? '' : x.p > 0 ? ' up' : ' dn';
         var pct = x.p == null ? '—' : (x.p > 0 ? '+' : '') + x.p.toFixed(2) + '%';
         var chg = x.q && x.q.hasChg ? (x.q.chg >= 0 ? '+' : '') + fmt(x.q.chg) : '';
-        return '<button class="wrow' + cls + '" data-i="' + x.i + '"><div class="nm"><b>' + esc(x.sym) + fnoTag(x.fno) + '</b><small>' + esc(x.name) + '</small></div>' +
+        var stag = wtab === 'alerts' && wsec === 'all' && x.sec && x.sec !== 'none' ? '<span class="stag"><i style="background:' + secColor(x.sec) + '"></i>' + esc(secName(x.sec)) + '</span>' : '';
+        return '<button class="wrow' + cls + '" data-i="' + x.i + '"><div class="nm"><b>' + esc(x.sym) + fnoTag(x.fno) + '</b><small>' + stag + esc(x.name) + '</small></div>' +
           '<div class="pr"><b>' + (x.q ? '₹' + fmt(x.q.price) : '—') + '</b><small>' + x.lbl + ' <em>₹' + fmt(x.buy) + '</em></small></div>' +
           '<div class="pc">' + pct + (chg ? '<small>' + chg + '</small>' : '') + '</div></button>';
       };
-      if (wtab === 'alerts' && wsec === 'all') {
-        // grouped sector-wise, each sector sorted by % change
-        sectors().map(function (x) { return x.id; }).concat(['none']).forEach(function (id) {
-          var g = items.filter(function (x) { return x.sec === id; });
-          if (!g.length) return;
-          var withP = g.filter(function (x) { return x.p != null; });
-          var avg = withP.length ? withP.reduce(function (a, x) { return a + x.p; }, 0) / withP.length : null;
-          html += '</div><div class="sechead"><i style="background:' + secColor(id) + '"></i><b>' + esc(secName(id)) + '</b><span class="cnt">' + g.length + ' stock' + (g.length === 1 ? '' : 's') + '</span>' +
-            (avg == null ? '' : '<small style="color:' + (avg >= 0 ? '#34D399' : '#F87171') + '">avg ' + (avg >= 0 ? '+' : '') + avg.toFixed(2) + '%</small>') + '</div><div class="wlist">';
-          g.forEach(function (x) { html += row(x); });
-        });
-      } else items.forEach(function (x) { html += row(x); });
+      items.forEach(function (x) { html += row(x); });   // one list, sorted by today's % change
       html += '</div><p style="font-size:11px;color:var(--mut);text-align:center;margin:14px 8px;line-height:1.5">Green = trading above yesterday\'s close. Red = trading below it. ' +
         (wtab === 'mine' ? 'Buy = your purchase price.' : 'Alert = your alert price.') + ' Tap a row to edit it.</p>';
     }
