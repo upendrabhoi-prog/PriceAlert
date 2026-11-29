@@ -637,7 +637,9 @@ body.locked .app{visibility:hidden}
 .gsum .t{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}.gsum .t b{color:var(--tx);font-size:13.5px}
 .gsum .br{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:10px 0 8px;background:#1E2A42}.gsum .br i{display:block;height:100%}
 .gsum .lg{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
-.greg{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut);margin:12px 2px 8px}
+.greg{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut);margin:12px 2px 8px}.greg span{font-weight:700;letter-spacing:0}
+.gsort{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;color:#C9D1E0;margin-bottom:2px}.gsort b{color:var(--tx)}
+.gix .rk{width:18px;text-align:center;font-size:11px;font-weight:800;color:var(--mut);font-family:var(--mono);flex-shrink:0}
 .gix{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--card);border:1px solid var(--line)}
 .gix.up{background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.5)}.gix.dn{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.5)}
 .gix .cc{width:30px;height:30px;border-radius:8px;background:var(--bg);color:#C9D1E0;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -720,7 +722,7 @@ body.locked .app{visibility:hidden}
     <!-- ABOUT -->
     <section class="view" id="v-about">
       <div class="abt">
-        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.5</span> · Portfolio &amp; price alerts</small></div>
+        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.6</span> · Portfolio &amp; price alerts</small></div>
         <div class="dev"><small>DEVELOPED BY</small><b>Prof. Upendra R. Bhoi</b><p>A personal app to track stocks, alerts and funds across all trading accounts.</p></div>
         <div class="ft"><h3>Features</h3><div class="g"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Buy &amp; target alerts</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/></svg>Portfolio by account</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/></svg>Watchlist &amp; Dashboard</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/></svg>Realised P&amp;L</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Fund growth chart</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fingerprint / PIN lock</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Backup &amp; restore</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home-screen widgets</div></div></div>
         <div class="inf">
@@ -886,7 +888,7 @@ body.locked .app{visibility:hidden}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.5 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.6 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -2467,16 +2469,25 @@ body.locked .app{visibility:hidden}
       var up = have.filter(function (x) { return x.has && x.chg > 0; }).length, dn = have.filter(function (x) { return x.has && x.chg <= 0; }).length, n = up + dn || 1;
       h += '<div class="gsum"><div class="t"><b>World markets today</b><span>vs previous close</span></div><div class="br"><i style="width:' + (up / n * 100) + '%;background:#34D399"></i><i style="width:' + (dn / n * 100) + '%;background:#F87171"></i></div>' +
         '<div class="lg"><span style="color:#6EE7B7">▲ ' + up + ' up</span><span style="color:#FCA5A5">▼ ' + dn + ' down</span></div></div>';
-      var reg = '';
-      items.forEach(function (x) {
-        if (x.reg !== reg) { reg = x.reg; h += '<div class="greg">' + esc(reg) + '</div>'; }
+      h += '<div class="gsort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h6M3 12h12M3 6h18"/></svg><span>Each region sorted by % change: <b>lowest → highest</b></span></div>';
+      var regs = [];
+      items.forEach(function (x) { if (regs.indexOf(x.reg) < 0) regs.push(x.reg); });
+      regs.forEach(function (rg) {
+        var L = items.filter(function (x) { return x.reg === rg; });
+        var key = function (x) { return x.last > 0 && x.has ? x.pct : Infinity; };
+        L.sort(function (a, b) { var ka = key(a), kb = key(b); return ka === kb ? 0 : ka < kb ? -1 : 1; });
+        var V = L.filter(function (x) { return x.last > 0 && x.has; }), ru = V.filter(function (x) { return x.chg > 0; }).length;
+        var avg = V.length ? V.reduce(function (a, x) { return a + x.pct; }, 0) / V.length : 0;
+        h += '<div class="greg">' + esc(rg) + (V.length ? '<span><span style="color:#6EE7B7">▲ ' + ru + '</span> · <span style="color:#FCA5A5">▼ ' + (V.length - ru) + '</span> · avg <span style="color:' + (avg > 0 ? '#6EE7B7' : '#FCA5A5') + '">' + (avg > 0 ? '+' : avg < 0 ? '−' : '') + Math.abs(avg).toFixed(2) + '%</span></span>' : '') + '</div>';
+        L.forEach(function (x, i) {
         var ok = x.last > 0, u = ok && x.has && x.chg > 0, d = ok && x.has && x.chg <= 0;
-        h += '<div class="gix' + (u ? ' up' : d ? ' dn' : '') + '"><span class="cc">' + esc(x.cc) + '</span><div class="nm"><b>' + esc(x.name) + '</b><small>' + esc(x.ctry) + '</small></div>' +
+        h += '<div class="gix' + (u ? ' up' : d ? ' dn' : '') + '"><span class="rk">' + (i + 1) + '</span><span class="cc">' + esc(x.cc) + '</span><div class="nm"><b>' + esc(x.name) + '</b><small>' + esc(x.ctry) + '</small></div>' +
           (ok ? '<div class="vl"><b>' + fmt(x.last) + '</b><small>' + (x.has ? (x.chg >= 0 ? '+' : '−') + fmt(Math.abs(x.chg)) : '') + '</small></div><span class="pc">' + (x.has ? (u ? '▲ +' : '▼ ' + (x.pct < 0 ? '−' : '')) + Math.abs(x.pct).toFixed(2) + '%' : '—') + '</span>'
             : '<div class="vl"><small>not available</small></div>') + '</div>';
+        });
       });
     }
-    h += '<p class="nft">Green = above previous day\'s close. Red = below it. Values are fetched only when you tap ↻.</p>';
+    h += '<p class="nft">Green = above previous day\'s close. Red = below it. Order is re-sorted every time you tap ↻.</p>';
     box.innerHTML = h;
     $('glRef').onclick = function () { if (glBusy) return; glBusy = true; renderGlobal(); A.globalRefresh(); };
   }
