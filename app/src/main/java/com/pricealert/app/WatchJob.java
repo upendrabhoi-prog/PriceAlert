@@ -40,7 +40,7 @@ public class WatchJob extends JobService {
                 long now = System.currentTimeMillis();
                 boolean marketOnly = store.settings().optBoolean("marketOnly", true);
                 boolean stale = now - store.lastFetch().optLong("t", 0) > 5 * 60_000L;
-                if (store.monitoring() && stale && Market.isOpen(now)) {
+                if (store.monitoring() && stale && (!marketOnly || Market.isOpen(now))) {
                     Checker.run(c, true);           // service isn't running: check and alert here
                 } else {
                     Widgets.updateAll(c);
