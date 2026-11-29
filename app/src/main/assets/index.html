@@ -484,6 +484,63 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
 .filter{display:flex;gap:6px}
 .filter button{height:30px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mut);font-size:12px;padding:0 10px}
 .filter button.on{background:#16233B;color:#7DD3FC;border-color:#1E3A5F}
+/* ---------- app lock ---------- */
+#lockScr{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;flex-direction:column;align-items:center;padding:96px 24px 24px}
+body.locked #lockScr{display:flex}
+body.locked .app{visibility:hidden}
+#lockScr .lg{width:76px;height:76px;border-radius:22px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0B5D4B,#062A2A)}
+#lockScr h2{margin:18px 0 0;font-size:24px;letter-spacing:-.01em}
+#lockScr .sub{margin-top:8px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+#lockScr .bt{margin-top:40px;width:100%;max-width:320px;display:flex;flex-direction:column;gap:10px}
+#lockScr .bt button{height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--tx);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px}
+#lockScr .bt button.pri{background:var(--acc);border-color:var(--acc);color:#0A0F1C;font-weight:700}
+#lockScr .err{margin-top:16px;font-size:12.5px;color:var(--bad);text-align:center;min-height:18px;max-width:320px;line-height:1.4}
+#lockScr .ft{margin-top:auto;font-size:11px;color:var(--mut);text-align:center;line-height:1.5}
+.drw .bd.bio{background:#14532D;color:#86EFAC;display:inline-block}
+.drw .bd.bio.off{background:#27304A;color:#9AA4B8}
+/* ---------- biometric screen ---------- */
+.bio .hero{border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;margin:8px 0 12px;background:var(--card);border:1px solid var(--line)}
+.bio .hero.on{background:#0B3B2E;border-color:#1F6F55}
+.bio .hero b{display:block;font-size:15px}.bio .hero small{display:block;font-size:12px;color:var(--mut);margin-top:3px;line-height:1.4}
+.bio .hero.on small{color:#A7F3D0}
+.bio .mrow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #1A2438}
+.bio .mrow:last-child{border-bottom:0}
+.bio .mrow .mi{width:40px;height:40px;border-radius:11px;background:#0E2236;color:#7DD3FC;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bio .mrow .mt{flex:1;min-width:0}.bio .mrow .mt b{display:block;font-size:14px;font-weight:500}
+.bio .mrow .mt small{display:block;font-size:12px;margin-top:2px;color:var(--okt)}
+.bio .mrow .mt small.no{color:var(--warn)}
+.bio .when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.bio .when button{height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--bg);font-weight:600;font-size:13px}
+.bio .when button.on{background:var(--acc);border-color:var(--acc);color:#0A0F1C;font-weight:700}
+.bio .when button.w{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:8px}
+.bio .note{background:#0E2236;border:1px solid #17406A;border-radius:14px;padding:12px 14px;font-size:12px;color:#BAE6FD;line-height:1.5;margin-bottom:12px}
+.bio .warnb{background:#2A2110;border:1px solid #7A5A12;color:#FCD34D;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.5;margin-bottom:12px}
+.bio .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bio .two button{height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:600;font-size:13.5px}
+.bio .sw:disabled{opacity:.45}
+/* ---------- fund growth ---------- */
+.fg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px}
+.fg .lb{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mut)}
+.fg .v{margin-top:4px;font-family:var(--mono);font-size:30px;font-weight:800;letter-spacing:-.02em}
+.fg .ch{margin-top:6px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-weight:700;font-size:14px}
+.fg .ch .pc{font-size:12px;padding:3px 8px;border-radius:999px;color:#0A0F1C}
+.fg .ch small{font-family:Roboto,sans-serif;font-size:11.5px;font-weight:600;color:var(--mut)}
+.fg .rng{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:3px;margin-top:14px}
+.fg .rng button{height:34px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-size:12px;font-weight:700}
+.fg .rng button.on{background:#16233B;color:#7DD3FC}
+.fg svg.ch2{display:block;width:100%;height:auto;margin-top:12px;touch-action:pan-y}
+.fg .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.fg .st div{background:var(--bg);border-radius:12px;padding:9px 10px;min-width:0}
+.fg .st small{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fg .st b{display:block;font-family:var(--mono);font-size:12.5px;font-weight:600;margin-top:2px}
+.fga{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin-top:12px}
+.fga button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border:0;border-bottom:1px solid #1A2438;background:transparent;text-align:left;color:inherit}
+.fga button:last-child{border-bottom:0}
+.fga .bar{width:5px;height:34px;border-radius:4px;flex-shrink:0}
+.fga .nm{flex:1;min-width:0}.fga .nm b{display:block;font-size:14px}.fga .nm small{display:block;font-family:var(--mono);font-size:11px;font-weight:700}
+.fga .vv{width:84px;text-align:right;font-family:var(--mono);font-size:13px;font-weight:700}
+.fgempty{text-align:center;color:var(--mut);font-size:13px;line-height:1.55;padding:22px 10px 8px}
+.fgfoot{font-size:11px;color:var(--mut);text-align:center;line-height:1.5;margin:14px 8px}
 </style>
 </head>
 <body>
@@ -540,6 +597,12 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
       <div id="acct"></div>
     </section>
 
+    <!-- BIOMETRIC -->
+    <section class="view bio" id="v-bio">
+      <div class="sect" style="margin-top:8px"><div><b style="font-size:18px">Biometric</b><br><small>Lock Wealthora with your phone's fingerprint or PIN</small></div></div>
+      <div id="bio"></div>
+    </section>
+
     <!-- MY STOCKS -->
     <section class="view" id="v-my">
       <div class="sect" style="margin-top:8px"><b>My stocks</b><small id="myCount"></small></div>
@@ -589,7 +652,7 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
 
       <div class="panel bk">
         <h3>Backup &amp; restore</h3>
-        <p>Save all your alerts, My Stocks entries, accounts, sectors and settings to one small file. Restore it after reinstalling the app or on a new phone.</p>
+        <p>Save everything in one small file: alerts, My Stocks, accounts and balances, sectors, every setting (app lock included), alert history, Fund growth history and realised trades. Restore it after reinstalling the app or on a new phone.</p>
         <div id="bkLast"></div>
         <div class="btns">
           <button class="pri" id="bkSave"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Back up now</button>
@@ -695,7 +758,7 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v2.9.4 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.0 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -713,9 +776,18 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
     <button class="di" data-v="my"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 11v5M9.5 13.5h5"/></svg></span><span><b>My Stocks</b><small>Add or edit what you own</small></span></button>
     <button class="di" data-v="alerts"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span><b>Alerts</b><small>Set buy-price alerts</small></span></button>
     <button class="di" data-v="history"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>History</b><small>Alerts &amp; targets hit</small></span><span class="bd" id="histBadge"></span></button>
+    <button class="di" data-v="bio"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span><span><b>Biometric</b><small>Fingerprint or PIN app lock</small></span><span class="bd bio off" id="bioBadge">OFF</span></button>
     <div class="tip">Tip: swipe right from the left edge to open this menu</div>
   </div>
   <div class="toast" id="toast"></div>
+</div>
+<div id="lockScr" role="dialog" aria-label="Wealthora is locked">
+  <div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lgG9" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="lgB9" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#lgG9)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#lgB9)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#lgG9)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div>
+  <h2>Wealthora</h2>
+  <div class="sub"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked · verify it's you to continue</div>
+  <div class="bt" id="lockBtns"></div>
+  <div class="err" id="lockErr"></div>
+  <div class="ft">Uses the fingerprint and PIN saved on this phone.<br>Wealthora never sees or stores them.</div>
 </div>
 
 <script>
@@ -1255,7 +1327,9 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
     m.className = 'modal';
     m.innerHTML = '<div class="box" role="dialog" aria-label="Restore backup"><h3>Restore this backup?</h3><p>' + esc(d.name || 'Backup file') + '<br>Made on ' + longDate(d.made) + (d.device ? ' · ' + esc(d.device) : '') + '</p>' +
       '<div class="cnt"><div><b>' + d.alerts + '</b><small>alerts</small></div><div><b>' + d.stocks + '</b><small>My Stocks</small></div><div><b>' + d.accounts + '</b><small>accounts</small></div>' +
-      '<div><b>' + d.sectors + '</b><small>sectors</small></div><div><b>' + (d.targets || 0) + '</b><small>targets</small></div><div><b>' + (d.sheet ? '✓' : '—') + '</b><small>sheet link</small></div></div>' +
+      '<div><b>' + d.sectors + '</b><small>sectors</small></div><div><b>' + (d.targets || 0) + '</b><small>targets</small></div><div><b>' + (d.sheet ? '✓' : '—') + '</b><small>sheet link</small></div>' +
+      (d.full ? '<div><b>' + (d.fundDays || 0) + '</b><small>fund-growth days</small></div><div><b>' + (d.history || 0) + '</b><small>history items</small></div><div><b>' + (d.lock ? 'On' : 'Off') + '</b><small>app lock</small></div>' : '') + '</div>' +
+      (d.full ? '' : '<div class="warn" style="margin-bottom:8px">This backup was made by an older version, so it has no history or Fund growth data.</div>') +
       (hasData() ? '<div class="warn">This replaces the alerts and stocks now in the app.</div>' : '') +
       '<div class="act"><button id="rsNo">Cancel</button><button class="pri" id="rsYes">Restore</button></div></div>';
     document.body.appendChild(m);
@@ -2139,6 +2213,9 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
     if (view === 'port') renderPortfolio();
     if (view === 'real') { renderRealised(); renderRAdd(); }
     if (view === 'acct') renderAccount();
+    if (view === 'bio') renderBio();
+    renderBioBadge();
+    renderLock();
     renderHoldings();
     renderHistory();
     renderBattWarn();
@@ -2187,7 +2264,7 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
     view = v;
     $('searchBox').style.display = v === 'alerts' ? 'flex' : 'none';
     closeDrawer();
-    ['dashboard', 'port', 'real', 'watch', 'acct', 'my', 'alerts', 'history', 'settings'].forEach(function (n) {
+    ['dashboard', 'port', 'real', 'watch', 'acct', 'my', 'alerts', 'history', 'bio', 'settings'].forEach(function (n) {
       $('v-' + n).className = 'view' + (n === v ? ' on' : '');
     });
     Array.prototype.forEach.call(document.querySelectorAll('nav.bot button'), function (b) {
@@ -2198,7 +2275,7 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
     });
     window.scrollTo(0, 0);
     renderIdx();
-    if (S) { if (v === 'settings') renderSettings(); if (v === 'dashboard') renderDashboard(); if (v === 'watch') renderWatch(); if (v === 'port') renderPortfolio(); if (v === 'real') renderRealised(); if (v === 'acct') renderAccount(); renderHistory(); }
+    if (S) { if (v === 'settings') renderSettings(); if (v === 'dashboard') renderDashboard(); if (v === 'watch') renderWatch(); if (v === 'port') renderPortfolio(); if (v === 'real') renderRealised(); if (v === 'acct') renderAccount(); if (v === 'bio') renderBio(); renderHistory(); }
   }
 
   // ---------- side menu ----------
@@ -2214,10 +2291,217 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
     if (d === dayKey(now - 86400000)) return 'yesterday ' + tm(t);
     return d;
   }
-  function renderAccount() {
-    var box = $('acct');
+
+  // ---------- app lock ----------
+  var lockAsked = false, lockErr = '', pendAuth = {};
+  function lk() { return (S && S.lock) || {}; }
+  function isLocked() { return !!lk().locked; }
+  var ICON_FP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>';
+  var ICON_PIN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h.01M11 12h.01M15 12h.01"/></svg>';
+  function renderLock() {
+    var L = lk(), el = $('lockScr');
+    if (!el) return;
+    if (!L.locked) { document.body.classList.remove('locked'); lockAsked = false; lockErr = ''; return; }
+    document.body.classList.add('locked');
+    var fp = L.fp && L.fpAvail && L.fpApi, pin = L.pin && L.pinAvail;
+    $('lockBtns').innerHTML = (fp ? '<button class="pri" id="lkFp">' + ICON_FP + 'Unlock with fingerprint</button>' : '') +
+      (pin ? '<button class="' + (fp ? '' : 'pri') + '" id="lkPin">' + ICON_PIN + 'Use phone PIN</button>' : '');
+    $('lockErr').textContent = lockErr;
+    if ($('lkFp')) $('lkFp').onclick = function () { lockErr = ''; A.unlock('fp'); };
+    if ($('lkPin')) $('lkPin').onclick = function () { lockErr = ''; A.unlock('pin'); };
+    if (!lockAsked) { lockAsked = true; setTimeout(function () { if (isLocked()) A.unlock(fp ? 'fp' : 'pin'); }, 250); }
+  }
+  function confirmThen(token, fn) { pendAuth[token] = fn; A.confirmOwner(token); }
+  function saveLock(o, msg) {
+    for (var k in o) S.settings[k] = o[k];
+    A.saveSettings(JSON.stringify(o));
+    if (msg) toast(msg);
+    setTimeout(load, 150);
+  }
+  var WHEN = [['every', 'Every time'], ['1m', 'After 1 min'], ['5m', 'After 5 min']];
+  function renderBio() {
+    var box = $('bio');
     if (!box || !S) return;
-    if (box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;   // don't disturb typing
+    var L = lk(), on = !!L.on, fpA = !!(L.fpAvail && L.fpApi), pinA = !!L.pinAvail;
+    var whenNow = L.when || 'every';
+    var whenTxt = whenNow === 'recents' ? 'after it is removed from recent apps' : whenNow === '1m' ? 'when opened after 1 minute away' : whenNow === '5m' ? 'when opened after 5 minutes away' : 'every time Wealthora opens';
+    var sw = function (id, v, dis, lbl) { return '<button class="sw' + (v ? ' on' : '') + '" id="' + id + '" aria-label="' + lbl + '" aria-pressed="' + !!v + '"' + (dis ? ' disabled' : '') + '></button>'; };
+    var h = '<div class="hero' + (on ? ' on' : '') + '"><div style="flex:1"><b>App lock</b><small>' + (on ? 'On · asked ' + whenTxt : 'Off · anyone with your phone can open Wealthora') + '</small></div>' + sw('bLock', on, false, 'App lock') + '</div>';
+    if (!fpA && !pinA) h += '<div class="warnb">This phone has no screen lock or fingerprint set up. Add one in your phone\'s settings to use the app lock.</div>';
+    h += '<div class="panel" style="padding:16px 16px 6px"><h3>Unlock with</h3><p style="margin:4px 0 4px">Both work on the lock screen. Keep at least one on.</p>' +
+      '<div class="mrow"><div class="mi">' + ICON_FP + '</div><div class="mt"><b>Fingerprint</b>' + (fpA ? '<small>✓ Saved on this phone</small>' : '<small class="no">' + (L.fpApi ? 'No fingerprint saved on this phone' : 'Needs Android 9 or newer') + '</small>') + '</div>' + sw('bFp', L.fp && fpA, !fpA, 'Fingerprint') + '</div>' +
+      '<div class="mrow"><div class="mi">' + ICON_PIN + '</div><div class="mt"><b>Phone PIN</b>' + (pinA ? '<small>✓ Screen-lock PIN set on this phone</small>' : '<small class="no">No screen lock set on this phone</small>') + '</div>' + sw('bPin', L.pin && pinA, !pinA, 'Phone PIN') + '</div></div>';
+    h += '<div class="panel"><h3>Ask again after leaving the app</h3><div class="when">' + WHEN.map(function (w) {
+      return '<button data-w="' + w[0] + '" class="' + (whenNow === w[0] ? 'on' : '') + '">' + w[1] + '</button>';
+    }).join('') + '<button data-w="recents" class="w' + (whenNow === 'recents' ? ' on' : '') + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="16" rx="2"/><path d="M20 7v10"/><path d="m7 10 5 4M12 10l-5 4"/></svg>Only when removed from recent apps</button></div>' +
+      '<p style="margin:10px 0 0">"Removed from recent apps" = swiped away from the recent-apps screen, or the phone restarts.</p></div>';
+    h += '<div class="note">Your fingerprint and PIN stay inside the phone. Android checks them and only tells Wealthora "verified" or "not verified". To add a finger or change the PIN, use your phone\'s settings.</div>' +
+      '<div class="two"><button id="bTest">Test unlock</button><button id="bSec">Phone security</button></div>' +
+      '<p style="font-size:11px;color:var(--mut);text-align:center;margin:14px 8px;line-height:1.5">Turning app lock off, or changing how it unlocks, asks for your fingerprint or PIN first.</p>';
+    box.innerHTML = h;
+    $('bLock').onclick = function () {
+      if (!on) {
+        if (!fpA && !pinA) { toast('Set a screen lock or fingerprint on your phone first', true); A.openSecuritySettings(); return; }
+        var o = { lockOn: true };
+        if (!(L.fp && fpA) && !(L.pin && pinA)) { o.lockFp = fpA; o.lockPin = pinA; }
+        confirmThen('on', function () { saveLock(o, '✓ App lock is on'); });
+      } else confirmThen('off', function () { saveLock({ lockOn: false }, 'App lock turned off'); });
+    };
+    var flip = function (key, cur, other, name) {
+      if (cur && !other) { toast('Keep at least one way to unlock', true); return; }
+      var o = {}; o[key] = !cur;
+      if (!on) { saveLock(o, name + (cur ? ' off' : ' on')); return; }
+      confirmThen(key, function () { saveLock(o, name + (cur ? ' turned off' : ' turned on')); });
+    };
+    $('bFp').onclick = function () { flip('lockFp', !!(L.fp && fpA), !!(L.pin && pinA), 'Fingerprint'); };
+    $('bPin').onclick = function () { flip('lockPin', !!(L.pin && pinA), !!(L.fp && fpA), 'Phone PIN'); };
+    Array.prototype.forEach.call(box.querySelectorAll('.when button'), function (b) {
+      b.onclick = function () { saveLock({ lockWhen: b.dataset.w }, b.dataset.w === 'recents' ? 'Will ask again only after Wealthora is removed from recent apps' : 'Will ask ' + b.textContent.toLowerCase()); };
+    });
+    $('bTest').onclick = function () { confirmThen('test', function () { toast('✓ Verified · the app lock works'); }); };
+    $('bSec').onclick = function () { A.openSecuritySettings(); };
+  }
+  function renderBioBadge() {
+    var b = $('bioBadge');
+    if (!b) return;
+    var on = !!lk().on;
+    b.className = 'bd bio' + (on ? '' : ' off');
+    b.textContent = on ? 'ON' : 'OFF';
+  }
+
+  // ---------- account › fund growth ----------
+  var acTab = (function () { try { return localStorage.getItem('acTab') || 'main'; } catch (e) { return 'main'; } })();
+  var fAcct = 'all', fRange = '6m';
+  var FR = [['1w', '1W', 7], ['1m', '1M', 31], ['3m', '3M', 92], ['6m', '6M', 183], ['1y', '1Y', 366], ['all', 'All', 0]];
+  function isoToday() { var d = new Date(Date.now() + 5.5 * 3600000); return d.toISOString().slice(0, 10); }
+  function isoAgo(n) { var d = new Date(Date.now() + 5.5 * 3600000 - n * 86400000); return d.toISOString().slice(0, 10); }
+  function niceIso(iso) { var a = iso.split('-'); return +a[2] + ' ' + MON[+a[1] - 1] + (a[0] !== isoToday().slice(0, 4) ? ' ' + a[0].slice(2) : ''); }
+  function liveFund() {          // today's value, worked out the same way as the Accounts sub-section
+    var B = balances(), out = { total: 0, a: {} }, any = false;
+    accounts().forEach(function (a) { var b = (B[a.id] && +B[a.id].v) || 0; out.a[a.id] = b; if (B[a.id] && B[a.id].t) any = true; });
+    holdings().forEach(function (h) {
+      if (!h || !h.sym || !(h.qty > 0) || isFno(h)) return;
+      var id = acctOf(h), q = S.quotes[h.sym], p = q && q.price ? q.price : h.buy;
+      out.a[id] = (out.a[id] || 0) + p * h.qty; any = true;
+    });
+    for (var k in out.a) out.total += out.a[k];
+    return any ? out : null;
+  }
+  function fundSeries() {
+    var log = (S && S.fundLog) || {}, days = Object.keys(log).sort(), live = liveFund(), t = isoToday();
+    var pts = days.map(function (d) { return { d: d, total: +log[d].total || 0, a: log[d].a || {} }; });
+    if (live) { if (pts.length && pts[pts.length - 1].d === t) pts.pop(); pts.push({ d: t, total: live.total, a: live.a }); }
+    return pts;
+  }
+  function fVal(p, id) { return id === 'all' ? p.total : (p.a && p.a[id] != null ? +p.a[id] : null); }
+  function lakh(v) { return '₹' + compact(v); }
+  function renderAccount() {
+    var wrap = $('acct');
+    if (!wrap || !S) return;
+    if (wrap.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;   // don't disturb typing
+    wrap.innerHTML = '<div class="wtabs" role="tablist"><button role="tab" data-t="main" aria-selected="' + (acTab !== 'fund') + '" class="' + (acTab !== 'fund' ? 'on' : '') + '">Accounts</button>' +
+      '<button role="tab" data-t="fund" aria-selected="' + (acTab === 'fund') + '" class="' + (acTab === 'fund' ? 'on' : '') + '" style="display:flex;align-items:center;justify-content:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Fund growth</button></div><div id="acctBody"></div>';
+    Array.prototype.forEach.call(wrap.querySelectorAll('.wtabs button'), function (b) {
+      b.onclick = function () { acTab = b.dataset.t; try { localStorage.setItem('acTab', acTab); } catch (e) {} renderAccount(); };
+    });
+    if (acTab === 'fund') renderFund(); else renderAccountMain();
+  }
+  function renderFund() {
+    var box = $('acctBody'), accs = accounts();
+    if (fAcct !== 'all' && !accs.some(function (a) { return a.id === fAcct; })) fAcct = 'all';
+    var h = '';
+    if (accs.length > 1) {
+      h += '<div class="acchips" style="margin-top:0"><button data-fa="all" class="' + (fAcct === 'all' ? 'on' : '') + '">Consolidated</button>';
+      accs.forEach(function (a) { h += '<button data-fa="' + esc(a.id) + '" class="' + (fAcct === a.id ? 'on' : '') + '">' + esc(a.name) + '</button>'; });
+      h += '</div>';
+    }
+    var all = fundSeries(), rg = FR.filter(function (r) { return r[0] === fRange; })[0] || FR[3];
+    var from = rg[2] ? isoAgo(rg[2]) : '0000';
+    var pts = all.filter(function (p) { return p.d >= from && fVal(p, fAcct) != null; }).map(function (p) { return { d: p.d, v: fVal(p, fAcct), a: p.a }; });
+    var name = fAcct === 'all' ? (accs.length > 1 ? 'CONSOLIDATED' : esc(accs[0].name).toUpperCase()) : esc(acctName(fAcct)).toUpperCase();
+    h += '<div class="fg"><div class="lb">FUND VALUE · ' + name + '</div>';
+    if (!pts.length) {
+      h += '<div class="fgempty">No fund value yet.<br>Add your stocks in My Stocks and your broker balance in the Accounts sub-section. Wealthora then saves the value every day and draws its growth here.</div></div>';
+      box.innerHTML = h; bindFund(box, []); return;
+    }
+    var last = pts[pts.length - 1], first = pts[0], chg = last.v - first.v, pct = first.v ? chg / first.v * 100 : 0, up = chg >= 0;
+    var col = up ? '#34D399' : '#F87171', colt = up ? '#6EE7B7' : '#FCA5A5';
+    var rLbl = { '1w': 'in 1 week', '1m': 'in 1 month', '3m': 'in 3 months', '6m': 'in 6 months', '1y': 'in 1 year', all: 'since ' + niceIso(first.d) }[fRange];
+    h += '<div class="v" id="fgV">₹' + fmt(last.v) + '</div>';
+    h += pts.length > 1 ? '<div class="ch" style="color:' + colt + '"><span class="pc" style="background:' + col + '">' + (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%</span>' + (up ? '+' : '−') + '₹' + fmt(Math.abs(chg)) + ' <small>' + rLbl + '</small></div>'
+      : '<div class="ch"><small>Today · the chart grows from here, one point every day</small></div>';
+    h += '<div class="rng" role="group" aria-label="Period">' + FR.map(function (r) { return '<button data-fr="' + r[0] + '" class="' + (fRange === r[0] ? 'on' : '') + '">' + r[1] + '</button>'; }).join('') + '</div>';
+    // chart
+    var W = 340, H = 170, T = 26, Bm = 22, R = 34, cw = W - R;
+    var vs = pts.map(function (p) { return p.v; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+    if (hi - lo < Math.max(1, hi * 0.01)) { var m = (hi + lo) / 2, pad = Math.max(1, hi * 0.01); lo = m - pad; hi = m + pad; }
+    var span = hi - lo; lo -= span * 0.08; hi += span * 0.08;
+    var X = function (i) { return pts.length === 1 ? cw / 2 : i / (pts.length - 1) * cw; };
+    var Y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - Bm); };
+    var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.v).toFixed(1); }).join(' ');
+    var svg = '<svg class="ch2" id="fgSvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Fund value from ₹' + fmt(first.v) + ' to ₹' + fmt(last.v) + '">';
+    for (var g = 0; g < 3; g++) {
+      var gv = hi - (hi - lo) * (g + 0.5) / 3, gy = Y(gv);
+      svg += '<line x1="0" x2="' + cw + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="#1E2A42"/><text x="' + (cw + 4) + '" y="' + (gy + 3).toFixed(1) + '" fill="#9AA4B8" font-size="9.5" font-family="monospace">' + compact(gv) + '</text>';
+    }
+    svg += '<line x1="0" x2="' + cw + '" y1="' + (H - Bm) + '" y2="' + (H - Bm) + '" stroke="#2A3650"/>';
+    if (pts.length > 1) svg += '<path d="' + line + ' L' + cw + ' ' + (H - Bm) + ' L0 ' + (H - Bm) + ' Z" fill="' + col + '" fill-opacity="0.10"/><path d="' + line + '" fill="none" stroke="' + col + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+    var nl = Math.min(5, pts.length);
+    for (var k = 0; k < nl; k++) {
+      var ix = nl === 1 ? pts.length - 1 : Math.round(k * (pts.length - 1) / (nl - 1));
+      svg += '<text x="' + X(ix).toFixed(1) + '" y="' + (H - 6) + '" fill="#9AA4B8" font-size="9.5" text-anchor="' + (k === 0 && nl > 1 ? 'start' : k === nl - 1 && nl > 1 ? 'end' : 'middle') + '">' + niceIso(pts[ix].d) + '</text>';
+    }
+    svg += '<g id="fgMk" style="display:none"><line id="fgL" y1="' + T + '" y2="' + (H - Bm) + '" stroke="#E6EAF2" stroke-opacity=".35" stroke-dasharray="3 3"/><circle id="fgC" r="4" fill="#0A0F1C" stroke="#E6EAF2" stroke-width="2"/>' +
+      '<rect id="fgR" y="2" width="122" height="19" rx="6" fill="#1F2A44"/><text id="fgT" y="15" text-anchor="middle" fill="#E6EAF2" font-size="10.5" font-family="monospace"></text></g>' +
+      '<circle cx="' + X(pts.length - 1).toFixed(1) + '" cy="' + Y(last.v).toFixed(1) + '" r="4.5" fill="' + col + '" stroke="#0A0F1C" stroke-width="2"/></svg>';
+    h += svg;
+    var hiP = pts.reduce(function (a, p) { return p.v > a.v ? p : a; }), loP = pts.reduce(function (a, p) { return p.v < a.v ? p : a; });
+    h += '<div class="st"><div><small>Start · ' + niceIso(first.d) + '</small><b>' + lakh(first.v) + '</b></div><div><small>Highest · ' + niceIso(hiP.d) + '</small><b style="color:#6EE7B7">' + lakh(hiP.v) + '</b></div><div><small>Lowest · ' + niceIso(loP.d) + '</small><b style="color:#FCA5A5">' + lakh(loP.v) + '</b></div></div></div>';
+    // per account
+    if (fAcct === 'all' && accs.length > 1) {
+      h += '<div class="fga">';
+      accs.forEach(function (a) {
+        var s = pts.map(function (p) { return p.a && p.a[a.id] != null ? +p.a[a.id] : null; }).filter(function (v) { return v != null; });
+        var cur = s.length ? s[s.length - 1] : 0, st = s.length ? s[0] : 0, pc = st ? (cur - st) / st * 100 : 0, g = cur >= st;
+        var sp = '';
+        if (s.length > 1) {
+          var l2 = Math.min.apply(null, s), h2 = Math.max.apply(null, s), sd = h2 - l2 || 1;
+          sp = '<svg width="80" height="28" viewBox="0 0 80 28" aria-hidden="true"><path d="' + s.map(function (v, i) { return (i ? 'L' : 'M') + (i / (s.length - 1) * 80).toFixed(1) + ' ' + (2 + (h2 - v) / sd * 24).toFixed(1); }).join(' ') + '" fill="none" stroke="' + (g ? '#34D399' : '#F87171') + '" stroke-width="1.8"/></svg>';
+        }
+        h += '<button data-fa="' + esc(a.id) + '"><span class="bar" style="background:' + acctColor(a.id) + '"></span><div class="nm"><b>' + esc(a.name) + '</b><small style="color:' + (g ? '#6EE7B7' : '#FCA5A5') + '">' + (s.length > 1 ? (pc >= 0 ? '+' : '') + pc.toFixed(1) + '%' : '—') + '</small></div>' + sp + '<div class="vv">' + lakh(cur) + '</div></button>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="fgfoot">Fund value = broker balance + stock value (F&amp;O left out), as in the Accounts sub-section. One point is saved every day; after market close it holds the closing value. Touch the chart to see any day. Included in backups.</div>';
+    box.innerHTML = h;
+    bindFund(box, pts, X, Y, W);
+  }
+  function bindFund(box, pts, X, Y, W) {
+    Array.prototype.forEach.call(box.querySelectorAll('[data-fa]'), function (b) { b.onclick = function () { fAcct = b.dataset.fa; renderFund(); }; });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-fr]'), function (b) { b.onclick = function () { fRange = b.dataset.fr; renderFund(); }; });
+    var svg = $('fgSvg');
+    if (!svg || pts.length < 2) return;
+    var pick = function (cx) {
+      var r = svg.getBoundingClientRect(), x = (cx - r.left) / r.width * W, best = 0, bd = 1e9;
+      pts.forEach(function (p, i) { var d = Math.abs(X(i) - x); if (d < bd) { bd = d; best = i; } });
+      var p = pts[best], px = X(best), py = Y(p.v);
+      $('fgMk').style.display = '';
+      $('fgL').setAttribute('x1', px); $('fgL').setAttribute('x2', px);
+      $('fgC').setAttribute('cx', px); $('fgC').setAttribute('cy', py);
+      var tx = Math.max(61, Math.min(W - 34 - 61, px));
+      $('fgR').setAttribute('x', tx - 61); $('fgT').setAttribute('x', tx);
+      $('fgT').textContent = niceIso(p.d) + ' · ' + lakh(p.v);
+      $('fgV').textContent = '₹' + fmt(p.v);
+    };
+    var end = function () { $('fgMk').style.display = 'none'; $('fgV').textContent = '₹' + fmt(pts[pts.length - 1].v); };
+    svg.addEventListener('touchstart', function (e) { pick(e.touches[0].clientX); }, { passive: true });
+    svg.addEventListener('touchmove', function (e) { pick(e.touches[0].clientX); }, { passive: true });
+    svg.addEventListener('touchend', function () { setTimeout(end, 1500); }, { passive: true });
+    svg.addEventListener('mousemove', function (e) { pick(e.clientX); });
+    svg.addEventListener('mouseleave', end);
+  }
+  function renderAccountMain() {
+    var box = $('acctBody');
     var B = balances(), accs = accounts();
     var rows = accs.map(function (a) { return { a: a, sv: 0, n: 0, fn: 0, dc: 0, b: (B[a.id] && +B[a.id].v) || 0, t0: B[a.id] && B[a.id].t }; });
     var byId = {}; rows.forEach(function (r) { byId[r.a.id] = r; });
@@ -2347,9 +2631,24 @@ body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
       load();
     } else if (ev === 'resume') {
       load();
+    } else if (ev === 'lock') {
+      lockAsked = false; lockErr = '';
+      load();
+    } else if (ev === 'auth') {
+      if (!d.token) {                       // unlocking the app
+        if (d.ok) { lockErr = ''; load(); }
+        else { lockErr = d.err || ''; renderLock(); }
+      } else {
+        var fn = pendAuth[d.token]; delete pendAuth[d.token];
+        if (d.ok && fn) fn();
+        else if (!d.ok && d.err) toast(d.err, true);
+        else if (!d.ok) toast('Not verified · nothing changed', true);
+        load();
+      }
     }
   };
   window.goBack = function () {
+    if (isLocked()) return false;
     if (document.body.classList.contains('dopen')) { closeDrawer(); return true; }
     if (view !== 'dashboard') { show('dashboard'); return true; }
     return false;
