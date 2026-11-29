@@ -253,6 +253,11 @@ public final class Store {
 
     public synchronized void saveNews(JSONObject o) { put("news", o); }
 
+    /** Last GIFT Nifty value fetched by the person (News tab). */
+    public synchronized JSONObject gift() { return obj("gift"); }
+
+    public synchronized void saveGift(JSONObject o) { put("gift", o); }
+
     /** Replaces the alert history (used by restore). */
     public synchronized void saveHistory(JSONArray a) { put("history", a); }
 

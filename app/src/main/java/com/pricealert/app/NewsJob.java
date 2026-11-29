@@ -27,6 +27,7 @@ import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -43,10 +44,11 @@ public class NewsJob extends JobService {
     private static final int JOB_ID = 7301;
     /** Minutes after midnight IST. */
     static final int[] SLOTS = {8 * 60 + 30, 9 * 60 + 30, 14 * 60, 19 * 60, 22 * 60};
-    private static final long KEEP_MS = 10L * 24 * 3600 * 1000;
+    private static final long KEEP_MS = 4L * 24 * 3600 * 1000;   // old stories stay 4 days
     private static final int MAX_ITEMS = 400, PER_STOCK = 5, PER_MARKET = 8, MAX_STOCKS = 60;
     private static final String UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36";
     private static volatile boolean running = false;
+    private static final String MKT = "#MARKET";
 
     // ---------- schedule ----------
     static long slotTime(LocalDate d, int min) {
@@ -154,6 +156,20 @@ public class NewsJob extends JobService {
             all.addAll(mine.keySet());
             all.addAll(alerts.keySet());
 
+            // newest story already in the tab, per stock and for market news: only newer stories are added
+            Map<String, Long> newest = new HashMap<>();
+            JSONArray before = s.news().optJSONArray("items");
+            if (before != null) for (int i = 0; i < before.length(); i++) {
+                JSONObject o = before.optJSONObject(i);
+                if (o == null) continue;
+                long ts = o.optLong("ts", 0);
+                JSONArray sy = o.optJSONArray("syms");
+                if (sy != null) for (int k = 0; k < sy.length(); k++) {
+                    Long cur = newest.get(sy.optString(k));
+                    if (cur == null || ts > cur) newest.put(sy.optString(k), ts);
+                }
+                if (o.optBoolean("mkt")) { Long cur = newest.get(MKT); if (cur == null || ts > cur) newest.put(MKT, ts); }
+            }
             Map<String, JSONObject> got = new LinkedHashMap<>();
             int ok = 0, n = 0;
             for (String sym : all) {
@@ -161,18 +177,20 @@ public class NewsJob extends JobService {
                 JSONObject qt = q.optJSONObject(sym);
                 String name = qt == null ? "" : cleanName(qt.optString("name", ""));
                 String query = name.length() > 3 && !name.equalsIgnoreCase(sym)
-                        ? "\"" + name + "\" share when:7d" : sym + " NSE share when:7d";
+                        ? "\"" + name + "\" share when:4d" : sym + " NSE share when:4d";
                 try {
                     List<JSONObject> items = rss(query, PER_STOCK);
                     ok++;
-                    for (JSONObject it : items) add(got, it, sym, false);
+                    Long nw = newest.get(sym);
+                    for (JSONObject it : items) if (nw == null || it.optLong("ts", 0) > nw) add(got, it, sym, false);
                 } catch (Exception ignored) { }
             }
             for (String query : new String[]{"Sensex Nifty stock market when:1d", "Indian stock market RBI SEBI FII when:2d"}) {
                 try {
                     List<JSONObject> items = rss(query, PER_MARKET);
                     ok++;
-                    for (JSONObject it : items) add(got, it, null, true);
+                    Long nw = newest.get(MKT);
+                    for (JSONObject it : items) if (nw == null || it.optLong("ts", 0) > nw) add(got, it, null, true);
                 } catch (Exception ignored) { }
             }
 
@@ -183,6 +201,7 @@ public class NewsJob extends JobService {
                 JSONObject o = old.optJSONObject(i);
                 if (o == null) continue;
                 JSONObject g = got.get(o.optString("id"));
+                if (now - o.optLong("ts", 0) >= KEEP_MS) { got.remove(o.optString("id")); continue; }
                 if (g != null) {
                     if (o.optBoolean("read")) g.put("read", true);
                     mergeSyms(g, o.optJSONArray("syms"));
@@ -194,7 +213,9 @@ public class NewsJob extends JobService {
             List<JSONObject> list = new ArrayList<>(got.values());
             Collections.sort(list, (a, b) -> Long.compare(b.optLong("ts", 0), a.optLong("ts", 0)));   // latest first
             JSONArray out = new JSONArray();
-            for (int i = 0; i < list.size() && i < MAX_ITEMS; i++) out.put(list.get(i));
+            for (int i = 0; i < list.size() && out.length() < MAX_ITEMS; i++) {
+                if (now - list.get(i).optLong("ts", 0) < KEEP_MS) out.put(list.get(i));   // only the last 4 days
+            }
             JSONObject res = new JSONObject();
             res.put("items", out);
             res.put("t", ok > 0 ? now : prev.optLong("t", 0));

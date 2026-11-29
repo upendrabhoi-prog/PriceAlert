@@ -79,6 +79,7 @@ public class Bridge {
             o.put("fundLog", s.fundLog());
             o.put("lock", Lock.state(ctx()));
             o.put("news", s.news());
+            o.put("gift", s.gift());
             try { o.put("appVersion", act.getPackageManager().getPackageInfo(act.getPackageName(), 0).versionName); } catch (Exception ignored) { }
             JSONObject bk = s.backupInfo();
             JSONObject bo = new JSONObject();
@@ -317,6 +318,19 @@ public class Bridge {
             boolean ok = NewsJob.fetch(ctx());
             emit("news", ok ? "ok" : "err");
         }, "news-now").start();
+    }
+
+    /** Fetches GIFT Nifty, only when the person taps refresh. Result: "gift" event ("ok" or an error). */
+    @JavascriptInterface
+    public void giftRefresh() {
+        new Thread(() -> {
+            try {
+                Store.get(ctx()).saveGift(PriceFetcher.giftNifty());
+                emit("gift", "ok");
+            } catch (Exception e) {
+                emit("gift", "Could not get GIFT Nifty right now. Try again in a moment.");
+            }
+        }, "gift").start();
     }
 
     /** Marks one story read ("all" = every story). */

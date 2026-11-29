@@ -125,6 +125,32 @@ public final class PriceFetcher {
         cookieTime = System.currentTimeMillis();
     }
 
+    /**
+     * GIFT Nifty (NSE IX NIFTY futures) from NSE's market status. Only called when the person taps
+     * refresh on the News tab. Returns {last, chg, pct, prev, ts (exchange time), t (fetch time)}.
+     */
+    public static JSONObject giftNifty() throws Exception {
+        warmNse(false);
+        String body;
+        try {
+            body = get(NSE + "/api/marketStatus", NSE + "/", true);
+        } catch (HttpError e) {
+            warmNse(true);
+            body = get(NSE + "/api/marketStatus", NSE + "/", true);
+        }
+        JSONObject g = new JSONObject(body).optJSONObject("giftnifty");
+        if (g == null || !(g.optDouble("LASTPRICE", 0) > 0)) throw new IOException("GIFT Nifty value not available right now");
+        double last = g.optDouble("LASTPRICE"), chg = g.optDouble("DAYCHANGE", 0);
+        JSONObject o = new JSONObject();
+        o.put("last", last);
+        o.put("chg", chg);
+        o.put("pct", g.optDouble("PERCHANGE", last - chg != 0 ? chg / (last - chg) * 100 : 0));
+        o.put("prev", last - chg);
+        o.put("ts", g.optString("TIMESTMP", ""));
+        o.put("t", System.currentTimeMillis());
+        return o;
+    }
+
     private static Quote nse(String sym) throws Exception {
         warmNse(false);
         String url = NSE + "/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=" + enc(sym);
