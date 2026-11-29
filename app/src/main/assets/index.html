@@ -27,6 +27,25 @@ header.top.sh{border-bottom-color:var(--line)}
 .dot.off{background:#64748B}
 main{flex:1;padding:0 14px 96px}
 .view{display:none}.view.on{display:block}
+.view.pvl>:not(.pvlock){display:none!important}.pvlock{display:none}.view.pvl>.pvlock{display:block}
+.pvc{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 22px 22px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pvc .li{width:72px;height:72px;border-radius:22px;background:#3A2A0B;border:1px solid #7A5A14;color:#FBBF24;display:flex;align-items:center;justify-content:center}
+.pvc b{margin-top:16px;font-size:20px}.pvc p{margin:8px 0 0;font-size:13px;color:#B8C0D0;line-height:1.55}
+.pvc button{margin-top:22px;width:100%;height:52px;border-radius:14px;border:0;background:var(--acc);color:#0A0F1C;font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px}
+.pvc small{margin-top:10px;font-size:12px;color:var(--mut)}
+.pvi{margin:12px 0 0;background:#0E2236;border:1px solid #17406A;border-radius:14px;padding:12px 14px;font-size:12px;color:#BAE6FD;line-height:1.55;display:flex;gap:10px}.pvi b{color:var(--tx)}
+.pvs{display:flex;flex-direction:column;gap:8px;margin-top:12px}.pvs>div:first-child{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut);margin:4px 2px 0}
+.pvs .sk{height:54px;border-radius:14px;background:var(--card);border:1px solid #1A2438;display:flex;align-items:center;padding:0 14px;gap:12px}.pvs .sk>span{width:30px;height:30px;border-radius:8px;background:#1A2438}.pvs .sk i{display:block;height:9px;border-radius:5px;background:#1E2A42}.pvs .sk em{margin-left:auto;font-style:normal;font-family:var(--mono);color:#3B4763;letter-spacing:2px}
+.pvopen{margin:8px 0 0;background:#0B3B2E;border:1px solid #1F6F55;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;font-size:12px;color:#A7F3D0}
+nav.bot .pvb{position:absolute;top:2px;left:calc(50% + 6px);width:16px;height:16px;border-radius:50%;background:#0D1424;display:none;align-items:center;justify-content:center}nav.bot .pvb.l{display:flex;color:#FBBF24}nav.bot .pvb.o{display:flex;color:#34D399}nav.bot .pvb svg{width:11px!important;height:11px!important}
+.pvp .hd{display:flex;align-items:center;gap:12px}.pvp .hd .ic{width:42px;height:42px;border-radius:12px;background:#3A2A0B;color:#FBBF24;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pvp .hd>div{flex:1;min-width:0}.pvp .hd h3{margin:0}.pvp .hd small{display:block;font-size:12px;margin-top:3px;line-height:1.4}
+.pvp .tr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #1A2438}.pvp .tr:first-of-type{margin-top:12px}
+.pvp .tr .ic{width:38px;height:38px;border-radius:11px;background:#0E2236;color:#7DD3FC;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pvp .tr>div{flex:1;min-width:0}.pvp .tr b{display:block;font-size:14px}.pvp .tr small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.pvp.off .tr{opacity:.45}
+.pvp .nb{margin-top:10px;font-size:12px;color:var(--mut);line-height:1.5}
+.pvp .lk{margin-top:12px;width:100%;height:46px;border-radius:12px;border:1px solid #7A5A14;background:#3A2A0B;color:#FDE68A;font:inherit;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left}
 .tile small{font-size:11px;color:var(--mut)}
@@ -684,12 +703,14 @@ body.locked .app{visibility:hidden}
 
     <!-- REALISED -->
     <section class="view" id="v-real">
+      <div class="pvlock" id="pv-real"></div>
       <div id="rAdd"></div>
       <div id="real"></div>
     </section>
 
     <!-- PORTFOLIO -->
     <section class="view" id="v-port">
+      <div class="pvlock" id="pv-port"></div>
       <div id="port"></div>
     </section>
 
@@ -700,6 +721,7 @@ body.locked .app{visibility:hidden}
 
     <!-- ACCOUNT -->
     <section class="view" id="v-acct">
+      <div class="pvlock" id="pv-acct"></div>
       <div id="acct"></div>
     </section>
 
@@ -722,7 +744,7 @@ body.locked .app{visibility:hidden}
     <!-- ABOUT -->
     <section class="view" id="v-about">
       <div class="abt">
-        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.6</span> · Portfolio &amp; price alerts</small></div>
+        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.7</span> · Portfolio &amp; price alerts</small></div>
         <div class="dev"><small>DEVELOPED BY</small><b>Prof. Upendra R. Bhoi</b><p>A personal app to track stocks, alerts and funds across all trading accounts.</p></div>
         <div class="ft"><h3>Features</h3><div class="g"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Buy &amp; target alerts</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/></svg>Portfolio by account</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/></svg>Watchlist &amp; Dashboard</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/></svg>Realised P&amp;L</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Fund growth chart</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fingerprint / PIN lock</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Backup &amp; restore</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home-screen widgets</div></div></div>
         <div class="inf">
@@ -735,6 +757,7 @@ body.locked .app{visibility:hidden}
 
     <!-- MY STOCKS -->
     <section class="view" id="v-my">
+      <div class="pvlock" id="pv-my"></div>
       <div class="sect" style="margin-top:8px"><b>My stocks</b><small id="myCount"></small></div>
       <div class="acchips" id="myAcct"></div>
       <div class="list" id="hlist"></div>
@@ -779,6 +802,8 @@ body.locked .app{visibility:hidden}
           <button class="sw" id="swMon" aria-label="Background monitoring"></button>
         </div>
       </div>
+
+      <div class="panel pvp" id="privPanel"></div>
 
       <div class="panel bk">
         <h3>Backup &amp; restore</h3>
@@ -888,16 +913,16 @@ body.locked .app{visibility:hidden}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.6 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.7 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
   <nav class="bot">
     <button data-v="dashboard" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
     <button data-v="watch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Watchlist</button>
-    <button data-v="port"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Portfolio</button>
-    <button data-v="real"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/><path d="M15 7h4v4"/></svg>Realised</button>
-    <button data-v="acct"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l3-3h11v3"/><circle cx="16.5" cy="14" r="1.5"/></svg>Account</button>
+    <button data-v="port"><span class="pvb" id="pvb-port"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Portfolio</button>
+    <button data-v="real"><span class="pvb" id="pvb-real"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/><path d="M15 7h4v4"/></svg>Realised</button>
+    <button data-v="acct"><span class="pvb" id="pvb-acct"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l3-3h11v3"/><circle cx="16.5" cy="14" r="1.5"/></svg>Account</button>
   </nav>
   <div class="dscrim" id="dScrim"></div>
   <div class="drw" id="drawer" role="dialog" aria-label="Menu">
@@ -1201,6 +1226,7 @@ body.locked .app{visibility:hidden}
 
   function renderSettings() {
     var st = S.settings;
+    renderPrivPanel();
     renderBackup();
     renderAccounts();
     renderSectors();
@@ -2336,6 +2362,7 @@ body.locked .app{visibility:hidden}
 
   function render() {
     if (!S) return;
+    applyPriv();
     ensureCards(S.slots.length);
     ensureHoldings(holdings().length);
     renderStatus();
@@ -2410,6 +2437,7 @@ body.locked .app{visibility:hidden}
       b.className = 'di' + (b.dataset.v === v ? ' on' : '');
     });
     window.scrollTo(0, 0);
+    applyPriv();
     renderIdx();
     if (S) { if (v === 'settings') renderSettings(); if (v === 'dashboard') renderDashboard(); if (v === 'watch') renderWatch(); if (v === 'port') renderPortfolio(); if (v === 'real') renderRealised(); if (v === 'acct') renderAccount(); if (v === 'news') { try { localStorage.setItem('newsSeen', Date.now()); } catch (e) {} renderNews(); } if (v === 'global') renderGlobal(); if (v === 'bio') renderBio(); if (v === 'about' && S.appVersion) $('abVer').textContent = S.appVersion; renderHistory(); }
   }
@@ -2582,6 +2610,79 @@ body.locked .app{visibility:hidden}
     if ($('lkFp')) $('lkFp').onclick = function () { lockErr = ''; A.unlock('fp'); };
     if ($('lkPin')) $('lkPin').onclick = function () { lockErr = ''; A.unlock('pin'); };
     if (!lockAsked) { lockAsked = true; setTimeout(function () { if (isLocked()) A.unlock(fp ? 'fp' : 'pin'); }, 250); }
+  }
+  // ---------- private tabs lock ----------
+  var PRIV = [['port', 'Portfolio', 'Holdings and unrealised P&amp;L', '<path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>'],
+    ['real', 'Realised', 'Booked profit and loss', '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'],
+    ['acct', 'Account', 'Fund values and growth chart', '<rect x="2" y="5" width="20" height="15" rx="2"/><path d="M16 12h2"/><path d="M2 9h20"/>'],
+    ['my', 'My Stocks', 'Your stock list with quantity and value', '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>']];
+  var PV_LOCK = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', PV_OPEN = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>';
+  var PV_FP = '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>';
+  function pvSvg(p, n) { return '<svg width="' + (n || 20) + '" height="' + (n || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
+  function privOn() { return !!(S && S.settings && S.settings.privOn); }
+  function privTab(v) { var t = S && S.settings && S.settings.privTabs; return !t || t[v] !== false; }
+  function privCan() { var l = S && S.lock; return !!(l && (l.fpAvail || l.pinAvail)); }
+  function privOpenNow() { return !!(S && S.lock && S.lock.privOpen); }
+  function privLocked(v) { return privOn() && privTab(v) && privCan() && !privOpenNow(); }
+  function privNames() { return PRIV.filter(function (p) { return privTab(p[0]); }).map(function (p) { return p[1]; }); }
+  function privUnlock() {
+    confirmThen('priv', function () { A.privOpen(true); S.lock.privOpen = true; toast('✓ Private tabs unlocked'); applyPriv(); });
+  }
+  function applyPriv() {
+    if (!S) return;
+    PRIV.forEach(function (p) {
+      var v = p[0], sec = $('v-' + v), box = $('pv-' + v), lk = privLocked(v);
+      if (sec) sec.classList.toggle('pvl', lk);
+      var b = $('pvb-' + v);
+      if (b) {
+        var guarded = privOn() && privTab(v) && privCan();
+        b.className = 'pvb' + (guarded ? (lk ? ' l' : ' o') : '');
+        b.innerHTML = guarded ? pvSvg(lk ? PV_LOCK : PV_OPEN, 11) : '';
+      }
+      if (!box) return;
+      if (lk) {
+        var nm = privNames();
+        box.innerHTML = '<div class="pvc"><span class="li">' + pvSvg(PV_LOCK, 34) + '</span><b>' + p[1] + ' is private</b><p>Verify it\'s you to see this tab.</p>' +
+          '<button class="pvu">' + pvSvg(PV_FP, 20) + 'Unlock</button><small>Fingerprint, face or phone PIN</small></div>' +
+          '<div class="pvi"><span style="flex-shrink:0;margin-top:1px">' + pvSvg('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 18) + '</span><span>One unlock opens all private tabs: <b>' + nm.join(', ').replace(/, ([^,]*)$/, ' and $1') + '</b>. They stay open until you remove Wealthora from recent apps.</span></div>' +
+          '<div class="pvs"><div>HIDDEN UNTIL UNLOCKED</div>' + [60, 48, 70].map(function (w) { return '<div class="sk"><span></span><span style="flex:1;width:auto;height:auto;background:none;display:flex;flex-direction:column;gap:6px"><i style="width:' + w + '%"></i><i style="width:40%;height:7px;background:#172036"></i></span><em>••••••</em></div>'; }).join('') + '</div>';
+        box.querySelector('.pvu').onclick = privUnlock;
+      } else if (privOn() && privTab(v) && privCan()) {
+        box.innerHTML = '';
+      } else box.innerHTML = '';
+      var strip = sec && sec.querySelector('.pvopen');
+      var wantStrip = !lk && privOn() && privTab(v) && privCan();
+      if (wantStrip && !strip && sec) { strip = document.createElement('div'); strip.className = 'pvopen'; strip.innerHTML = pvSvg(PV_OPEN, 16) + '<span style="flex:1">Private tabs unlocked · locks again when removed from recent apps</span>'; sec.insertBefore(strip, box.nextSibling); }
+      if (!wantStrip && strip) strip.remove();
+    });
+  }
+  function renderPrivPanel() {
+    var el = $('privPanel'); if (!el) return;
+    var on = privOn(), can = privCan();
+    var sub = !can ? '<span style="color:#FCA5A5">Set a fingerprint or screen-lock PIN on your phone first</span>' : on ? '<span style="color:#A7F3D0">On · fingerprint, face or PIN</span>' : '<span style="color:var(--mut)">Off · tabs stay open until you turn this on again</span>';
+    var h = '<div class="hd"><span class="ic">' + pvSvg(PV_LOCK, 22) + '</span><div><h3>Private tabs lock</h3><small>' + sub + '</small></div><button class="sw' + (on ? ' on' : '') + '" id="pvSw" aria-label="Private tabs lock" aria-pressed="' + on + '"></button></div>';
+    PRIV.forEach(function (p) {
+      var t = privTab(p[0]);
+      h += '<div class="tr"><span class="ic">' + pvSvg(p[3], 20) + '</span><div><b>' + p[1] + '</b><small>' + p[2] + '</small></div><button class="sw' + (t ? ' on' : '') + '" data-pv="' + p[0] + '" aria-label="' + p[1] + ' lock" aria-pressed="' + t + '"' + (on ? '' : ' disabled') + '></button></div>';
+    });
+    h += '<div class="nb"><b style="color:var(--tx)">Locks again</b> when Wealthora is removed from recent apps, or the phone restarts.</div>';
+    if (on && can) h += '<button class="lk" id="pvLockNow">' + pvSvg(PV_LOCK, 17) + 'Lock private tabs now</button>';
+    h += '<div class="nb" style="text-align:center">Turning the lock off, or switching off a tab, asks for your fingerprint, face or PIN first. Separate from the whole-app lock in the Biometric tab.</div>';
+    el.className = 'panel pvp' + (on ? '' : ' off');
+    el.innerHTML = h;
+    $('pvSw').onclick = function () {
+      if (!can) { toast('Set a fingerprint or screen-lock PIN on your phone first', true); return; }
+      if (!on) { A.privOpen(false); S.lock.privOpen = false; saveLock({ privOn: true }, '🔒 Private tabs locked'); }
+      else confirmThen('privoff', function () { A.privOpen(true); S.lock.privOpen = true; saveLock({ privOn: false }, 'Private tabs lock turned off'); });
+    };
+    Array.prototype.forEach.call(el.querySelectorAll('[data-pv]'), function (b) {
+      b.onclick = function () {
+        var v = b.dataset.pv, cur = privTab(v);
+        var set = function () { var t = {}; var o = (S.settings && S.settings.privTabs) || {}; for (var k in o) t[k] = o[k]; t[v] = !cur; saveLock({ privTabs: t }, (cur ? 'Unlocked: ' : '🔒 Locked: ') + PRIV.filter(function (p) { return p[0] === v; })[0][1]); };
+        if (cur) confirmThen('privtab', set); else set();
+      };
+    });
+    var ln = $('pvLockNow'); if (ln) ln.onclick = function () { A.privOpen(false); S.lock.privOpen = false; toast('🔒 Private tabs locked'); applyPriv(); };
   }
   function confirmThen(token, fn) { pendAuth[token] = fn; A.confirmOwner(token); }
   function saveLock(o, msg) {
