@@ -191,7 +191,6 @@ public class Bridge {
                 r.put("asked", res.asked);
                 r.put("got", res.got);
                 r.put("err", res.error);
-                r.put("closed", res.closed);
             } catch (Exception e) {
                 try { r.put("err", String.valueOf(e.getMessage())); } catch (JSONException ignored) { }
             }
