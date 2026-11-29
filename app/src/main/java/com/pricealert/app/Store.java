@@ -258,6 +258,11 @@ public final class Store {
 
     public synchronized void saveGift(JSONObject o) { put("gift", o); }
 
+    /** Last global indices fetched by the person (Global Indices tab). */
+    public synchronized JSONObject global() { return obj("global"); }
+
+    public synchronized void saveGlobal(JSONObject o) { put("global", o); }
+
     /** Replaces the alert history (used by restore). */
     public synchronized void saveHistory(JSONArray a) { put("history", a); }
 

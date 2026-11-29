@@ -80,6 +80,7 @@ public class Bridge {
             o.put("lock", Lock.state(ctx()));
             o.put("news", s.news());
             o.put("gift", s.gift());
+            o.put("global", s.global());
             try { o.put("appVersion", act.getPackageManager().getPackageInfo(act.getPackageName(), 0).versionName); } catch (Exception ignored) { }
             JSONObject bk = s.backupInfo();
             JSONObject bo = new JSONObject();
@@ -331,6 +332,19 @@ public class Bridge {
                 emit("gift", "Could not get GIFT Nifty right now. Try again in a moment.");
             }
         }, "gift").start();
+    }
+
+    /** Fetches the global indices, only when the person taps refresh. Result: "global" event. */
+    @JavascriptInterface
+    public void globalRefresh() {
+        new Thread(() -> {
+            try {
+                Store.get(ctx()).saveGlobal(PriceFetcher.globalIndices());
+                emit("global", "ok");
+            } catch (Exception e) {
+                emit("global", "Could not get the global indices right now. Try again in a moment.");
+            }
+        }, "global").start();
     }
 
     /** Marks one story read ("all" = every story). */

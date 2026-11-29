@@ -151,6 +151,59 @@ public final class PriceFetcher {
         return o;
     }
 
+    /** Global indices for the Global Indices tab: id, name, country, code, region, Google code, Yahoo code. */
+    private static final String[][] GLOBAL = {
+            {"DJI", "Dow Jones", "United States", "US", "AMERICAS", ".DJI:INDEXDJX", "^DJI"},
+            {"SPX", "S&P 500", "United States", "US", "AMERICAS", ".INX:INDEXSP", "^GSPC"},
+            {"IXIC", "Nasdaq", "United States", "US", "AMERICAS", ".IXIC:INDEXNASDAQ", "^IXIC"},
+            {"TSX", "S&P/TSX", "Canada", "CA", "AMERICAS", "OSPTX:INDEXTSI", "^GSPTSE"},
+            {"BVSP", "Bovespa", "Brazil", "BR", "AMERICAS", "IBOV:INDEXBVMF", "^BVSP"},
+            {"FTSE", "FTSE 100", "United Kingdom", "UK", "EUROPE", "UKX:INDEXFTSE", "^FTSE"},
+            {"DAX", "DAX", "Germany", "DE", "EUROPE", "DAX:INDEXDB", "^GDAXI"},
+            {"CAC", "CAC 40", "France", "FR", "EUROPE", "PX1:INDEXEURO", "^FCHI"},
+            {"SX5E", "Euro Stoxx 50", "Eurozone", "EU", "EUROPE", "SX5E:INDEXSTOXX", "^STOXX50E"},
+            {"N225", "Nikkei 225", "Japan", "JP", "ASIA-PACIFIC", "NI225:INDEXNIKKEI", "^N225"},
+            {"HSI", "Hang Seng", "Hong Kong", "HK", "ASIA-PACIFIC", "HSI:INDEXHANGSENG", "^HSI"},
+            {"SSE", "Shanghai", "China", "CN", "ASIA-PACIFIC", "000001:SHA", "000001.SS"},
+            {"KOSPI", "KOSPI", "South Korea", "KR", "ASIA-PACIFIC", "KOSPI:KRX", "^KS11"},
+            {"ASX", "S&P/ASX 200", "Australia", "AU", "ASIA-PACIFIC", "XJO:INDEXASX", "^AXJO"},
+            {"TWII", "Taiwan Weighted", "Taiwan", "TW", "ASIA-PACIFIC", "IX0001:TPE", "^TWII"},
+    };
+
+    /** Fetches all global indices (only when the person taps refresh on the Global Indices tab). */
+    public static JSONObject globalIndices() throws Exception {
+        List<java.util.concurrent.Future<Quote>> fut = new ArrayList<>();
+        for (String[] g : GLOBAL) {
+            fut.add(POOL.submit(() -> {
+                Quote q = null;
+                try { q = yahoo(g[6], g[0]); } catch (Exception ignored) { }
+                if (q == null || !q.hasChange) {
+                    try { Quote q2 = google(g[5], g[0]); if (q2 != null) q = q2; } catch (Exception ignored) { }
+                }
+                return q;
+            }));
+        }
+        JSONArray items = new JSONArray();
+        int ok = 0;
+        for (int i = 0; i < GLOBAL.length; i++) {
+            String[] g = GLOBAL[i];
+            Quote q = null;
+            try { q = fut.get(i).get(25, java.util.concurrent.TimeUnit.SECONDS); } catch (Exception ignored) { }
+            JSONObject o = new JSONObject();
+            o.put("id", g[0]); o.put("name", g[1]); o.put("ctry", g[2]); o.put("cc", g[3]); o.put("reg", g[4]);
+            if (q != null && q.price > 0) {
+                o.put("last", q.price); o.put("chg", q.chg); o.put("pct", q.pchg); o.put("has", q.hasChange);
+                ok++;
+            }
+            items.put(o);
+        }
+        if (ok == 0) throw new IOException("Could not reach the market data sites");
+        JSONObject r = new JSONObject();
+        r.put("items", items);
+        r.put("t", System.currentTimeMillis());
+        return r;
+    }
+
     private static Quote nse(String sym) throws Exception {
         warmNse(false);
         String url = NSE + "/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=" + enc(sym);
