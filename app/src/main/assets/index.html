@@ -579,6 +579,40 @@ body.locked .app{visibility:hidden}
 .abt .inf .i.g{background:#14532D;color:#86EFAC}
 .abt .inf b{display:block;font-size:13.5px}.abt .inf small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
 .abt .note{margin:4px 0 0;font-size:11px;color:var(--mut);text-align:center}
+/* ---------- news ---------- */
+.nhd{display:flex;align-items:center;gap:12px;margin:8px 2px 12px}.nhd>div{flex:1;min-width:0}
+.nhd b{display:block;font-size:19px}.nhd small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.ntabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:10px}
+.ntabs button{height:38px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-weight:700;font-size:12.5px}
+.ntabs button.on{background:var(--acc);color:#0A0F1C}
+.nchips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.nchips button{flex-shrink:0;height:32px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:#C9D1E0;font-size:12px;font-weight:600;padding:0 12px;white-space:nowrap}
+.nchips button span{color:var(--mut)}
+.nchips button.on{background:#16233B;border-color:#1E3A5F;color:#7DD3FC;font-weight:700}
+.nerr{background:#2A2110;border:1px solid #7A5A12;color:#FCD34D;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-bottom:12px}
+.ntop{display:block;width:100%;text-align:left;color:inherit;border-radius:18px;padding:16px;background:linear-gradient(150deg,#132A4A,#111829 70%);border:1px solid #1E3A5F;margin-bottom:12px}
+.ntop .t1{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--mut)}
+.ntop .lb{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:var(--acc);color:#0A0F1C}
+.ntop b{display:block;margin-top:10px;font-size:17px;line-height:1.35}
+.ntop .t2{margin-top:10px;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.ntop .t2 em{font-style:normal;color:#C9D1E0;font-weight:600}
+.ntop .rd{margin-left:auto;display:flex;align-items:center;gap:4px;color:#7DD3FC;font-weight:600}
+.nlh{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 8px}.nlh b{font-size:14px}
+.nlh button{border:0;background:transparent;color:#7DD3FC;font-size:12px;font-weight:600;height:32px}
+.nit{display:flex;gap:10px;width:100%;text-align:left;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.nit .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:6px;flex-shrink:0}
+.nit.rd .dot{background:transparent}.nit.rd b{color:#C9D1E0}
+.nit .bd2{flex:1;min-width:0}
+.nit .tgs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nit .sy{font-size:11px;font-weight:800}
+.nit .tg{font-size:9.5px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px}
+.nit .tg.m{background:#14532D;color:#86EFAC}.nit .tg.a{background:#16233B;color:#7DD3FC}.nit .tg.i{background:#3D3112;color:#FCD34D}
+.nit .pc{margin-left:auto;font-family:var(--mono);font-size:11.5px;font-weight:700}.nit .pc.g{color:#6EE7B7}.nit .pc.r{color:#FCA5A5}
+.nit b{display:block;margin-top:6px;font-size:14px;font-weight:600;line-height:1.4}
+.nit small{display:block;margin-top:6px;font-size:11.5px;color:var(--mut)}
+.nmore{width:100%;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:#7DD3FC;font-weight:600}
+.nft{font-size:11px;color:var(--mut);text-align:center;margin:14px 8px;line-height:1.5}
+.drw .bd.nw{background:#EF4444;color:#fff}
 </style>
 </head>
 <body>
@@ -635,6 +669,11 @@ body.locked .app{visibility:hidden}
       <div id="acct"></div>
     </section>
 
+    <!-- NEWS -->
+    <section class="view" id="v-news">
+      <div id="news"></div>
+    </section>
+
     <!-- BIOMETRIC -->
     <section class="view bio" id="v-bio">
       <div class="sect" style="margin-top:8px"><div><b style="font-size:18px">Biometric</b><br><small>Lock Wealthora with your phone's fingerprint or PIN</small></div></div>
@@ -644,7 +683,7 @@ body.locked .app{visibility:hidden}
     <!-- ABOUT -->
     <section class="view" id="v-about">
       <div class="abt">
-        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.2</span> · Portfolio &amp; price alerts</small></div>
+        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.3</span> · Portfolio &amp; price alerts</small></div>
         <div class="dev"><small>DEVELOPED BY</small><b>Prof. Upendra R. Bhoi</b><p>A personal app to track stocks, alerts and funds across all trading accounts.</p></div>
         <div class="ft"><h3>Features</h3><div class="g"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Buy &amp; target alerts</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/></svg>Portfolio by account</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/></svg>Watchlist &amp; Dashboard</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/></svg>Realised P&amp;L</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Fund growth chart</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fingerprint / PIN lock</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Backup &amp; restore</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home-screen widgets</div></div></div>
         <div class="inf">
@@ -810,7 +849,7 @@ body.locked .app{visibility:hidden}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.2 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.3 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -828,6 +867,7 @@ body.locked .app{visibility:hidden}
     <button class="di" data-v="my"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 11v5M9.5 13.5h5"/></svg></span><span><b>My Stocks</b><small>Add or edit what you own</small></span></button>
     <button class="di" data-v="alerts"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span><b>Alerts</b><small>Set buy-price alerts</small></span></button>
     <button class="di" data-v="history"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>History</b><small>Alerts &amp; targets hit</small></span><span class="bd" id="histBadge"></span></button>
+    <button class="di" data-v="news"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg></span><span><b>News</b><small>Your stocks &amp; market news</small></span><span class="bd nw" id="newsBadge"></span></button>
     <button class="di" data-v="bio"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span><span><b>Biometric</b><small>Fingerprint or PIN app lock</small></span><span class="bd bio off" id="bioBadge">OFF</span></button>
     <button class="di" data-v="about"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></svg></span><span><b>About</b><small>App info &amp; version</small></span></button>
     <div class="tip">Tip: swipe right from the left edge to open this menu</div>
@@ -2267,6 +2307,8 @@ body.locked .app{visibility:hidden}
     if (view === 'real') { renderRealised(); renderRAdd(); }
     if (view === 'acct') renderAccount();
     if (view === 'bio') renderBio();
+    if (view === 'news') renderNews();
+    renderNewsBadge();
     renderBioBadge();
     renderLock();
     renderHoldings();
@@ -2317,7 +2359,7 @@ body.locked .app{visibility:hidden}
     view = v;
     $('searchBox').style.display = v === 'alerts' ? 'flex' : 'none';
     closeDrawer();
-    ['dashboard', 'port', 'real', 'watch', 'acct', 'my', 'alerts', 'history', 'bio', 'about', 'settings'].forEach(function (n) {
+    ['dashboard', 'port', 'real', 'watch', 'acct', 'my', 'alerts', 'history', 'news', 'bio', 'about', 'settings'].forEach(function (n) {
       $('v-' + n).className = 'view' + (n === v ? ' on' : '');
     });
     Array.prototype.forEach.call(document.querySelectorAll('nav.bot button'), function (b) {
@@ -2328,7 +2370,7 @@ body.locked .app{visibility:hidden}
     });
     window.scrollTo(0, 0);
     renderIdx();
-    if (S) { if (v === 'settings') renderSettings(); if (v === 'dashboard') renderDashboard(); if (v === 'watch') renderWatch(); if (v === 'port') renderPortfolio(); if (v === 'real') renderRealised(); if (v === 'acct') renderAccount(); if (v === 'bio') renderBio(); if (v === 'about' && S.appVersion) $('abVer').textContent = S.appVersion; renderHistory(); }
+    if (S) { if (v === 'settings') renderSettings(); if (v === 'dashboard') renderDashboard(); if (v === 'watch') renderWatch(); if (v === 'port') renderPortfolio(); if (v === 'real') renderRealised(); if (v === 'acct') renderAccount(); if (v === 'news') { try { localStorage.setItem('newsSeen', Date.now()); } catch (e) {} renderNews(); } if (v === 'bio') renderBio(); if (v === 'about' && S.appVersion) $('abVer').textContent = S.appVersion; renderHistory(); }
   }
 
   // ---------- side menu ----------
@@ -2343,6 +2385,92 @@ body.locked .app{visibility:hidden}
     if (d === dayKey(now)) return 'today ' + tm(t);
     if (d === dayKey(now - 86400000)) return 'yesterday ' + tm(t);
     return d;
+  }
+
+
+  // ---------- news ----------
+  var nTab = 'all', nSym = 'all', nBusy = false, nShow = 40;
+  var NEWS_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>';
+  function newsItems() { return (S && S.news && S.news.items) || []; }
+  function symSet(list) { var o = {}; list.forEach(function (x) { if (x && x.sym) o[x.sym] = 1; }); return o; }
+  function ago(ts) {
+    var m = Math.max(0, Math.round((Date.now() - ts) / 60000));
+    if (m < 60) return (m || 1) + ' min ago';
+    var h = Math.round(m / 60); if (h < 24) return h + ' h ago';
+    var d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago';
+  }
+  function newsSeen() { try { return +localStorage.getItem('newsSeen') || 0; } catch (e) { return 0; } }
+  function renderNewsBadge() {
+    var b = $('newsBadge'); if (!b) return;
+    var seen = newsSeen(), n = newsItems().filter(function (it) { return !it.read && it.ts > seen; }).length;
+    if (view === 'news') n = 0;
+    b.style.display = n ? 'inline-block' : 'none'; b.textContent = n > 99 ? '99+' : n;
+  }
+  function renderNews() {
+    var box = $('news'); if (!box || !S) return;
+    var N = S.news || {}, all = newsItems().slice().sort(function (a, b) { return b.ts - a.ts; });   // latest first
+    var H = symSet(holdings()), AL = symSet(S.slots || []);
+    var inTab = function (it) {
+      var sy = it.syms || [];
+      if (nTab === 'mine') return sy.some(function (x) { return H[x]; });
+      if (nTab === 'alerts') return sy.some(function (x) { return AL[x]; });
+      if (nTab === 'market') return !!it.mkt;
+      return true;
+    };
+    var list = all.filter(inTab);
+    var counts = {};
+    if (nTab !== 'market') list.forEach(function (it) { (it.syms || []).forEach(function (x) { if (nTab === 'mine' && !H[x]) return; if (nTab === 'alerts' && !AL[x]) return; counts[x] = (counts[x] || 0) + 1; }); });
+    var chips = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || (a < b ? -1 : 1); });
+    if (nSym !== 'all' && !counts[nSym]) nSym = 'all';
+    if (nSym !== 'all') list = list.filter(function (it) { return (it.syms || []).indexOf(nSym) >= 0; });
+    var tm2 = function (t) { return t ? tm(t) : '—'; };
+    var h = '<div class="nhd"><div><b>News</b><small>' + (N.t ? 'Updated ' + tm2(N.t) + (dayKey(N.t) !== dayKey(Date.now()) ? ', ' + dayKey(N.t) : '') : 'Not fetched yet') + (N.next ? ' · next ' + tm2(N.next) : '') + '</small></div>' +
+      '<button class="icbtn' + (nBusy ? ' spin' : '') + '" id="nRef" aria-label="Get news now"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div>';
+    var tb = function (k, l) { return '<button role="tab" data-nt="' + k + '" aria-selected="' + (nTab === k) + '" class="' + (nTab === k ? 'on' : '') + '">' + l + '</button>'; };
+    h += '<div class="ntabs" role="tablist">' + tb('all', 'All') + tb('mine', 'My Stocks') + tb('alerts', 'Alerts') + tb('market', 'Market') + '</div>';
+    if (chips.length) {
+      h += '<div class="nchips"><button data-ns="all" class="' + (nSym === 'all' ? 'on' : '') + '">All stocks</button>';
+      chips.forEach(function (x) { h += '<button data-ns="' + esc(x) + '" class="' + (nSym === x ? 'on' : '') + '">' + esc(x) + ' <span>' + counts[x] + '</span></button>'; });
+      h += '</div>';
+    }
+    if (N.err) h += '<div class="nerr">' + esc(N.err) + '</div>';
+    if (!list.length) {
+      h += '<div class="dempty">' + (all.length ? 'No news here right now.' : 'No news yet.<br>News is fetched at 8:30 AM, 9:30 AM, 2:00 PM, 7:00 PM and 10:00 PM. Tap ↻ to get it now.') + '</div>';
+    } else {
+      var top = null;
+      if ((nTab === 'all' || nTab === 'market') && nSym === 'all') {
+        for (var i = 0; i < list.length; i++) if (list[i].mkt) { top = list[i]; break; }
+        if (top) list = list.filter(function (x) { return x !== top; });
+      }
+      if (top) h += '<button class="ntop" data-nid="' + esc(top.id) + '"><div class="t1"><span class="lb">TOP MARKET NEWS</span><span>NIFTY 50 · SENSEX</span></div><b>' + esc(top.title) + '</b>' +
+        '<div class="t2"><em>' + esc(top.src || 'News') + '</em>·<span>' + ago(top.ts) + '</span><span class="rd">Read<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div></button>';
+      h += '<div class="nlh"><b>Latest</b><button id="nAll">Mark all read</button></div>';
+      list.slice(0, nShow).forEach(function (it) {
+        var sy = (it.syms || []).filter(function (x) { return nTab !== 'mine' || H[x]; }).filter(function (x) { return nTab !== 'alerts' || AL[x]; });
+        if (nSym !== 'all') sy = [nSym];
+        var s0 = sy[0], q = s0 ? S.quotes[s0] : null, tags = '';
+        if (s0) {
+          tags = '<span class="sy">' + esc(s0) + (sy.length > 1 ? ' +' + (sy.length - 1) : '') + '</span>' + (H[s0] ? '<span class="tg m">MY STOCK</span>' : '') + (AL[s0] ? '<span class="tg a">ALERT</span>' : '');
+          if (q && q.hasChg) tags += '<span class="pc ' + (q.pchg >= 0 ? 'g' : 'r') + '">' + (q.pchg >= 0 ? '+' : '−') + Math.abs(q.pchg).toFixed(2) + '%</span>';
+        } else tags = '<span class="sy">MARKET</span><span class="tg i">IMPORTANT</span>';
+        h += '<button class="nit' + (it.read ? ' rd' : '') + '" data-nid="' + esc(it.id) + '"><span class="dot"></span><div class="bd2"><div class="tgs">' + tags + '</div><b>' + esc(it.title) + '</b><small>' + esc(it.src || 'News') + ' · ' + ago(it.ts) + '</small></div></button>';
+      });
+      if (list.length > nShow) h += '<button class="nmore" id="nMore">Show more (' + (list.length - nShow) + ')</button>';
+    }
+    h += '<p class="nft">Headlines from popular news sites via Google News. Tap a story to read it on the website. Updates at 8:30 AM, 9:30 AM, 2:00 PM, 7:00 PM and 10:00 PM, with no notifications.</p>';
+    box.innerHTML = h;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-nt]'), function (b) { b.onclick = function () { nTab = b.dataset.nt; nSym = 'all'; nShow = 40; renderNews(); }; });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-ns]'), function (b) { b.onclick = function () { nSym = b.dataset.ns; nShow = 40; renderNews(); }; });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-nid]'), function (b) {
+      b.onclick = function () {
+        var id = b.dataset.nid, it = newsItems().filter(function (x) { return x.id === id; })[0];
+        if (!it) return;
+        it.read = true; A.newsRead(id); A.openLink(it.link); renderNews();
+      };
+    });
+    if ($('nAll')) $('nAll').onclick = function () { newsItems().forEach(function (x) { x.read = true; }); A.newsRead('all'); renderNews(); };
+    if ($('nMore')) $('nMore').onclick = function () { nShow += 40; renderNews(); };
+    $('nRef').onclick = function () { if (nBusy) return; nBusy = true; renderNews(); toast('Getting the latest news…'); A.newsRefresh(); };
   }
 
   // ---------- app lock ----------
@@ -2688,6 +2816,10 @@ body.locked .app{visibility:hidden}
       else toast('Add a stock to get prices');
       load();
     } else if (ev === 'resume') {
+      load();
+    } else if (ev === 'news') {
+      nBusy = false;
+      if (data === 'err') toast('Could not reach the news sites. Try again later.', true); else toast('✓ News updated');
       load();
     } else if (ev === 'lock') {
       lockAsked = false; lockErr = '';
