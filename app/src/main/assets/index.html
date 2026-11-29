@@ -113,9 +113,58 @@ main{flex:1;padding:0 14px 96px}
 .hbody b{font-size:14px}.hbody small{font-size:11px;color:var(--mut)}
 .hbody .p{font-family:var(--mono);font-size:12px;color:#C9D1E0;margin-top:3px}
 .emptyh{text-align:center;color:var(--mut);padding:48px 20px;font-size:13px;line-height:1.5}
-nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:6;border-top:1px solid var(--line);background:#0D1424;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:6px 2px calc(10px + env(safe-area-inset-bottom))}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:6;border-top:1px solid var(--line);background:#0D1424;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 6px calc(12px + env(safe-area-inset-bottom))}
 nav.bot button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border:0;background:transparent;color:var(--mut);font-size:9.5px;letter-spacing:-.01em;white-space:nowrap;position:relative;min-width:0}
-nav.bot button.on{color:var(--acc);font-weight:600}
+nav.bot button.on{color:var(--acc);font-weight:600;background:#13233F}
+nav.bot button{font-size:11.5px!important;gap:5px!important;padding:8px 0!important;border-radius:14px}
+nav.bot button svg{width:25px;height:25px}
+.mbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;padding:0}
+.mbtn i{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#F87171;border:2px solid var(--card);display:none}
+.mbtn i.on{display:block}
+.dscrim{position:fixed;inset:0;background:rgba(2,6,15,.62);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.drw{position:fixed;top:0;bottom:0;left:0;width:80%;max-width:300px;background:#0D1424;border-right:1px solid var(--line);z-index:51;padding:20px 14px;box-shadow:12px 0 40px rgba(0,0,0,.5);transform:translateX(-105%);transition:transform .22s ease}
+body.dopen .dscrim{opacity:1;pointer-events:auto}body.dopen .drw{transform:none}
+.drw .dh{display:flex;align-items:center;gap:10px;padding:4px 6px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.drw .dh i{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.drw .dh b{font-size:18px;display:block}.drw .dh small{color:var(--mut);font-size:11.5px}
+.drw .sec{font-size:10.5px;letter-spacing:.08em;color:var(--mut);font-weight:700;padding:4px 8px 8px}
+.drw button.di{display:flex;width:100%;align-items:center;gap:14px;padding:14px 12px;border-radius:14px;color:var(--tx);border:0;background:transparent;margin-bottom:6px;text-align:left}
+.drw button.di.on{background:#13233F;color:#7DD3FC}
+.drw .ic{width:42px;height:42px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.drw button.di.on .ic{background:#1E3A5F}
+.drw button.di b{display:block;font-size:15.5px}.drw button.di small{color:var(--mut);font-size:11.5px;display:block}
+.drw .bd{margin-left:auto;background:#F87171;color:#0A0F1C;font-weight:800;font-size:11px;border-radius:999px;padding:2px 8px;display:none}
+.drw .tip{position:absolute;bottom:22px;left:14px;right:14px;font-size:11px;color:var(--mut);text-align:center;line-height:1.5}
+.acv{padding:4px 0 20px}
+.ah{background:linear-gradient(150deg,#0F3B33,#0B1E33 70%);border:1px solid #1F4D45;border-radius:20px;padding:16px}
+.ah small{color:#9FC9BE;font-size:11.5px;letter-spacing:.06em;font-weight:700}
+.ah .tv{font-family:var(--mono);font-size:30px;font-weight:800;margin:4px 0 2px}
+.ah .tc{font-family:var(--mono);font-size:12.5px;font-weight:700}
+.ah .sp{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:14px 0 8px;background:#1E293B}
+.ah .lg{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut)}
+.ah .lg b{display:block;font-family:var(--mono);color:var(--tx);font-size:14px;margin-top:2px}
+.adot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.ash{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 10px}.ash h3{margin:0;font-size:16px}.ash small{color:var(--mut);font-size:11.5px}
+.sharebar{background:var(--card);border-radius:16px;padding:12px 14px}
+.sharebar .r{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
+.sharebar .r .nm{width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sharebar .r .b{flex:1;height:9px;background:#1E293B;border-radius:5px;overflow:hidden}
+.sharebar .r .b i{display:block;height:100%;border-radius:5px}.sharebar .r em{font-style:normal;font-family:var(--mono);width:44px;text-align:right;color:var(--mut)}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.acard .t{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.acard .t b{font-size:16px}.acard .t .tag{font-size:11px;color:var(--mut);background:#16233B;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.acard .tot{font-family:var(--mono);font-size:22px;font-weight:800;margin:6px 0 10px}
+.acard .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px;gap:8px}
+.acard .row span{color:var(--mut)}.acard .row b{font-family:var(--mono)}
+.acard .row small{display:block;color:var(--mut);font-size:10.5px;margin-top:1px}
+.bal{display:flex;gap:8px;margin-top:4px}
+.bal label{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:#0A0F1C;border:1px solid var(--line2);border-radius:12px;padding:0 12px;height:46px;color:var(--mut);font-size:12px}
+.bal label:focus-within{border-color:#38BDF8;box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+.bal input{flex:1;min-width:0;background:transparent;border:0;color:var(--tx);font-family:var(--mono);font-size:16px;outline:0}
+.bal button{flex-shrink:0;min-width:86px;border:0;border-radius:12px;padding:0 16px;font-weight:800;font-size:13px;background:#38BDF8;color:#0A0F1C}
+.bal button.ok{background:#123B2E;color:#34D399}
+.upd{font-size:10.5px;color:var(--mut);margin-top:6px}
+.fnote{font-size:11px;color:#FDBA74;background:#2A1A0A;border-radius:10px;padding:7px 10px;margin-top:10px}
+.afoot{font-size:11px;color:var(--mut);text-align:center;line-height:1.5;margin:14px 6px}
 .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:8px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}
 .toast{position:fixed;left:16px;right:16px;bottom:84px;z-index:9;background:#1F2A44;border:1px solid #2F3D5C;color:var(--tx);border-radius:12px;padding:12px 14px;font-size:13px;opacity:0;transform:translateY(10px);transition:all .25s;pointer-events:none}
 .toast.show{opacity:1;transform:none}
@@ -439,6 +488,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
   <header class="top" id="top">
     <div class="brand">
       <div class="logo">
+        <button class="mbtn" id="menuBtn" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i id="menuDot"></i></button>
         <i style="background:linear-gradient(135deg,#0B5D4B,#062A2A);overflow:hidden"><svg width="40" height="40" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="lgB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#lgG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#lgB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#lgG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></i>
         <div><b>Wealthora</b><small id="subtitle">Portfolio &amp; price alerts</small></div>
       </div>
@@ -480,6 +530,11 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     <!-- WATCHLIST -->
     <section class="view" id="v-watch">
       <div id="watch"></div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section class="view" id="v-acct">
+      <div id="acct"></div>
     </section>
 
     <!-- MY STOCKS -->
@@ -637,7 +692,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v2.9.2 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v2.9.3 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -646,10 +701,17 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     <button data-v="watch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Watchlist</button>
     <button data-v="port"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Portfolio</button>
     <button data-v="real"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/><path d="M15 7h4v4"/></svg>Realised</button>
-    <button data-v="my"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 11v5M9.5 13.5h5"/></svg>My Stocks</button>
-    <button data-v="alerts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Alerts</button>
-    <button data-v="history"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History<span class="badge" id="histBadge"></span></button>
+    <button data-v="acct"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l3-3h11v3"/><circle cx="16.5" cy="14" r="1.5"/></svg>Account</button>
   </nav>
+  <div class="dscrim" id="dScrim"></div>
+  <div class="drw" id="drawer" role="dialog" aria-label="Menu">
+    <div class="dh"><i style="background:linear-gradient(135deg,#0B5D4B,#062A2A)"><svg width="40" height="40" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lgG2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="lgB2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#lgG2)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#lgB2)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#lgG2)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></i><div><b>Wealthora</b><small>Manage your stocks &amp; alerts</small></div></div>
+    <div class="sec">MANAGE</div>
+    <button class="di" data-v="my"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 11v5M9.5 13.5h5"/></svg></span><span><b>My Stocks</b><small>Add or edit what you own</small></span></button>
+    <button class="di" data-v="alerts"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span><b>Alerts</b><small>Set buy-price alerts</small></span></button>
+    <button class="di" data-v="history"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>History</b><small>Alerts &amp; targets hit</small></span><span class="bd" id="histBadge"></span></button>
+    <div class="tip">Tip: swipe right from the left edge to open this menu</div>
+  </div>
   <div class="toast" id="toast"></div>
 </div>
 
@@ -970,7 +1032,8 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     var badge = $('histBadge');
     var unseen = h.filter(function (x) { return x.t > seenHist; }).length;
     if (view === 'history') { seenHist = h.length ? h[0].t : seenHist; unseen = 0; try { localStorage.setItem('seenHist', seenHist); } catch (e) {} }
-    badge.style.display = unseen ? 'flex' : 'none';
+    badge.style.display = unseen ? 'inline-block' : 'none';
+    $('menuDot').className = unseen ? 'on' : '';
     badge.textContent = unseen > 9 ? '9+' : unseen;
     if (view !== 'history') return;
     if (!h.length) {
@@ -2082,6 +2145,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     if (view === 'watch') renderWatch();
     if (view === 'port') renderPortfolio();
     if (view === 'real') { renderRealised(); renderRAdd(); }
+    if (view === 'acct') renderAccount();
     renderHoldings();
     renderHistory();
     renderBattWarn();
@@ -2129,15 +2193,101 @@ nav.bot button.on{color:var(--acc);font-weight:600}
   function show(v) {
     view = v;
     $('searchBox').style.display = v === 'alerts' ? 'flex' : 'none';
-    ['dashboard', 'port', 'real', 'watch', 'my', 'alerts', 'history', 'settings'].forEach(function (n) {
+    closeDrawer();
+    ['dashboard', 'port', 'real', 'watch', 'acct', 'my', 'alerts', 'history', 'settings'].forEach(function (n) {
       $('v-' + n).className = 'view' + (n === v ? ' on' : '');
     });
     Array.prototype.forEach.call(document.querySelectorAll('nav.bot button'), function (b) {
       b.className = b.dataset.v === v ? 'on' : '';
     });
+    Array.prototype.forEach.call(document.querySelectorAll('#drawer .di'), function (b) {
+      b.className = 'di' + (b.dataset.v === v ? ' on' : '');
+    });
     window.scrollTo(0, 0);
     renderIdx();
-    if (S) { if (v === 'settings') renderSettings(); if (v === 'dashboard') renderDashboard(); if (v === 'watch') renderWatch(); if (v === 'port') renderPortfolio(); if (v === 'real') renderRealised(); renderHistory(); }
+    if (S) { if (v === 'settings') renderSettings(); if (v === 'dashboard') renderDashboard(); if (v === 'watch') renderWatch(); if (v === 'port') renderPortfolio(); if (v === 'real') renderRealised(); if (v === 'acct') renderAccount(); renderHistory(); }
+  }
+
+  // ---------- side menu ----------
+  function openDrawer() { document.body.classList.add('dopen'); }
+  function closeDrawer() { document.body.classList.remove('dopen'); }
+
+  // ---------- account tab ----------
+  function balances() { var b = S && S.settings && S.settings.balances; return b && typeof b === 'object' ? b : {}; }
+  function balWhen(t) {
+    if (!t) return '';
+    var d = dayKey(t), now = Date.now();
+    if (d === dayKey(now)) return 'today ' + tm(t);
+    if (d === dayKey(now - 86400000)) return 'yesterday ' + tm(t);
+    return d;
+  }
+  function renderAccount() {
+    var box = $('acct');
+    if (!box || !S) return;
+    if (box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;   // don't disturb typing
+    var B = balances(), accs = accounts();
+    var rows = accs.map(function (a) { return { a: a, sv: 0, n: 0, fn: 0, dc: 0, b: (B[a.id] && +B[a.id].v) || 0, t0: B[a.id] && B[a.id].t }; });
+    var byId = {}; rows.forEach(function (r) { byId[r.a.id] = r; });
+    var seen = {};
+    holdings().forEach(function (h) {
+      if (!h || !h.sym || !(h.qty > 0)) return;
+      var r = byId[acctOf(h)]; if (!r) return;
+      if (isFno(h)) { r.fn++; return; }
+      var q = S.quotes[h.sym], p = q && q.price ? q.price : h.buy;
+      r.sv += p * h.qty;
+      if (!seen[r.a.id + '|' + h.sym]) { seen[r.a.id + '|' + h.sym] = 1; r.n++; }
+      if (q && q.hasChg) r.dc += q.chg * h.qty;
+    });
+    var TS = 0, TB = 0, TD = 0;
+    rows.forEach(function (r) { r.t = r.sv + r.b; TS += r.sv; TB += r.b; TD += r.dc; });
+    var TT = TS + TB, up = TD >= 0;
+    var h = '<div class="acv"><div class="ah"><small>CONSOLIDATED · ALL ACCOUNTS</small><div class="tv">₹' + fmt(TT) + '</div>' +
+      '<div class="tc" style="color:' + (up ? '#34D399' : '#F87171') + '">' + (up ? '▲ +' : '▼ −') + '₹' + fmt(Math.abs(TD)) + ' today on stocks</div>' +
+      '<div class="sp"><i style="width:' + (TT ? TS / TT * 100 : 0) + '%;background:#38BDF8"></i><i style="width:' + (TT ? TB / TT * 100 : 0) + '%;background:#FBBF24"></i></div>' +
+      '<div class="lg"><div><span class="adot" style="background:#38BDF8"></span>Stock value (delivery)<b>₹' + fmt(TS) + '</b></div><div style="text-align:right"><span class="adot" style="background:#FBBF24"></span>Broker balance<b>₹' + fmt(TB) + '</b></div></div></div>';
+    if (rows.length > 1) {
+      h += '<div class="ash"><h3>Share by account</h3><small>of total value</small></div><div class="sharebar">' + rows.map(function (r) {
+        var p = TT ? r.t / TT * 100 : 0;
+        return '<div class="r"><span class="nm">' + esc(r.a.name) + '</span><span class="b"><i style="width:' + p + '%;background:' + acctColor(r.a.id) + '"></i></span><em>' + p.toFixed(0) + '%</em></div>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="ash"><h3>Accounts</h3><small>Total = balance + stock value</small></div>';
+    rows.forEach(function (r) {
+      var has = !!(B[r.a.id] && B[r.a.id].t);
+      h += '<div class="acard"><div class="t"><b><span class="adot" style="background:' + acctColor(r.a.id) + ';width:10px;height:10px;border-radius:3px;margin-right:8px"></span>' + esc(r.a.name) + '</b><span class="tag">' + r.n + ' delivery stock' + (r.n === 1 ? '' : 's') + '</span></div>' +
+        '<div class="tot">₹' + fmt(r.t) + '</div>' +
+        '<div class="row"><span>Stock value<small>CMP × qty · delivery only</small></span><b>₹' + fmt(r.sv) + '</b></div>' +
+        '<div class="row"><span>Broker balance<small>cash in your ' + esc(r.a.name) + ' account</small></span><b>' + (has ? '₹' + fmt(r.b) : '—') + '</b></div>' +
+        '<div class="bal"><label>₹<input inputmode="decimal" data-a="' + esc(r.a.id) + '" value="' + (has ? String(r.b) : '') + '" placeholder="Enter balance" aria-label="Broker balance for ' + esc(r.a.name) + '"></label>' +
+        '<button data-a="' + esc(r.a.id) + '" class="' + (has ? 'ok' : '') + '">' + (has ? '✓ Saved' : 'Save') + '</button></div>' +
+        (has ? '<div class="upd">Balance updated ' + balWhen(r.t0) + '</div>' : '') +
+        (r.fn ? '<div class="fnote">' + r.fn + ' F&amp;O position' + (r.fn > 1 ? 's' : '') + ' not counted</div>' : '') + '</div>';
+    });
+    h += '<div class="afoot">Stock value uses live prices (or your buy price if a price isn\'t available yet). F&amp;O entries are left out. Balances are typed by you, saved on this phone and included in backups.</div></div>';
+    box.innerHTML = h;
+    Array.prototype.forEach.call(box.querySelectorAll('.bal input'), function (inp) {
+      var btn = inp.parentNode.parentNode.querySelector('button');
+      inp.oninput = function () { btn.className = ''; btn.textContent = 'Save'; };
+      inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); btn.click(); } };
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('.bal button'), function (btn) {
+      btn.onclick = function () {
+        var id = btn.dataset.a, inp = btn.parentNode.querySelector('input');
+        var raw = String(inp.value || '').replace(/[,₹\s]/g, '');
+        var b = JSON.parse(JSON.stringify(balances()));
+        if (raw === '') { delete b[id]; }
+        else {
+          var v = Number(raw);
+          if (!isFinite(v)) { toast('Enter the balance as a number', true); return; }
+          b[id] = { v: Math.round(v * 100) / 100, t: Date.now() };
+        }
+        S.settings.balances = b;
+        A.saveSettings(JSON.stringify({ balances: b }));
+        inp.blur();
+        toast(raw === '' ? acctName(id) + ' balance cleared' : acctName(id) + ' balance saved');
+        renderAccount();
+      };
+    });
   }
 
   function setFilterUi() {
@@ -2207,6 +2357,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     }
   };
   window.goBack = function () {
+    if (document.body.classList.contains('dopen')) { closeDrawer(); return true; }
     if (view !== 'dashboard') { show('dashboard'); return true; }
     return false;
   };
@@ -2223,9 +2374,25 @@ nav.bot button.on{color:var(--acc);font-weight:600}
   Array.prototype.forEach.call(document.querySelectorAll('.sw[data-k]'), function (b) {
     b.onclick = function () { setSetting(b.dataset.k, !S.settings[b.dataset.k]); };
   });
-  Array.prototype.forEach.call(document.querySelectorAll('nav.bot button'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('nav.bot button, #drawer .di'), function (b) {
     b.onclick = function () { show(b.dataset.v); };
   });
+  $('menuBtn').onclick = openDrawer;
+  $('dScrim').onclick = closeDrawer;
+  (function () {
+    var sx = -1, sy = 0, fromEdge = false;
+    document.addEventListener('touchstart', function (e) {
+      var t = e.touches[0]; sx = t.clientX; sy = t.clientY;
+      fromEdge = sx < 24 && !document.body.classList.contains('dopen');
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (sx < 0) return;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = Math.abs(t.clientY - sy);
+      if (fromEdge && dx > 60 && dy < 60) openDrawer();
+      else if (document.body.classList.contains('dopen') && dx < -60 && dy < 60) closeDrawer();
+      sx = -1;
+    }, { passive: true });
+  })();
   Array.prototype.forEach.call($('filter').children, function (b) {
     b.onclick = function () { filter = b.dataset.f; setFilterUi(); renderCards(); };
   });
