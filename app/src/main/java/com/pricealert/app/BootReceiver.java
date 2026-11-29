@@ -9,6 +9,7 @@ public class BootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent intent) {
         WatchJob.schedule(c);
+        NewsJob.schedule(c);
         if (Store.get(c).monitoring()) PriceService.start(c);
     }
 }

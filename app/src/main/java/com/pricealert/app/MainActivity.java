@@ -36,6 +36,8 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
         bridge = new Bridge(this, web);
+        NewsJob.schedule(this);
+        NewsJob.catchUp(this);
         web.addJavascriptInterface(bridge, "Android");
 
         // Android 15+ draws apps edge to edge: keep the page clear of the status bar,

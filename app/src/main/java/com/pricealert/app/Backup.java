@@ -51,6 +51,7 @@ public final class Backup {
         o.put("fundLog", s.fundLog());
         o.put("realised", s.realised());
         o.put("quotes", s.quotes());
+        o.put("news", s.news());
         return o.toString(1);
     }
 
@@ -191,6 +192,8 @@ public final class Backup {
         }
         JSONObject qt = o.optJSONObject("quotes");
         if (qt != null && s.quotes().length() == 0) s.saveQuotes(qt);
+        JSONObject nw = o.optJSONObject("news");
+        if (nw != null && s.news().optJSONArray("items") == null) s.saveNews(nw);
         JSONObject rl = o.optJSONObject("realised");
         if (rl != null && rl.length() > 0) s.saveRealised(rl);
         s.saveAlertState(new JSONObject());

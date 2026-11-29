@@ -248,6 +248,11 @@ public final class Store {
         put("fundLog", o);
     }
 
+    /** News tab: {"items":[...], "t": last fetch, "next": next fetch time} */
+    public synchronized JSONObject news() { return obj("news"); }
+
+    public synchronized void saveNews(JSONObject o) { put("news", o); }
+
     /** Replaces the alert history (used by restore). */
     public synchronized void saveHistory(JSONArray a) { put("history", a); }
 

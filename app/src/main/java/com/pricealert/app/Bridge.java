@@ -11,6 +11,7 @@ import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -77,6 +78,7 @@ public class Bridge {
             o.put("realised", Sheets.state(ctx()));
             o.put("fundLog", s.fundLog());
             o.put("lock", Lock.state(ctx()));
+            o.put("news", s.news());
             try { o.put("appVersion", act.getPackageManager().getPackageInfo(act.getPackageName(), 0).versionName); } catch (Exception ignored) { }
             JSONObject bk = s.backupInfo();
             JSONObject bo = new JSONObject();
@@ -304,6 +306,41 @@ public class Bridge {
                 android.content.ClipboardManager cm = (android.content.ClipboardManager) act.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
                 cm.setPrimaryClip(android.content.ClipData.newPlainText("Wealthora helper", text));
             } catch (Exception ignored) { }
+        });
+    }
+
+    // ---------- news ----------
+    /** Fetches news now (only when the person taps refresh). Result: "news" event. */
+    @JavascriptInterface
+    public void newsRefresh() {
+        new Thread(() -> {
+            boolean ok = NewsJob.fetch(ctx());
+            emit("news", ok ? "ok" : "err");
+        }, "news-now").start();
+    }
+
+    /** Marks one story read ("all" = every story). */
+    @JavascriptInterface
+    public void newsRead(String id) {
+        try {
+            Store st = Store.get(ctx());
+            JSONObject n = st.news();
+            JSONArray items = n.optJSONArray("items");
+            if (items == null) return;
+            for (int i = 0; i < items.length(); i++) {
+                JSONObject it = items.optJSONObject(i);
+                if (it != null && ("all".equals(id) || id.equals(it.optString("id")))) it.put("read", true);
+            }
+            st.saveNews(n);
+        } catch (Exception ignored) { }
+    }
+
+    /** Opens a news story in the phone's browser (web links only). */
+    @JavascriptInterface
+    public void openLink(String url) {
+        if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) return;
+        act.runOnUiThread(() -> {
+            try { act.startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))); } catch (Exception ignored) { }
         });
     }
 
