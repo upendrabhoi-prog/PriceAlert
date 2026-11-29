@@ -5,11 +5,11 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 
-/** Price-check window: Monday to Friday, 9:12 AM to 3:45 PM IST (no price fetching at all outside it). */
+/** Price-check window: Monday to Friday, 9:12 AM to 3:30 PM IST (no automatic checks outside it). */
 public final class Market {
     public static final ZoneId IST = ZoneId.of("Asia/Kolkata");
     private static final int OPEN = 9 * 60 + 12;
-    private static final int CLOSE = 15 * 60 + 45;
+    private static final int CLOSE = 15 * 60 + 30;
 
     private Market() { }
 
