@@ -568,7 +568,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
       </div>
 
       <div class="panel" style="padding:4px 16px">
-        <div class="trow"><div><b>Market hours only</b><small>Prices are fetched only Mon–Fri, 9:12 AM – 3:45 PM IST. Outside these hours nothing is fetched (not even with Refresh) and the last prices are shown.</small></div></div>
+        <div class="trow"><div><b>Market hours only</b><small>Prices are checked automatically only Mon–Fri, 9:12 AM – 3:30 PM IST, to save battery. Outside these hours the last prices are shown.</small></div></div>
         <div class="trow"><div><b>Alert sound</b><small>Play a tone with each alert</small></div><button class="sw" data-k="sound" aria-label="Alert sound"></button></div>
         <div class="trow"><div><b>Vibrate</b><small>Vibrate with each alert</small></div><button class="sw" data-k="vibrate" aria-label="Vibrate"></button></div>
         <div class="trow"><div><b>Early warning</b><small id="nearSub">Heads-up when price is within 2% of alert</small></div><button class="sw" data-k="nearWarn" aria-label="Early warning"></button></div>
@@ -637,7 +637,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v2.9 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v2.9.2 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -1129,7 +1129,7 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     html += '<div class="wtabs dtabs"><button data-dt="target" class="' + (dtab === 'target' ? 'on' : '') + '">% Target left (' + nT + ')' + badge(gT) + '</button>' +
       '<button data-dt="dist" class="' + (dtab === 'dist' ? 'on' : '') + '">Distance from buy (' + nD + ')' + badge(gD) + '</button></div>';
     html += dtab === 'dist' ? dHtml : tgHtml;
-    html += '<p style="font-size:11px;color:var(--mut);text-align:center;margin:14px 8px;line-height:1.5">CMP = current market price. % Target left = how much the price still has to rise to reach your target (My Stocks). Buy = your alert price. Prices update Mon–Fri, 9:12 AM – 3:45 PM. Tap a row to edit it.</p>';
+    html += '<p style="font-size:11px;color:var(--mut);text-align:center;margin:14px 8px;line-height:1.5">CMP = current market price. % Target left = how much the price still has to rise to reach your target (My Stocks). Buy = your alert price. Prices update Mon–Fri, 9:12 AM – 3:30 PM. Tap a row to edit it.</p>';
     el.innerHTML = html;
     Array.prototype.forEach.call(el.querySelectorAll('.dtabs button'), function (b) {
       b.onclick = function () { dtab = b.dataset.dt; try { localStorage.setItem('dtab', dtab); } catch (e) { } renderDashboard(); window.scrollTo(0, 0); };
@@ -2198,7 +2198,6 @@ nav.bot button.on{color:var(--acc);font-weight:600}
     } else if (ev === 'refreshed') {
       $('refreshBtn').classList.remove('spin');
       if (autoRef) { autoRef = false; load(); return; }
-      if (d.closed) { toast('Market closed · prices are fetched Mon–Fri, 9:12 AM – 3:45 PM'); load(); return; }
       if (d.asked && d.got < d.asked) toast('Got ' + d.got + ' of ' + d.asked + ' prices' + (d.err ? ' · ' + d.err : ''), true);
       else if (d.asked) toast('Prices updated');
       else toast('Add a stock to get prices');
