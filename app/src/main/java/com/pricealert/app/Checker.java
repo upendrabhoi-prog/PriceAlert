@@ -21,7 +21,6 @@ public final class Checker {
         public int asked;
         public int got;
         public String error = "";
-        public boolean closed;
     }
 
     public static synchronized Result run(Context ctx, boolean evaluate) {
@@ -46,13 +45,6 @@ public final class Checker {
         syms.add("BANKNIFTY");
         Result r = new Result();
         r.asked = syms.size();
-        if (!Market.isOpen(System.currentTimeMillis())) {   // Mon-Fri 9:12 AM - 3:45 PM only
-            r.closed = true;
-            r.error = "Market closed";
-            try { Widgets.updateAll(ctx); } catch (Exception ignored) { }
-            Bridge.notifyUpdated();
-            return r;
-        }
         Map<String, PriceFetcher.Quote> got = PriceFetcher.fetchAll(syms);
         r.got = got.size();
         r.error = PriceFetcher.lastError;
