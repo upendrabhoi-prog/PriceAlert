@@ -613,22 +613,38 @@ body.locked .app{visibility:hidden}
 .nmore{width:100%;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:#7DD3FC;font-weight:600}
 .nft{font-size:11px;color:var(--mut);text-align:center;margin:14px 8px;line-height:1.5}
 .drw .bd.nw{background:#EF4444;color:#fff}
-/* ---------- gift nifty ---------- */
-.gift{position:sticky;z-index:4;margin:0 -14px;padding:8px 14px 10px;background:var(--bg);box-shadow:0 8px 14px -10px rgba(0,0,0,.7)}
-.gift .gb{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 12px 12px 16px;background:var(--card);border:1px solid var(--line2)}
+/* ---------- gift nifty (compact) ---------- */
+.gift{position:sticky;z-index:4;margin:0 -14px;padding:8px 14px;background:var(--bg);box-shadow:0 8px 14px -10px rgba(0,0,0,.7)}
+.gift .gb{display:flex;align-items:center;gap:10px;border-radius:12px;padding:7px 8px 7px 12px;background:var(--card);border:1px solid var(--line2)}
 .gift .gb.up{background:#0B3B2E;border-color:#1F6F55}.gift .gb.dn{background:#3A1519;border-color:#7A2A35}
 .gift .gi{flex:1;min-width:0}
-.gift .gl{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mut)}.gift .gl span{font-weight:600;letter-spacing:0}
+.gift .gl{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gift .gl b{font-weight:800;letter-spacing:.06em}
 .gift .up .gl{color:#A7F3D0}.gift .dn .gl{color:#FECACA}
-.gift .gv{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
-.gift .gv b{font-family:var(--mono);font-size:24px;font-weight:800}
-.gift .gv em{font-style:normal;font-family:var(--mono);font-size:13px;font-weight:800;padding:3px 8px;border-radius:8px;color:#0A0F1C}
+.gift .gv{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:3px}
+.gift .gv b{font-family:var(--mono);font-size:17px;font-weight:800;color:var(--tx);white-space:nowrap}
+.gift .gv em{font-style:normal;font-family:var(--mono);font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:7px;color:#0A0F1C;white-space:nowrap}
 .gift .up .gv em{background:#34D399}.gift .dn .gv em{background:#F87171}
-.gift .gs{margin-top:4px;font-size:11.5px;color:var(--mut)}.gift .up .gs{color:#A7F3D0}.gift .dn .gs{color:#FECACA}
-.gift .gm{margin-top:6px;font-size:13.5px;color:#C9D1E0}
-.gift button{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:0;background:var(--acc);color:#0A0F1C}
+.gift .gm{margin-top:3px;font-size:13px;color:#C9D1E0}
+.gift button{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:0;background:var(--acc);color:#0A0F1C}
 .gift .up button{background:#14532D;color:#86EFAC;border:1px solid #1F6F55}.gift .dn button{background:#5B1F27;color:#FCA5A5;border:1px solid #7A2A35}
 .gift button.spin svg{animation:spin 1s linear infinite}
+/* ---------- global indices ---------- */
+.ghd{display:flex;align-items:center;gap:12px;margin:8px 2px 10px}.ghd>div{flex:1;min-width:0}
+.ghd b{display:block;font-size:19px}.ghd small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.ghd button{width:44px;height:44px;border-radius:12px;border:0;background:var(--acc);color:#0A0F1C;display:flex;align-items:center;justify-content:center}
+.ghd button.spin svg{animation:spin 1s linear infinite}
+.gsum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.gsum .t{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}.gsum .t b{color:var(--tx);font-size:13.5px}
+.gsum .br{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:10px 0 8px;background:#1E2A42}.gsum .br i{display:block;height:100%}
+.gsum .lg{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.greg{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut);margin:12px 2px 8px}
+.gix{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--card);border:1px solid var(--line)}
+.gix.up{background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.5)}.gix.dn{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.5)}
+.gix .cc{width:30px;height:30px;border-radius:8px;background:var(--bg);color:#C9D1E0;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gix .nm{flex:1;min-width:0}.gix .nm b{display:block;font-size:14.5px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gix .nm small{display:block;font-size:11px;color:#C9D1E0;margin-top:1px}
+.gix .vl{text-align:right;flex-shrink:0}.gix .vl b{display:block;font-family:var(--mono);font-size:14.5px;color:var(--tx)}.gix .vl small{display:block;font-family:var(--mono);font-size:11px;color:#C9D1E0;margin-top:1px}
+.gix .pc{flex-shrink:0;min-width:66px;text-align:center;font-family:var(--mono);font-size:12.5px;font-weight:800;padding:6px;border-radius:9px;color:#0A0F1C;background:#64748B}
+.gix.up .pc{background:#34D399}.gix.dn .pc{background:#F87171}
 </style>
 </head>
 <body>
@@ -690,6 +706,11 @@ body.locked .app{visibility:hidden}
       <div id="news"></div>
     </section>
 
+    <!-- GLOBAL INDICES -->
+    <section class="view" id="v-global">
+      <div id="global"></div>
+    </section>
+
     <!-- BIOMETRIC -->
     <section class="view bio" id="v-bio">
       <div class="sect" style="margin-top:8px"><div><b style="font-size:18px">Biometric</b><br><small>Lock Wealthora with your phone's fingerprint or PIN</small></div></div>
@@ -699,7 +720,7 @@ body.locked .app{visibility:hidden}
     <!-- ABOUT -->
     <section class="view" id="v-about">
       <div class="abt">
-        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.4</span> · Portfolio &amp; price alerts</small></div>
+        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.5</span> · Portfolio &amp; price alerts</small></div>
         <div class="dev"><small>DEVELOPED BY</small><b>Prof. Upendra R. Bhoi</b><p>A personal app to track stocks, alerts and funds across all trading accounts.</p></div>
         <div class="ft"><h3>Features</h3><div class="g"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Buy &amp; target alerts</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/></svg>Portfolio by account</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/></svg>Watchlist &amp; Dashboard</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/></svg>Realised P&amp;L</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Fund growth chart</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fingerprint / PIN lock</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Backup &amp; restore</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home-screen widgets</div></div></div>
         <div class="inf">
@@ -865,7 +886,7 @@ body.locked .app{visibility:hidden}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.4 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.5 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -884,6 +905,7 @@ body.locked .app{visibility:hidden}
     <button class="di" data-v="alerts"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span><b>Alerts</b><small>Set buy-price alerts</small></span></button>
     <button class="di" data-v="history"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>History</b><small>Alerts &amp; targets hit</small></span><span class="bd" id="histBadge"></span></button>
     <button class="di" data-v="news"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg></span><span><b>News</b><small>Your stocks &amp; market news</small></span><span class="bd nw" id="newsBadge"></span></button>
+    <button class="di" data-v="global"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span><b>Global Indices</b><small>World markets at a glance</small></span></button>
     <button class="di" data-v="bio"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span><span><b>Biometric</b><small>Fingerprint or PIN app lock</small></span><span class="bd bio off" id="bioBadge">OFF</span></button>
     <button class="di" data-v="about"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></svg></span><span><b>About</b><small>App info &amp; version</small></span></button>
     <div class="tip">Tip: swipe right from the left edge to open this menu</div>
@@ -2324,6 +2346,7 @@ body.locked .app{visibility:hidden}
     if (view === 'acct') renderAccount();
     if (view === 'bio') renderBio();
     if (view === 'news') renderNews();
+    if (view === 'global') renderGlobal();
     renderNewsBadge();
     renderBioBadge();
     renderLock();
@@ -2375,7 +2398,7 @@ body.locked .app{visibility:hidden}
     view = v;
     $('searchBox').style.display = v === 'alerts' ? 'flex' : 'none';
     closeDrawer();
-    ['dashboard', 'port', 'real', 'watch', 'acct', 'my', 'alerts', 'history', 'news', 'bio', 'about', 'settings'].forEach(function (n) {
+    ['dashboard', 'port', 'real', 'watch', 'acct', 'my', 'alerts', 'history', 'news', 'global', 'bio', 'about', 'settings'].forEach(function (n) {
       $('v-' + n).className = 'view' + (n === v ? ' on' : '');
     });
     Array.prototype.forEach.call(document.querySelectorAll('nav.bot button'), function (b) {
@@ -2386,7 +2409,7 @@ body.locked .app{visibility:hidden}
     });
     window.scrollTo(0, 0);
     renderIdx();
-    if (S) { if (v === 'settings') renderSettings(); if (v === 'dashboard') renderDashboard(); if (v === 'watch') renderWatch(); if (v === 'port') renderPortfolio(); if (v === 'real') renderRealised(); if (v === 'acct') renderAccount(); if (v === 'news') { try { localStorage.setItem('newsSeen', Date.now()); } catch (e) {} renderNews(); } if (v === 'bio') renderBio(); if (v === 'about' && S.appVersion) $('abVer').textContent = S.appVersion; renderHistory(); }
+    if (S) { if (v === 'settings') renderSettings(); if (v === 'dashboard') renderDashboard(); if (v === 'watch') renderWatch(); if (v === 'port') renderPortfolio(); if (v === 'real') renderRealised(); if (v === 'acct') renderAccount(); if (v === 'news') { try { localStorage.setItem('newsSeen', Date.now()); } catch (e) {} renderNews(); } if (v === 'global') renderGlobal(); if (v === 'bio') renderBio(); if (v === 'about' && S.appVersion) $('abVer').textContent = S.appVersion; renderHistory(); }
   }
 
   // ---------- side menu ----------
@@ -2425,12 +2448,37 @@ body.locked .app{visibility:hidden}
   var gBusy = false;
   function giftHtml() {
     var g = (S && S.gift) || {}, has = g.last > 0, up = has && g.chg > 0;
-    var btn = '<button id="gRef" class="' + (gBusy ? 'spin' : '') + '" aria-label="Get GIFT Nifty now"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>';
-    if (!has) return '<div class="gift" id="giftBar"><div class="gb"><div class="gi"><div class="gl">GIFT NIFTY <span>· NSE IX</span></div><div class="gm">' + (gBusy ? 'Getting the latest value…' : 'Tap ↻ to get the latest value') + '</div><div class="gs">Fetched only when you tap</div></div>' + btn + '</div></div>';
+    var btn = '<button id="gRef" class="' + (gBusy ? 'spin' : '') + '" aria-label="Get GIFT Nifty now"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>';
+    if (!has) return '<div class="gift" id="giftBar"><div class="gb"><div class="gi"><div class="gl"><b>GIFT NIFTY</b> · Fetched only when you tap</div><div class="gm">' + (gBusy ? 'Getting the latest value…' : 'Tap ↻ to get the value') + '</div></div>' + btn + '</div></div>';
     var when = tm(g.t) + (dayKey(g.t) !== dayKey(Date.now()) ? ', ' + dayKey(g.t) : '');
-    return '<div class="gift" id="giftBar"><div class="gb ' + (up ? 'up' : 'dn') + '"><div class="gi"><div class="gl">GIFT NIFTY <span>· NSE IX</span></div>' +
-      '<div class="gv"><b>' + fmt(g.last) + '</b><em>' + (up ? '▲ +' : '▼ ' + (g.chg < 0 ? '−' : '')) + fmt(Math.abs(g.chg)) + ' (' + (up ? '+' : g.pct < 0 ? '−' : '') + Math.abs(g.pct).toFixed(2) + '%)</em></div>' +
-      '<div class="gs">Prev close ' + fmt(g.prev) + ' · fetched ' + when + '</div></div>' + btn + '</div></div>';
+    return '<div class="gift" id="giftBar"><div class="gb ' + (up ? 'up' : 'dn') + '"><div class="gi"><div class="gl"><b>GIFT NIFTY</b> · Prev ' + fmt(g.prev) + ' · ' + when + '</div>' +
+      '<div class="gv"><b>' + fmt(g.last) + '</b><em>' + (up ? '▲ +' : '▼ ' + (g.chg < 0 ? '−' : '')) + fmt(Math.abs(g.chg)) + ' (' + (up ? '+' : g.pct < 0 ? '−' : '') + Math.abs(g.pct).toFixed(2) + '%)</em></div></div>' + btn + '</div></div>';
+  }
+  var glBusy = false;
+  function renderGlobal() {
+    var box = $('global'); if (!box || !S) return;
+    var G = S.global || {}, items = G.items || [];
+    var have = items.filter(function (x) { return x.last > 0; });
+    var RF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>';
+    var h = '<div class="ghd"><div><b>Global Indices</b><small>' + (G.t ? 'Fetched ' + tm(G.t) + (dayKey(G.t) !== dayKey(Date.now()) ? ', ' + dayKey(G.t) : '') + ' · tap ↻ to update' : 'Tap ↻ to get world markets') + '</small></div><button id="glRef" class="' + (glBusy ? 'spin' : '') + '" aria-label="Get global indices now">' + RF + '</button></div>';
+    if (!have.length) {
+      h += '<div class="dempty">' + (glBusy ? 'Getting the latest values…' : 'No values yet.<br>Tap ↻ to get Dow Jones, S&amp;P 500, Nasdaq, FTSE, DAX, Nikkei and more.<br>Values are fetched only when you tap.') + '</div>';
+    } else {
+      var up = have.filter(function (x) { return x.has && x.chg > 0; }).length, dn = have.filter(function (x) { return x.has && x.chg <= 0; }).length, n = up + dn || 1;
+      h += '<div class="gsum"><div class="t"><b>World markets today</b><span>vs previous close</span></div><div class="br"><i style="width:' + (up / n * 100) + '%;background:#34D399"></i><i style="width:' + (dn / n * 100) + '%;background:#F87171"></i></div>' +
+        '<div class="lg"><span style="color:#6EE7B7">▲ ' + up + ' up</span><span style="color:#FCA5A5">▼ ' + dn + ' down</span></div></div>';
+      var reg = '';
+      items.forEach(function (x) {
+        if (x.reg !== reg) { reg = x.reg; h += '<div class="greg">' + esc(reg) + '</div>'; }
+        var ok = x.last > 0, u = ok && x.has && x.chg > 0, d = ok && x.has && x.chg <= 0;
+        h += '<div class="gix' + (u ? ' up' : d ? ' dn' : '') + '"><span class="cc">' + esc(x.cc) + '</span><div class="nm"><b>' + esc(x.name) + '</b><small>' + esc(x.ctry) + '</small></div>' +
+          (ok ? '<div class="vl"><b>' + fmt(x.last) + '</b><small>' + (x.has ? (x.chg >= 0 ? '+' : '−') + fmt(Math.abs(x.chg)) : '') + '</small></div><span class="pc">' + (x.has ? (u ? '▲ +' : '▼ ' + (x.pct < 0 ? '−' : '')) + Math.abs(x.pct).toFixed(2) + '%' : '—') + '</span>'
+            : '<div class="vl"><small>not available</small></div>') + '</div>';
+      });
+    }
+    h += '<p class="nft">Green = above previous day\'s close. Red = below it. Values are fetched only when you tap ↻.</p>';
+    box.innerHTML = h;
+    $('glRef').onclick = function () { if (glBusy) return; glBusy = true; renderGlobal(); A.globalRefresh(); };
   }
   function bindGift() {
     var bar = $('giftBar'); if (!bar) return;
@@ -2848,6 +2896,10 @@ body.locked .app{visibility:hidden}
       else toast('Add a stock to get prices');
       load();
     } else if (ev === 'resume') {
+      load();
+    } else if (ev === 'global') {
+      glBusy = false;
+      if (data !== 'ok') toast(data, true); else toast('✓ Global indices updated');
       load();
     } else if (ev === 'gift') {
       gBusy = false;
