@@ -385,6 +385,10 @@ public class Bridge {
         act.runOnUiThread(() -> act.askUnlock("auto", token == null || token.isEmpty() ? "check" : token, true));
     }
 
+    /** Private tabs: true after the owner verified (stays until the app is removed from recent apps), false to lock now. */
+    @JavascriptInterface
+    public void privOpen(boolean open) { Lock.privOpen = open; }
+
     /** Opens the phone's security settings (fingerprint, screen lock). */
     @JavascriptInterface
     public void openSecuritySettings() {

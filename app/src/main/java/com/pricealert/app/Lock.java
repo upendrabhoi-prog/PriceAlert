@@ -23,6 +23,8 @@ public final class Lock {
     /** Set when Wealthora itself opens another screen (file picker, share, settings), so returning doesn't lock. */
     static volatile boolean skipNext = false;
     static volatile boolean busy = false;
+    /** Private tabs (Portfolio, Realised, Account, My Stocks) unlocked since the app process started. */
+    static volatile boolean privOpen = false;
 
     static final int REQ_PIN = 51;
 
@@ -88,7 +90,7 @@ public final class Lock {
     }
 
     /** The app was removed from recent apps (or closed): ask again next time. */
-    static void onTaskGone() { unlocked = false; }
+    static void onTaskGone() { unlocked = false; privOpen = false; }
 
     static JSONObject state(Context c) {
         JSONObject o = new JSONObject();
@@ -101,6 +103,7 @@ public final class Lock {
             o.put("pinAvail", pinAvailable(c));
             o.put("fpApi", Build.VERSION.SDK_INT >= 28);
             o.put("locked", locked(c));
+            o.put("privOpen", privOpen);
         } catch (JSONException ignored) { }
         return o;
     }
