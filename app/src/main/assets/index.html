@@ -613,6 +613,22 @@ body.locked .app{visibility:hidden}
 .nmore{width:100%;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:#7DD3FC;font-weight:600}
 .nft{font-size:11px;color:var(--mut);text-align:center;margin:14px 8px;line-height:1.5}
 .drw .bd.nw{background:#EF4444;color:#fff}
+/* ---------- gift nifty ---------- */
+.gift{position:sticky;z-index:4;margin:0 -14px;padding:8px 14px 10px;background:var(--bg);box-shadow:0 8px 14px -10px rgba(0,0,0,.7)}
+.gift .gb{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 12px 12px 16px;background:var(--card);border:1px solid var(--line2)}
+.gift .gb.up{background:#0B3B2E;border-color:#1F6F55}.gift .gb.dn{background:#3A1519;border-color:#7A2A35}
+.gift .gi{flex:1;min-width:0}
+.gift .gl{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mut)}.gift .gl span{font-weight:600;letter-spacing:0}
+.gift .up .gl{color:#A7F3D0}.gift .dn .gl{color:#FECACA}
+.gift .gv{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
+.gift .gv b{font-family:var(--mono);font-size:24px;font-weight:800}
+.gift .gv em{font-style:normal;font-family:var(--mono);font-size:13px;font-weight:800;padding:3px 8px;border-radius:8px;color:#0A0F1C}
+.gift .up .gv em{background:#34D399}.gift .dn .gv em{background:#F87171}
+.gift .gs{margin-top:4px;font-size:11.5px;color:var(--mut)}.gift .up .gs{color:#A7F3D0}.gift .dn .gs{color:#FECACA}
+.gift .gm{margin-top:6px;font-size:13.5px;color:#C9D1E0}
+.gift button{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:0;background:var(--acc);color:#0A0F1C}
+.gift .up button{background:#14532D;color:#86EFAC;border:1px solid #1F6F55}.gift .dn button{background:#5B1F27;color:#FCA5A5;border:1px solid #7A2A35}
+.gift button.spin svg{animation:spin 1s linear infinite}
 </style>
 </head>
 <body>
@@ -683,7 +699,7 @@ body.locked .app{visibility:hidden}
     <!-- ABOUT -->
     <section class="view" id="v-about">
       <div class="abt">
-        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.3</span> · Portfolio &amp; price alerts</small></div>
+        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.4</span> · Portfolio &amp; price alerts</small></div>
         <div class="dev"><small>DEVELOPED BY</small><b>Prof. Upendra R. Bhoi</b><p>A personal app to track stocks, alerts and funds across all trading accounts.</p></div>
         <div class="ft"><h3>Features</h3><div class="g"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Buy &amp; target alerts</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/></svg>Portfolio by account</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/></svg>Watchlist &amp; Dashboard</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/></svg>Realised P&amp;L</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Fund growth chart</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fingerprint / PIN lock</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Backup &amp; restore</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home-screen widgets</div></div></div>
         <div class="inf">
@@ -849,7 +865,7 @@ body.locked .app{visibility:hidden}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.3 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.4 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -2406,6 +2422,21 @@ body.locked .app{visibility:hidden}
     if (view === 'news') n = 0;
     b.style.display = n ? 'inline-block' : 'none'; b.textContent = n > 99 ? '99+' : n;
   }
+  var gBusy = false;
+  function giftHtml() {
+    var g = (S && S.gift) || {}, has = g.last > 0, up = has && g.chg > 0;
+    var btn = '<button id="gRef" class="' + (gBusy ? 'spin' : '') + '" aria-label="Get GIFT Nifty now"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>';
+    if (!has) return '<div class="gift" id="giftBar"><div class="gb"><div class="gi"><div class="gl">GIFT NIFTY <span>· NSE IX</span></div><div class="gm">' + (gBusy ? 'Getting the latest value…' : 'Tap ↻ to get the latest value') + '</div><div class="gs">Fetched only when you tap</div></div>' + btn + '</div></div>';
+    var when = tm(g.t) + (dayKey(g.t) !== dayKey(Date.now()) ? ', ' + dayKey(g.t) : '');
+    return '<div class="gift" id="giftBar"><div class="gb ' + (up ? 'up' : 'dn') + '"><div class="gi"><div class="gl">GIFT NIFTY <span>· NSE IX</span></div>' +
+      '<div class="gv"><b>' + fmt(g.last) + '</b><em>' + (up ? '▲ +' : '▼ ' + (g.chg < 0 ? '−' : '')) + fmt(Math.abs(g.chg)) + ' (' + (up ? '+' : g.pct < 0 ? '−' : '') + Math.abs(g.pct).toFixed(2) + '%)</em></div>' +
+      '<div class="gs">Prev close ' + fmt(g.prev) + ' · fetched ' + when + '</div></div>' + btn + '</div></div>';
+  }
+  function bindGift() {
+    var bar = $('giftBar'); if (!bar) return;
+    bar.style.top = ($('top') ? $('top').offsetHeight : 0) + 'px';
+    $('gRef').onclick = function () { if (gBusy) return; gBusy = true; renderNews(); A.giftRefresh(); };
+  }
   function renderNews() {
     var box = $('news'); if (!box || !S) return;
     var N = S.news || {}, all = newsItems().slice().sort(function (a, b) { return b.ts - a.ts; });   // latest first
@@ -2424,7 +2455,7 @@ body.locked .app{visibility:hidden}
     if (nSym !== 'all' && !counts[nSym]) nSym = 'all';
     if (nSym !== 'all') list = list.filter(function (it) { return (it.syms || []).indexOf(nSym) >= 0; });
     var tm2 = function (t) { return t ? tm(t) : '—'; };
-    var h = '<div class="nhd"><div><b>News</b><small>' + (N.t ? 'Updated ' + tm2(N.t) + (dayKey(N.t) !== dayKey(Date.now()) ? ', ' + dayKey(N.t) : '') : 'Not fetched yet') + (N.next ? ' · next ' + tm2(N.next) : '') + '</small></div>' +
+    var h = giftHtml() + '<div class="nhd"><div><b>News</b><small>' + (N.t ? 'Updated ' + tm2(N.t) + (dayKey(N.t) !== dayKey(Date.now()) ? ', ' + dayKey(N.t) : '') : 'Not fetched yet') + (N.next ? ' · next ' + tm2(N.next) : '') + '</small></div>' +
       '<button class="icbtn' + (nBusy ? ' spin' : '') + '" id="nRef" aria-label="Get news now"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div>';
     var tb = function (k, l) { return '<button role="tab" data-nt="' + k + '" aria-selected="' + (nTab === k) + '" class="' + (nTab === k ? 'on' : '') + '">' + l + '</button>'; };
     h += '<div class="ntabs" role="tablist">' + tb('all', 'All') + tb('mine', 'My Stocks') + tb('alerts', 'Alerts') + tb('market', 'Market') + '</div>';
@@ -2459,6 +2490,7 @@ body.locked .app{visibility:hidden}
     }
     h += '<p class="nft">Headlines from popular news sites via Google News. Tap a story to read it on the website. Updates at 8:30 AM, 9:30 AM, 2:00 PM, 7:00 PM and 10:00 PM, with no notifications.</p>';
     box.innerHTML = h;
+    bindGift();
     Array.prototype.forEach.call(box.querySelectorAll('[data-nt]'), function (b) { b.onclick = function () { nTab = b.dataset.nt; nSym = 'all'; nShow = 40; renderNews(); }; });
     Array.prototype.forEach.call(box.querySelectorAll('[data-ns]'), function (b) { b.onclick = function () { nSym = b.dataset.ns; nShow = 40; renderNews(); }; });
     Array.prototype.forEach.call(box.querySelectorAll('[data-nid]'), function (b) {
@@ -2816,6 +2848,10 @@ body.locked .app{visibility:hidden}
       else toast('Add a stock to get prices');
       load();
     } else if (ev === 'resume') {
+      load();
+    } else if (ev === 'gift') {
+      gBusy = false;
+      if (data !== 'ok') toast(data, true);
       load();
     } else if (ev === 'news') {
       nBusy = false;
