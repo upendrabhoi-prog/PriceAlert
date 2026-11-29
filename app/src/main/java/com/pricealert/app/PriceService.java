@@ -135,6 +135,13 @@ public class PriceService extends Service {
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
     }
 
+    /** Swiped away from recent apps: the app lock asks again next time. */
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        Lock.onTaskGone();
+        super.onTaskRemoved(rootIntent);
+    }
+
     @Override
     public void onDestroy() {
         running = null;

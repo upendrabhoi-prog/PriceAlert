@@ -75,6 +75,8 @@ public class Bridge {
             o.put("alertState", s.alertState());
             o.put("lastFetch", s.lastFetch());
             o.put("realised", Sheets.state(ctx()));
+            o.put("fundLog", s.fundLog());
+            o.put("lock", Lock.state(ctx()));
             JSONObject bk = s.backupInfo();
             JSONObject bo = new JSONObject();
             bo.put("last", bk.optLong("last", 0));
@@ -173,6 +175,7 @@ public class Bridge {
             JSONObject changes = new JSONObject(json);
             Store store = Store.get(ctx());
             store.mergeSettings(changes);
+            if (changes.has("balances") || changes.has("accounts")) FundLog.record(ctx());
             if (changes.has("monitoring")) {
                 if (store.monitoring()) PriceService.start(act);
                 else PriceService.stop(act);
@@ -244,6 +247,7 @@ public class Bridge {
             try {
                 JSONObject pv = Backup.preview(o, "");
                 Backup.apply(ctx(), o);
+                Lock.unlocked = true;                // already inside the app: don't lock straight after restoring
                 r.put("alerts", pv.optInt("alerts"));
                 r.put("stocks", pv.optInt("stocks"));
                 emit("restored", r.toString());
@@ -299,6 +303,28 @@ public class Bridge {
                 android.content.ClipboardManager cm = (android.content.ClipboardManager) act.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
                 cm.setPrimaryClip(android.content.ClipData.newPlainText("Wealthora helper", text));
             } catch (Exception ignored) { }
+        });
+    }
+
+    // ---------- app lock ----------
+    /** Unlock the app: method "fp", "pin" or "auto". Result: "auth" event with an empty token. */
+    @JavascriptInterface
+    public void unlock(String method) {
+        act.runOnUiThread(() -> act.askUnlock(method == null ? "auto" : method, "", false));
+    }
+
+    /** Confirms it's the owner before a lock setting changes (or for Test unlock). Result: "auth" event with this token. */
+    @JavascriptInterface
+    public void confirmOwner(String token) {
+        act.runOnUiThread(() -> act.askUnlock("auto", token == null || token.isEmpty() ? "check" : token, true));
+    }
+
+    /** Opens the phone's security settings (fingerprint, screen lock). */
+    @JavascriptInterface
+    public void openSecuritySettings() {
+        act.runOnUiThread(() -> {
+            try { act.startActivity(new Intent(Settings.ACTION_SECURITY_SETTINGS)); }
+            catch (Exception e) { try { act.startActivity(new Intent(Settings.ACTION_SETTINGS)); } catch (Exception ignored) { } }
         });
     }
 

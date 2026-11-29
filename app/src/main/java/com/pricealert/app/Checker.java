@@ -67,6 +67,7 @@ public final class Checker {
             if (!sources.contains(q.src)) sources.add(q.src);
         }
         store.saveQuotes(quotes);
+        FundLog.record(ctx);
 
         JSONObject lf = new JSONObject();
         try {

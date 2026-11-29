@@ -227,6 +227,30 @@ public final class Store {
 
     public synchronized void saveRealised(JSONObject o) { put("realised", o); }
 
+    // ---------- fund value per day (Account › Fund growth) ----------
+    private static final int FUND_MAX_DAYS = 3700;   // about 10 years
+
+    /** {"yyyy-MM-dd": {"t":ms, "total":value, "a":{accountId:value}}} */
+    public synchronized JSONObject fundLog() { return obj("fundLog"); }
+
+    public synchronized void saveFundLog(JSONObject o) { put("fundLog", o); }
+
+    public synchronized void putFundPoint(String day, JSONObject point) {
+        JSONObject o = fundLog();
+        try { o.put(day, point); } catch (JSONException ignored) { }
+        JSONArray names = o.names();
+        if (names != null && names.length() > FUND_MAX_DAYS) {
+            java.util.List<String> keys = new java.util.ArrayList<>();
+            for (int i = 0; i < names.length(); i++) keys.add(names.optString(i));
+            java.util.Collections.sort(keys);
+            for (int i = 0; i < keys.size() - FUND_MAX_DAYS; i++) o.remove(keys.get(i));
+        }
+        put("fundLog", o);
+    }
+
+    /** Replaces the alert history (used by restore). */
+    public synchronized void saveHistory(JSONArray a) { put("history", a); }
+
     // ---------- last fetch ----------
     public synchronized JSONObject lastFetch() { return obj("lastFetch"); }
 

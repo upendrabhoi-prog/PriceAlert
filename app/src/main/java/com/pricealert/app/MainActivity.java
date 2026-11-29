@@ -18,6 +18,8 @@ import android.widget.FrameLayout;
 public class MainActivity extends Activity {
     private WebView web;
     Bridge bridge;
+    volatile boolean pinPending = false;
+    Lock.Done pinDone;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -127,6 +129,14 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == Lock.REQ_PIN) {
+            pinPending = false;
+            Lock.busy = false;
+            Lock.Done d = pinDone;
+            pinDone = null;
+            if (d != null) d.result(resultCode == RESULT_OK, "");
+            return;
+        }
         if (requestCode != REQ_SAVE && requestCode != REQ_OPEN) return;
         if (resultCode != RESULT_OK || data == null || data.getData() == null) return;   // user cancelled
         Uri uri = data.getData();
@@ -150,6 +160,42 @@ public class MainActivity extends Activity {
                 bridge.emit(ev, "{\"ok\":false,\"err\":" + org.json.JSONObject.quote(String.valueOf(e.getMessage())) + "}");
             }
         }, "backup").start();
+    }
+
+    // ---------- app lock ----------
+    /** Any screen Wealthora opens itself (file picker, share, settings) must not re-lock the app on return. */
+    @Override
+    public void startActivityForResult(Intent intent, int requestCode, Bundle options) {
+        Lock.skipNext = true;
+        super.startActivityForResult(intent, requestCode, options);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        boolean was = Lock.locked(this);
+        Lock.onStart(this);
+        if (!was && Lock.locked(this) && bridge != null) bridge.emit("lock", "");
+    }
+
+    @Override
+    protected void onStop() {
+        Lock.onStop();
+        super.onStop();
+    }
+
+    /** Asks for fingerprint / PIN; tells the page with "unlock" (ok) or "lockErr". */
+    void askUnlock(String method, String token, boolean allowBoth) {
+        Lock.ask(this, method, allowBoth, (ok, err) -> {
+            if (ok) Lock.unlocked = true;            // the owner just proved it's them
+            try {
+                org.json.JSONObject r = new org.json.JSONObject();
+                r.put("ok", ok);
+                r.put("token", token);
+                r.put("err", err == null ? "" : err);
+                bridge.emit("auth", r.toString());
+            } catch (Exception ignored) { }
+        });
     }
 
     @Override
@@ -179,6 +225,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (isFinishing()) Lock.onTaskGone();
         bridge.shutdown();
         web.destroy();
         super.onDestroy();
