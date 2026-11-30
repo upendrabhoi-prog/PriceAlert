@@ -676,6 +676,13 @@ body.locked .app{visibility:hidden}
 .gix .vl{text-align:right;flex-shrink:0}.gix .vl b{display:block;font-family:var(--mono);font-size:14.5px;color:var(--tx)}.gix .vl small{display:block;font-family:var(--mono);font-size:11px;color:#C9D1E0;margin-top:1px}
 .gix .pc{flex-shrink:0;min-width:66px;text-align:center;font-family:var(--mono);font-size:12.5px;font-weight:800;padding:6px;border-radius:9px;color:#0A0F1C;background:#64748B}
 .gix.up .pc{background:#34D399}.gix.dn .pc{background:#F87171}
+.gix[class*=" s"] .pc{background:rgba(10,15,28,.88)}.gix.up[class*=" s"] .pc{color:#34D399}.gix.dn[class*=" s"] .pc{color:#F87171}
+.gix.sg1{background:#D1FAE5}.gix.sg2{background:#86EFAC}.gix.sg3{background:#22C55E}.gix.sg4{background:#15803D}.gix.sg5{background:#14532D}
+.gix.sr1{background:#FEE2E2}.gix.sr2{background:#FCA5A5}.gix.sr3{background:#EF4444}.gix.sr4{background:#B91C1C}.gix.sr5{background:#7F1D1D}
+.gix.sg1,.gix.sg2,.gix.sg3,.gix.sr1,.gix.sr2,.gix.sr3{border-color:rgba(0,0,0,.10)}.gix.sg4,.gix.sg5,.gix.sr4,.gix.sr5{border-color:rgba(255,255,255,.10)}
+.gix.sg1 b,.gix.sg2 b,.gix.sg3 b,.gix.sr1 b,.gix.sr2 b,.gix.sr3 b{color:#0A1A12}.gix.sg1 small,.gix.sg2 small,.gix.sg3 small,.gix.sr1 small,.gix.sr2 small,.gix.sr3 small{color:rgba(0,0,0,.62)}
+.gix.sg4 b,.gix.sg5 b,.gix.sr4 b,.gix.sr5 b{color:#F8FAFC}.gix.sg4 small,.gix.sg5 small,.gix.sr4 small,.gix.sr5 small{color:rgba(255,255,255,.8)}
+.gix[class*=" s"] .rk{color:inherit;opacity:.7}.gix.sg1 .rk,.gix.sg2 .rk,.gix.sg3 .rk,.gix.sr1 .rk,.gix.sr2 .rk,.gix.sr3 .rk{color:#0A1A12}.gix.sg4 .rk,.gix.sg5 .rk,.gix.sr4 .rk,.gix.sr5 .rk{color:#F8FAFC}
 </style>
 </head>
 <body>
@@ -754,7 +761,7 @@ body.locked .app{visibility:hidden}
     <!-- ABOUT -->
     <section class="view" id="v-about">
       <div class="abt">
-        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.8</span> · Portfolio &amp; price alerts</small></div>
+        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">3.9</span> · Portfolio &amp; price alerts</small></div>
         <div class="dev"><small>DEVELOPED BY</small><b>Prof. Upendra R. Bhoi</b><p>A personal app to track stocks, alerts and funds across all trading accounts.</p></div>
         <div class="ft"><h3>Features</h3><div class="g"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Buy &amp; target alerts</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/></svg>Portfolio by account</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/></svg>Watchlist &amp; Dashboard</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/></svg>Realised P&amp;L</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Fund growth chart</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fingerprint / PIN lock</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Backup &amp; restore</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home-screen widgets</div></div></div>
         <div class="inf">
@@ -923,7 +930,7 @@ body.locked .app{visibility:hidden}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.8 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v3.9 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -2520,7 +2527,9 @@ body.locked .app{visibility:hidden}
         h += '<div class="greg">' + esc(rg) + (V.length ? '<span><span style="color:#6EE7B7">▲ ' + ru + '</span> · <span style="color:#FCA5A5">▼ ' + (V.length - ru) + '</span> · avg <span style="color:' + (avg > 0 ? '#6EE7B7' : '#FCA5A5') + '">' + (avg > 0 ? '+' : avg < 0 ? '−' : '') + Math.abs(avg).toFixed(2) + '%</span></span>' : '') + '</div>';
         L.forEach(function (x, i) {
         var ok = x.last > 0, u = ok && x.has && x.chg > 0, d = ok && x.has && x.chg <= 0;
-        h += '<div class="gix' + (u ? ' up' : d ? ' dn' : '') + '"><span class="rk">' + (i + 1) + '</span><span class="cc">' + esc(x.cc) + '</span><div class="nm"><b>' + esc(x.name) + '</b><small>' + esc(x.ctry) + '</small></div>' +
+        var sh = '';
+        if (ok && x.has && x.pct) { var a = Math.abs(x.pct); sh = ' s' + (x.pct > 0 ? 'g' : 'r') + (a < 0.5 ? 1 : a < 1 ? 2 : a < 2 ? 3 : a < 3 ? 4 : 5); }
+        h += '<div class="gix' + (u ? ' up' : d ? ' dn' : '') + sh + '"><span class="rk">' + (i + 1) + '</span><span class="cc">' + esc(x.cc) + '</span><div class="nm"><b>' + esc(x.name) + '</b><small>' + esc(x.ctry) + '</small></div>' +
           (ok ? '<div class="vl"><b>' + fmt(x.last) + '</b><small>' + (x.has ? (x.chg >= 0 ? '+' : '−') + fmt(Math.abs(x.chg)) : '') + '</small></div><span class="pc">' + (x.has ? (u ? '▲ +' : '▼ ' + (x.pct < 0 ? '−' : '')) + Math.abs(x.pct).toFixed(2) + '%' : '—') + '</span>'
             : '<div class="vl"><small>not available</small></div>') + '</div>';
         });
