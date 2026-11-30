@@ -339,6 +339,7 @@ public class Bridge {
     public void globalRefresh() {
         new Thread(() -> {
             try {
+                try { Store.get(ctx()).saveGift(PriceFetcher.giftNifty()); } catch (Exception ignored) { }
                 Store.get(ctx()).saveGlobal(PriceFetcher.globalIndices());
                 emit("global", "ok");
             } catch (Exception e) {
