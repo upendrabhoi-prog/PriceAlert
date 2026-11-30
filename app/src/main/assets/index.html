@@ -680,8 +680,8 @@ body.locked .app{visibility:hidden}
 .gix.sg1{background:#D1FAE5}.gix.sg2{background:#86EFAC}.gix.sg3{background:#22C55E}.gix.sg4{background:#15803D}.gix.sg5{background:#14532D}
 .gix.sr1{background:#FEE2E2}.gix.sr2{background:#FCA5A5}.gix.sr3{background:#EF4444}.gix.sr4{background:#B91C1C}.gix.sr5{background:#7F1D1D}
 .gix.sg1,.gix.sg2,.gix.sg3,.gix.sr1,.gix.sr2,.gix.sr3{border-color:rgba(0,0,0,.10)}.gix.sg4,.gix.sg5,.gix.sr4,.gix.sr5{border-color:rgba(255,255,255,.10)}
-.gix.sg1 b,.gix.sg2 b,.gix.sg3 b,.gix.sr1 b,.gix.sr2 b,.gix.sr3 b{color:#0A1A12}.gix.sg1 small,.gix.sg2 small,.gix.sg3 small,.gix.sr1 small,.gix.sr2 small,.gix.sr3 small{color:rgba(0,0,0,.62)}
-.gix.sg4 b,.gix.sg5 b,.gix.sr4 b,.gix.sr5 b{color:#F8FAFC}.gix.sg4 small,.gix.sg5 small,.gix.sr4 small,.gix.sr5 small{color:rgba(255,255,255,.8)}
+.gix.sg1 b,.gix.sg2 b,.gix.sg3 b,.gix.sr1 b,.gix.sr2 b,.gix.sr3 b,.ggift.sg1,.ggift.sg2,.ggift.sg3,.ggift.sr1,.ggift.sr2,.ggift.sr3{color:#0A1A12}.gix.sg1 small,.gix.sg2 small,.gix.sg3 small,.gix.sr1 small,.gix.sr2 small,.gix.sr3 small{color:rgba(0,0,0,.62)}
+.gix.sg4 b,.gix.sg5 b,.gix.sr4 b,.gix.sr5 b,.ggift.sg4,.ggift.sg5,.ggift.sr4,.ggift.sr5{color:#F8FAFC}.gix.sg4 small,.gix.sg5 small,.gix.sr4 small,.gix.sr5 small{color:rgba(255,255,255,.8)}
 .gix[class*=" s"] .rk{color:inherit;opacity:.7}.gix.sg1 .rk,.gix.sg2 .rk,.gix.sg3 .rk,.gix.sr1 .rk,.gix.sr2 .rk,.gix.sr3 .rk{color:#0A1A12}.gix.sg4 .rk,.gix.sg5 .rk,.gix.sr4 .rk,.gix.sr5 .rk{color:#F8FAFC}
 /* ---------- glass look (Watchlist + Global Indices) ---------- */
 body{background:transparent}
@@ -689,17 +689,52 @@ body{background:transparent}
 #v-watch .wtabs,#v-watch .wsum,#v-watch .seg,#v-global .gsum,#v-global .gsort{background:rgba(17,24,41,.62);border-color:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .wrow,.gix{border-radius:16px;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
 .wrow:not([class*=" s"]),.gix:not([class*=" s"]){background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 50%),rgba(17,24,41,.72);border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.wrow.sg1,.gix.sg1{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(209,250,229,.92) 0%,rgba(209,250,229,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(209,250,229,.75)}
-.wrow.sg2,.gix.sg2{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(134,239,172,.92) 0%,rgba(134,239,172,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(134,239,172,.75)}
-.wrow.sg3,.gix.sg3{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(34,197,94,.92) 0%,rgba(34,197,94,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(34,197,94,.75)}
-.wrow.sg4,.gix.sg4{background:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(21,128,61,.92) 0%,rgba(21,128,61,.66) 100%);border-color:rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(21,128,61,.75)}
-.wrow.sg5,.gix.sg5{background:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(20,83,45,.92) 0%,rgba(20,83,45,.66) 100%);border-color:rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(20,83,45,.75)}
-.wrow.sr1,.gix.sr1{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(254,226,226,.92) 0%,rgba(254,226,226,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(254,226,226,.75)}
-.wrow.sr2,.gix.sr2{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(252,165,165,.92) 0%,rgba(252,165,165,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(252,165,165,.75)}
-.wrow.sr3,.gix.sr3{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(239,68,68,.92) 0%,rgba(239,68,68,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(239,68,68,.75)}
-.wrow.sr4,.gix.sr4{background:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(185,28,28,.92) 0%,rgba(185,28,28,.66) 100%);border-color:rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(185,28,28,.75)}
-.wrow.sr5,.gix.sr5{background:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(127,29,29,.92) 0%,rgba(127,29,29,.66) 100%);border-color:rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(127,29,29,.75)}
+.wrow.sg1,.gix.sg1,.ggift.sg1{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(209,250,229,.92) 0%,rgba(209,250,229,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(209,250,229,.75)}
+.wrow.sg2,.gix.sg2,.ggift.sg2{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(134,239,172,.92) 0%,rgba(134,239,172,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(134,239,172,.75)}
+.wrow.sg3,.gix.sg3,.ggift.sg3{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(34,197,94,.92) 0%,rgba(34,197,94,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(34,197,94,.75)}
+.wrow.sg4,.gix.sg4,.ggift.sg4{background:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(21,128,61,.92) 0%,rgba(21,128,61,.66) 100%);border-color:rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(21,128,61,.75)}
+.wrow.sg5,.gix.sg5,.ggift.sg5{background:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(20,83,45,.92) 0%,rgba(20,83,45,.66) 100%);border-color:rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(20,83,45,.75)}
+.wrow.sr1,.gix.sr1,.ggift.sr1{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(254,226,226,.92) 0%,rgba(254,226,226,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(254,226,226,.75)}
+.wrow.sr2,.gix.sr2,.ggift.sr2{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(252,165,165,.92) 0%,rgba(252,165,165,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(252,165,165,.75)}
+.wrow.sr3,.gix.sr3,.ggift.sr3{background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(239,68,68,.92) 0%,rgba(239,68,68,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(239,68,68,.75)}
+.wrow.sr4,.gix.sr4,.ggift.sr4{background:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(185,28,28,.92) 0%,rgba(185,28,28,.66) 100%);border-color:rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(185,28,28,.75)}
+.wrow.sr5,.gix.sr5,.ggift.sr5{background:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(127,29,29,.92) 0%,rgba(127,29,29,.66) 100%);border-color:rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(127,29,29,.75)}
 .wrow[class*=" s"] .pc,.gix[class*=" s"] .pc{box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+/* ---------- dashboard glass rows ---------- */
+.brow.gl{flex-direction:row;align-items:center;gap:10px;border-radius:16px;padding:11px 12px 11px 14px;margin:8px 0 0;border:1px solid;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+.brow.gl+.brow{border-top-color:transparent}
+.brow.gl .top{flex:1;min-width:0;flex-wrap:wrap;align-items:center;row-gap:3px}.brow.gl .top b{flex:0 1 auto;font-size:15px;font-weight:800}
+.brow.gl .top .prices{flex-basis:100%;justify-content:flex-start;margin-left:0;gap:12px;font-size:11.5px}
+.brow.gl .prices em,.brow.gl .prices .buy em{color:inherit;font-weight:700}
+.brow .dpc{flex-shrink:0;min-width:72px;text-align:center;font-family:var(--mono);font-size:13.5px;font-weight:800;padding:7px 8px;border-radius:10px;background:rgba(10,15,28,.85);color:#34D399;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.dnote{font-size:11.5px;color:var(--mut);margin:0 2px 2px}
+.brow.gl.g1{color:#F8FAFC;background:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(20,83,45,.92) 0%,rgba(20,83,45,.66) 100%);border-color:rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(20,83,45,.75)}
+.brow.gl.g1 .prices{color:rgba(255,255,255,.8)}
+.brow.gl.g2{color:#F8FAFC;background:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(21,128,61,.92) 0%,rgba(21,128,61,.66) 100%);border-color:rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(21,128,61,.75)}
+.brow.gl.g2 .prices{color:rgba(255,255,255,.8)}
+.brow.gl.g3{color:#F8FAFC;background:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(34,197,94,.92) 0%,rgba(34,197,94,.66) 100%);border-color:rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(34,197,94,.75)}
+.brow.gl.g3 .prices{color:rgba(255,255,255,.8)}
+.brow.gl.g4{color:#0A1A12;background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(134,239,172,.92) 0%,rgba(134,239,172,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(134,239,172,.75)}
+.brow.gl.g4 .prices{color:rgba(0,0,0,.62)}
+.brow.gl.g5{color:#0A1A12;background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 50%),linear-gradient(120deg,rgba(209,250,229,.92) 0%,rgba(209,250,229,.66) 100%);border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(209,250,229,.75)}
+.brow.gl.g5 .prices{color:rgba(0,0,0,.62)}
+#v-dashboard.on::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 0% 35%,rgba(16,185,129,.24),rgba(16,185,129,0) 45%),radial-gradient(circle at 100% 75%,rgba(56,189,248,.14),rgba(56,189,248,0) 40%)}
+#v-dashboard .dlist,#v-dashboard .dtabs{background:rgba(17,24,41,.62);border-color:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.idx.up,.idx.dn{color:#F8FAFC;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.idx.up{background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 55%),linear-gradient(120deg,rgba(16,185,129,.55) 0%,rgba(16,185,129,.28) 100%);border-color:rgba(167,243,208,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px -12px rgba(16,185,129,.8)}
+.idx.dn{background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 55%),linear-gradient(120deg,rgba(239,68,68,.55) 0%,rgba(239,68,68,.28) 100%);border-color:rgba(254,202,202,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px -12px rgba(239,68,68,.8)}
+.idx.up .n{color:#A7F3D0}.idx.dn .n{color:#FECACA}
+.idx.up .c,.idx.dn .c{display:inline-block;float:right;padding:1px 6px;border-radius:6px;background:rgba(10,15,28,.8)}
+/* ---------- GIFT Nifty card (Global Indices) ---------- */
+.ggift{border-radius:18px;padding:14px 14px 12px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+.ggift .a{display:flex;align-items:center;gap:10px}.ggift .ic{width:34px;height:34px;border-radius:10px;background:rgba(10,15,28,.85);color:#FBBF24;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ggift .a>div{flex:1;min-width:0}.ggift .a b{display:block;font-size:16px;font-weight:800;letter-spacing:.02em}.ggift .a small{display:block;font-size:11.5px;opacity:.75}
+.ggift .pc{flex-shrink:0;font-family:var(--mono);font-size:13px;font-weight:800;padding:6px 9px;border-radius:10px;background:rgba(10,15,28,.85);color:#C9D1E0;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.ggift.up .pc{color:#34D399}.ggift.dn .pc{color:#F87171}
+.ggift .z{display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px;gap:8px}.ggift .z>b{font-family:var(--mono);font-size:26px;font-weight:800;line-height:1}
+.ggift .z>span{text-align:right;font-size:11.5px;opacity:.75;line-height:1.5}.ggift .z>span em{font-style:normal;font-family:var(--mono);font-size:13px;font-weight:800;opacity:1}
+.ggift .m{margin-top:8px;font-size:13px;color:#C9D1E0}
+.ggift[class*=" s"]{border-radius:18px}
 </style>
 </head>
 <body>
@@ -778,7 +813,7 @@ body{background:transparent}
     <!-- ABOUT -->
     <section class="view" id="v-about">
       <div class="abt">
-        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">4.0</span> · Portfolio &amp; price alerts</small></div>
+        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">4.1</span> · Portfolio &amp; price alerts</small></div>
         <div class="dev"><small>DEVELOPED BY</small><b>Prof. Upendra R. Bhoi</b><p>A personal app to track stocks, alerts and funds across all trading accounts.</p></div>
         <div class="ft"><h3>Features</h3><div class="g"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Buy &amp; target alerts</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/></svg>Portfolio by account</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/></svg>Watchlist &amp; Dashboard</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/></svg>Realised P&amp;L</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Fund growth chart</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fingerprint / PIN lock</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Backup &amp; restore</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home-screen widgets</div></div></div>
         <div class="inf">
@@ -947,7 +982,7 @@ body{background:transparent}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v4.0 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v4.1 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -1383,6 +1418,8 @@ body{background:transparent}
     }).join('');
   }
 
+  // 1 = darkest green (at/below target or buy) .. 5 = lightest (10% or more away)
+  function dLevel(p) { return p <= 0 ? 1 : p < 2 ? 2 : p < 5 ? 3 : p < 10 ? 4 : 5; }
   function renderDashboard() {
     renderIdx();
     var el = $('dash'), html = '';
@@ -1404,21 +1441,16 @@ body{background:transparent}
     var tgHtml = '';
     tgHtml += '<div class="dlist"><div class="dhead"><b>% Target left</b><div class="seg" data-g="t">' +
       '<button data-s="near" class="' + (tsort === 'near' ? 'on' : '') + '">Smallest</button><button data-s="az" class="' + (tsort === 'az' ? 'on' : '') + '">A–Z</button></div></div>' +
-      '<div class="hlnote"><i></i>Green = less than 5% left to target (or target reached)</div>';
-    var tsc = niceScale(tg.map(function (r) { return r.left == null ? 0 : r.left; }));
-    tg.forEach(function (r) { r.prog = r.left == null ? 0 : closeFill(r.left, tsc); });
-    if (tg.some(function (r) { return r.left != null; })) tgHtml += scaleRow(tsc, 'Target');
+      '<div class="dnote">Darker green = closer to target</div>';
     if (!tg.length && !noT.length) {
       tgHtml += '<div class="dempty" style="margin:6px 0">No stocks in your portfolio yet.<br><button id="goMy">Add stocks in My Stocks</button></div>';
     }
     tg.forEach(function (r) {
-      var hit = r.q && r.q.price >= r.target, hl = r.left != null && r.left < 5;
-      var col = hl ? '#34D399' : '#FCD34D';
-      tgHtml += '<button class="brow t' + (hl ? ' hl' : '') + '" data-h="' + r.i + '"><div class="top"><b>' + esc(r.sym) + '</b>' +
+      var hit = r.q && r.q.price >= r.target;
+      tgHtml += '<button class="brow t' + (r.left == null ? '' : ' gl g' + dLevel(r.left)) + '" data-h="' + r.i + '"><div class="top"><b>' + esc(r.sym) + '</b>' +
         (multi ? '<span class="tag2" style="background:' + acctColor(r.acct) + '">' + esc(acctName(r.acct)) + '</span>' : '') +
         '<div class="prices"><span>CMP <em>' + (r.q ? '₹' + fmt(r.q.price) : '—') + '</em></span><span class="buy">Target <em>₹' + fmt(r.target) + '</em></span></div></div>' +
-        '<div class="bar2"><div class="btrack"><div class="fill" style="left:0;width:' + (r.prog || 0).toFixed(1) + '%;background:' + col + '"></div></div>' +
-        '<div class="val" style="color:' + col + '">' + (r.left == null ? '—' : hit ? '✓ Hit' : r.left.toFixed(2) + '%') + '</div></div></button>';
+        '<span class="dpc">' + (r.left == null ? '—' : hit ? '✓ Hit' : (r.left > 0 ? '+' : '') + r.left.toFixed(2) + '%') + '</span></button>';
     });
     noT.forEach(function (r) {
       tgHtml += '<button class="brow t nt" data-h="' + r.i + '"><div class="top"><b>' + esc(r.sym) + '</b>' +
@@ -1441,16 +1473,13 @@ body{background:transparent}
     var list = items.slice();
     if (dsort === 'az') list.sort(function (a, b) { return a.sym < b.sym ? -1 : 1; });
     else list.sort(function (a, b) { return a.d - b.d; });
-    var dsc = niceScale(list.map(function (x) { return x.d; }));
     dHtml += '<div class="dlist"><div class="dhead"><b>Distance from buy price</b><div class="seg" data-g="d">' +
       '<button data-s="near" class="' + (dsort === 'near' ? 'on' : '') + '">Closest</button><button data-s="az" class="' + (dsort === 'az' ? 'on' : '') + '">A–Z</button></div></div>' +
-      '<div class="hlnote"><i></i>Green = less than 5% above buy price (or below it)</div>' + scaleRow(dsc, 'Buy price');
+      '<div class="dnote">Darker green = closer to (or below) buy price</div>';
     list.forEach(function (x) {
-      var col = x.d < 5 ? '#34D399' : kindColor(x.kind), left = 0, width = closeFill(x.d, dsc);
-      dHtml += '<button class="brow' + (x.d < 5 ? ' hl' : '') + '" data-i="' + x.i + '"><div class="top"><b>' + esc(x.sym) + '</b>' +
+      dHtml += '<button class="brow gl g' + dLevel(x.d) + '" data-i="' + x.i + '"><div class="top"><b>' + esc(x.sym) + '</b>' +
         '<div class="prices"><span>CMP <em>₹' + fmt(x.price) + '</em></span><span class="buy">Buy <em>₹' + fmt(x.alert) + '</em></span></div></div>' +
-        '<div class="bar2"><div class="btrack"><div class="fill" style="left:' + left.toFixed(1) + '%;width:' + width.toFixed(1) + '%;background:' + col + '"></div></div>' +
-        '<div class="val" style="color:' + col + '">' + (x.d >= 0 ? '+' : '') + x.d.toFixed(2) + '%</div></div></button>';
+        '<span class="dpc">' + (x.d >= 0 ? '+' : '') + x.d.toFixed(2) + '%</span></button>';
     });
     dHtml += '</div>';
     }
@@ -2520,12 +2549,22 @@ body{background:transparent}
       '<div class="gv"><b>' + fmt(g.last) + '</b><em>' + (up ? '▲ +' : '▼ ' + (g.chg < 0 ? '−' : '')) + fmt(Math.abs(g.chg)) + ' (' + (up ? '+' : g.pct < 0 ? '−' : '') + Math.abs(g.pct).toFixed(2) + '%)</em></div></div>' + btn + '</div></div>';
   }
   var glBusy = false;
+  function giftCard() {
+    var g = (S && S.gift) || {}, has = g.last > 0, up = has && g.chg > 0, dn = has && g.chg < 0, sh = '';
+    if (has && g.pct) { var a = Math.abs(g.pct); sh = ' s' + (g.pct > 0 ? 'g' : 'r') + (a < 0.5 ? 1 : a < 1 ? 2 : a < 2 ? 3 : a < 3 ? 4 : 5); }
+    var top = '<div class="a"><span class="ic">IN</span><div><b>GIFT NIFTY</b><small>Indicates how Nifty may open</small></div>' +
+      (has ? '<span class="pc">' + (up ? '▲ +' : dn ? '▼ −' : '') + Math.abs(g.pct).toFixed(2) + '%</span>' : '') + '</div>';
+    if (!has) return '<div class="ggift">' + top + '<div class="m">' + (glBusy ? 'Getting the latest value…' : 'Tap ↻ to get the value') + '</div></div>';
+    var when = tm(g.t) + (dayKey(g.t) !== dayKey(Date.now()) ? ', ' + dayKey(g.t) : '');
+    return '<div class="ggift' + (up ? ' up' : dn ? ' dn' : '') + sh + '">' + top + '<div class="z"><b>' + fmt(g.last) + '</b><span><em>' + (g.chg >= 0 ? '+' : '−') + fmt(Math.abs(g.chg)) + '</em><br>Prev ' + fmt(g.prev) + ' · ' + when + '</span></div></div>';
+  }
   function renderGlobal() {
     var box = $('global'); if (!box || !S) return;
     var G = S.global || {}, items = G.items || [];
     var have = items.filter(function (x) { return x.last > 0; });
     var RF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>';
     var h = '<div class="ghd"><div><b>Global Indices</b><small>' + (G.t ? 'Fetched ' + tm(G.t) + (dayKey(G.t) !== dayKey(Date.now()) ? ', ' + dayKey(G.t) : '') + ' · tap ↻ to update' : 'Tap ↻ to get world markets') + '</small></div><button id="glRef" class="' + (glBusy ? 'spin' : '') + '" aria-label="Get global indices now">' + RF + '</button></div>';
+    h += '<div class="greg">INDIA<span>NSE IX · Gift City</span></div>' + giftCard();
     if (!have.length) {
       h += '<div class="dempty">' + (glBusy ? 'Getting the latest values…' : 'No values yet.<br>Tap ↻ to get Dow Jones, S&amp;P 500, Nasdaq, FTSE, DAX, Nikkei and more.<br>Values are fetched only when you tap.') + '</div>';
     } else {
