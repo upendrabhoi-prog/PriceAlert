@@ -484,16 +484,33 @@ public final class Widgets {
         return r;
     }
 
+    private static final int[] ROW_G = { R.drawable.w_row_g1, R.drawable.w_row_g2, R.drawable.w_row_g3, R.drawable.w_row_g4, R.drawable.w_row_g5 };
+    private static final int[] ROW_R = { R.drawable.w_row_r1, R.drawable.w_row_r2, R.drawable.w_row_r3, R.drawable.w_row_r4, R.drawable.w_row_r5 };
+
+    /** 0 = unchanged / no data; 1..5 = under 0.5%, 0.5-1%, 1-2%, 2-3%, 3% or more. */
+    static int shadeLevel(Row r) {
+        if (!r.hasChg || r.pchg == 0) return 0;
+        double a = Math.abs(r.pchg);
+        return a < 0.5 ? 1 : a < 1 ? 2 : a < 2 ? 3 : a < 3 ? 4 : 5;
+    }
+
     static RemoteViews rowViews(Context c, Row r, boolean mine) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.w_row);
         v.setTextViewText(R.id.r_sym, symText(r.sym, r.fno));
         v.setTextViewText(R.id.r_name, (mine ? "Buy " : "Alert ") + Notifier.rupees(r.ref));
         v.setTextViewText(R.id.r_price, r.hasPrice ? Notifier.rupees(r.price) : "—");
         v.setTextViewText(R.id.r_pct, r.hasChg ? pct(r.pchg) : "—");
-        int chip = !r.hasChg || r.pchg == 0 ? R.drawable.w_chip_n : r.pchg > 0 ? R.drawable.w_chip_g : R.drawable.w_chip_r;
-        v.setInt(R.id.r_pct, "setBackgroundResource", chip);
-        int bg = !r.hasChg || r.pchg == 0 ? R.drawable.w_row_n : r.pchg > 0 ? R.drawable.w_row_g : R.drawable.w_row_r;
+        // Shade by size of today's move: light = small, dark = big (5 steps each side).
+        int lv = shadeLevel(r);
+        boolean up = r.hasChg && r.pchg > 0;
+        v.setInt(R.id.r_pct, "setBackgroundResource", R.drawable.w_chip_d);
+        v.setTextColor(R.id.r_pct, lv == 0 ? 0xFFC9D1E0 : up ? 0xFF34D399 : 0xFFF87171);
+        int bg = lv == 0 ? R.drawable.w_row_n : (up ? ROW_G : ROW_R)[lv - 1];
         v.setInt(R.id.row, "setBackgroundResource", bg);
+        boolean darkText = lv == 1 || lv == 2 || lv == 3;      // light shades need dark text
+        v.setTextColor(R.id.r_sym, darkText ? 0xFF0A1A12 : 0xFFE6EAF2);
+        v.setTextColor(R.id.r_price, darkText ? 0xFF0A1A12 : 0xFFE6EAF2);
+        v.setTextColor(R.id.r_name, darkText ? 0x9E000000 : lv == 0 ? 0xFFC9D1E0 : 0xC8FFFFFF);
         v.setOnClickFillInIntent(R.id.row, new Intent());
         return v;
     }
