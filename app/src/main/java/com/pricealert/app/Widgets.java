@@ -283,7 +283,7 @@ public final class Widgets {
         List<Item> items = dist ? distItems(c) : targetItems(c);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.w_watch);
         String t = time(Store.get(c).lastFetch().optLong("t", 0));
-        v.setTextViewText(R.id.w_title, dist ? "Distance from buy price" : "% Target left");
+        v.setTextViewText(R.id.w_title, dist ? "Buy Zone" : "Target Zone");
         v.setTextViewText(R.id.w_sub, (dist ? "Top 10 closest · " : "From current price · smallest first · ") + t);
         v.setTextViewText(R.id.w_empty, dist ? "Set alert (buy) prices in Wealthora's Alerts tab to see them here."
                 : "Add target prices to your stocks in Wealthora's My Stocks tab to see them here.");
@@ -395,21 +395,24 @@ public final class Widgets {
         v.setTextViewText(R.id.r2_sym, symText(it.sym, it.fno));
         v.setTextViewText(R.id.r2_sub, it.sub);
         v.setTextViewText(R.id.r2_pct, it.pct);
-        int col = it.color == 'r' ? RED : it.color == 'y' ? 0xFFFCD34D : it.color == 'g' ? GREEN : 0xFF38BDF8;
-        v.setTextColor(R.id.r2_pct, col);
+        // Glass row like the Dashboard: darkest green at/below target or buy, lighter further away; blue edge under 2%.
+        double k = it.good ? 0 : it.sortKey;
+        int zl = k <= 0 ? 1 : k < 2 ? 2 : k < 5 ? 3 : k < 10 ? 4 : 5;
+        v.setTextColor(R.id.r2_pct, !it.good && it.sortKey < 0 && it.note.isEmpty() ? RED : GREEN);
+        v.setInt(R.id.r2_pct, "setBackgroundResource", R.drawable.w_chip_d);
+        float dp = c.getResources().getDisplayMetrics().density;
+        v.setViewPadding(R.id.r2_pct, Math.round(7 * dp), Math.round(4 * dp), Math.round(7 * dp), Math.round(4 * dp));
+        v.setTextColor(R.id.r2_sym, 0xFF0A0F1C);
+        v.setTextColor(R.id.r2_sub, 0xBF0A0F1C);
         if (it.tag.isEmpty()) v.setViewVisibility(R.id.r2_tag, android.view.View.GONE);
         else { v.setViewVisibility(R.id.r2_tag, android.view.View.VISIBLE); v.setTextViewText(R.id.r2_tag, it.tag); }
-        if (it.note.isEmpty()) v.setViewVisibility(R.id.r2_note, android.view.View.GONE);
-        else { v.setViewVisibility(R.id.r2_note, android.view.View.VISIBLE); v.setTextViewText(R.id.r2_note, it.note); }
+        v.setViewVisibility(R.id.r2_note, android.view.View.GONE);
         int[] bars = {R.id.r2_pb_r, R.id.r2_pb_y, R.id.r2_pb_b, R.id.r2_pb_g};
-        char[] keys = {'r', 'y', 'b', 'g'};
-        for (int k = 0; k < 4; k++) {
-            boolean on = keys[k] == it.color;
-            v.setViewVisibility(bars[k], on ? android.view.View.VISIBLE : android.view.View.GONE);
-            if (on) v.setProgressBar(bars[k], 100, it.progress, false);
-        }
-        v.setInt(R.id.row2, "setBackgroundResource",
-                it.bg == 'g' ? R.drawable.w_row_g : R.drawable.w_row_n);
+        for (int b : bars) v.setViewVisibility(b, android.view.View.GONE);   // no progress bars, like the Dashboard
+        boolean blue = k < 2;
+        int[] Z = {R.drawable.w_zone1, R.drawable.w_zone2, R.drawable.w_zone3, R.drawable.w_zone4, R.drawable.w_zone5};
+        int[] ZB = {R.drawable.w_zone1b, R.drawable.w_zone2b, R.drawable.w_zone3b, R.drawable.w_zone4b, R.drawable.w_zone5b};
+        v.setInt(R.id.row2, "setBackgroundResource", (blue ? ZB : Z)[zl - 1]);
         v.setOnClickFillInIntent(R.id.row2, new Intent());
         return v;
     }
@@ -507,10 +510,10 @@ public final class Widgets {
         v.setTextColor(R.id.r_pct, lv == 0 ? 0xFFC9D1E0 : up ? 0xFF34D399 : 0xFFF87171);
         int bg = lv == 0 ? R.drawable.w_row_n : (up ? ROW_G : ROW_R)[lv - 1];
         v.setInt(R.id.row, "setBackgroundResource", bg);
-        boolean darkText = lv == 1 || lv == 2 || lv == 3;      // light shades need dark text
-        v.setTextColor(R.id.r_sym, darkText ? 0xFF0A1A12 : 0xFFE6EAF2);
-        v.setTextColor(R.id.r_price, darkText ? 0xFF0A1A12 : 0xFFE6EAF2);
-        v.setTextColor(R.id.r_name, darkText ? 0x9E000000 : lv == 0 ? 0xFFC9D1E0 : 0xC8FFFFFF);
+        boolean black = lv > 0;      // glass rows: black text, like the app
+        v.setTextColor(R.id.r_sym, black ? 0xFF0A0F1C : 0xFFE6EAF2);
+        v.setTextColor(R.id.r_price, black ? 0xFF0A0F1C : 0xFFE6EAF2);
+        v.setTextColor(R.id.r_name, black ? 0xB80A0F1C : 0xFFC9D1E0);
         v.setOnClickFillInIntent(R.id.row, new Intent());
         return v;
     }
