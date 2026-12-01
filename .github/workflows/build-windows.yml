@@ -1,0 +1,62 @@
+name: Build Windows app
+
+on:
+  push:
+    paths:
+      - "desktop/**"
+      - "app/src/main/assets/index.html"
+      - ".github/workflows/build-windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Use the same screens as the Android app
+        shell: bash
+        run: |
+          mkdir -p desktop/www
+          cp app/src/main/assets/index.html desktop/www/index.html
+
+      - name: Install tools
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Build Wealthora.exe
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --win nsis portable --publish never
+
+      - name: Save the .exe files on this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wealthora-windows
+          path: |
+            desktop/dist/Wealthora-Setup.exe
+            desktop/dist/Wealthora-Portable.exe
+
+      - name: Publish on the Releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: win-v1.0.${{ github.run_number }}
+          name: Wealthora for Windows v1.0.${{ github.run_number }}
+          body: |
+            Wealthora for Windows.
+            Wealthora-Setup.exe installs it (Start menu and desktop shortcut).
+            Wealthora-Portable.exe runs without installing.
+            Windows may show "Windows protected your PC" because the app isn't signed: click More info, then Run anyway.
+          files: |
+            desktop/dist/Wealthora-Setup.exe
+            desktop/dist/Wealthora-Portable.exe
