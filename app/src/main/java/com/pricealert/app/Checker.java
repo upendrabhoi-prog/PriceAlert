@@ -23,7 +23,46 @@ public final class Checker {
         public String error = "";
     }
 
-    public static synchronized Result run(Context ctx, boolean evaluate) {
+    public static Result run(Context ctx, boolean evaluate) {
+        return run(ctx, evaluate, null);
+    }
+
+    /**
+     * Battery saver: the stocks that must be checked at full speed even while the phone is
+     * locked, because an alert, near-warning or target could fire soon (or has no price yet).
+     */
+    public static Set<String> closeSymbols(Store store) {
+        Set<String> out = new LinkedHashSet<>();
+        JSONObject quotes = store.quotes();
+        JSONObject settings = store.settings();
+        double nearPct = settings.optBoolean("nearWarn", true) ? settings.optDouble("nearPct", 2) : 0;
+        JSONArray slots = store.slots();
+        for (int i = 0; i < slots.length(); i++) {
+            JSONObject s = slots.optJSONObject(i);
+            if (s == null) continue;
+            String sym = s.optString("sym", "").trim();
+            double alert = s.optDouble("alert", 0);
+            if (sym.isEmpty() || alert <= 0) continue;
+            JSONObject q = quotes.optJSONObject(sym);
+            double p = q == null ? 0 : q.optDouble("price", 0);
+            if (p <= 0 || p <= alert * (1 + (nearPct + 1) / 100.0)) out.add(sym);
+        }
+        JSONArray holds = store.holdings();
+        for (int i = 0; i < holds.length(); i++) {
+            JSONObject h = holds.optJSONObject(i);
+            if (h == null) continue;
+            String sym = h.optString("sym", "").trim();
+            double target = h.optDouble("target", 0);
+            if (sym.isEmpty() || target <= 0) continue;
+            JSONObject q = quotes.optJSONObject(sym);
+            double p = q == null ? 0 : q.optDouble("price", 0);
+            if (p <= 0 || p >= target * 0.99) out.add(sym);
+        }
+        return out;
+    }
+
+    /** only == null: every stock (plus NIFTY / BANK NIFTY). Otherwise just those symbols. */
+    public static synchronized Result run(Context ctx, boolean evaluate, Set<String> only) {
         Store store = Store.get(ctx);
         JSONArray slots = store.slots();
         Set<String> syms = new LinkedHashSet<>();
@@ -41,8 +80,12 @@ public final class Checker {
             if (!sym.isEmpty()) syms.add(sym);
         }
 
-        syms.add("NIFTY");                       // always shown at the top of Dashboard / Watchlist
-        syms.add("BANKNIFTY");
+        if (only == null) {
+            syms.add("NIFTY");                   // always shown at the top of Dashboard / Watchlist
+            syms.add("BANKNIFTY");
+        } else {
+            syms.retainAll(only);
+        }
         Result r = new Result();
         r.asked = syms.size();
         Map<String, PriceFetcher.Quote> got = PriceFetcher.fetchAll(syms);
@@ -83,7 +126,6 @@ public final class Checker {
             evaluate(ctx, store, slots, got, now);
             evaluateTargets(ctx, store, holds, got, now);
         }
-        try { Widgets.updateAll(ctx); } catch (Exception ignored) { }
         Bridge.notifyUpdated();
         return r;
     }

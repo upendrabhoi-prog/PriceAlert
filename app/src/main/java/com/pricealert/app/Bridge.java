@@ -78,9 +78,6 @@ public class Bridge {
             o.put("realised", Sheets.state(ctx()));
             o.put("fundLog", s.fundLog());
             o.put("lock", Lock.state(ctx()));
-            o.put("news", s.news());
-            o.put("gift", s.gift());
-            o.put("global", s.global());
             try { o.put("appVersion", act.getPackageManager().getPackageInfo(act.getPackageName(), 0).versionName); } catch (Exception ignored) { }
             JSONObject bk = s.backupInfo();
             JSONObject bo = new JSONObject();
@@ -212,7 +209,6 @@ public class Bridge {
     @JavascriptInterface
     public void setHoldingFno(int i, boolean fno) {
         Store.get(ctx()).setHoldingFno(i, fno);
-        Widgets.updateAll(ctx());
     }
 
     @JavascriptInterface

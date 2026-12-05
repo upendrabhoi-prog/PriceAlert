@@ -79,6 +79,20 @@ public class NewsJob extends JobService {
         return 0;
     }
 
+    /** v4.6: News tab removed. Stops the daily job and frees the stored headlines. */
+    static void cancel(Context c) {
+        try {
+            JobScheduler js = c.getSystemService(JobScheduler.class);
+            if (js != null) js.cancel(JOB_ID);
+        } catch (Exception ignored) { }
+        try {
+            Store s = Store.get(c);
+            if (s.news().length() > 0) s.saveNews(new JSONObject());
+            if (s.gift().length() > 0) s.saveGift(new JSONObject());
+            if (s.global().length() > 0) s.saveGlobal(new JSONObject());
+        } catch (Exception ignored) { }
+    }
+
     static void schedule(Context c) {
         try {
             JobScheduler js = c.getSystemService(JobScheduler.class);
@@ -108,18 +122,12 @@ public class NewsJob extends JobService {
     @Override
     public boolean onStartJob(JobParameters p) {
         Context c = getApplicationContext();
-        new Thread(() -> {
-            long last = Store.get(c).news().optLong("t", 0);
-            if (System.currentTimeMillis() - last > 20 * 60_000L) fetch(c);
-            schedule(c);
-            jobFinished(p, false);
-        }, "news-job").start();
-        return true;
+        cancel(c);                            // left over from an older version
+        return false;
     }
 
     @Override
     public boolean onStopJob(JobParameters p) {
-        schedule(getApplicationContext());
         return false;
     }
 

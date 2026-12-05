@@ -10,7 +10,7 @@ import android.content.Context;
 /**
  * Safety net run by Android about every 15 minutes, even if the phone has stopped the
  * monitoring service: restarts it when allowed, and otherwise checks prices and sends
- * any due alerts itself. Also keeps the home-screen widgets fresh.
+ * any due alerts itself.
  */
 public class WatchJob extends JobService {
     private static final int JOB_ID = 4242;
@@ -42,8 +42,6 @@ public class WatchJob extends JobService {
                 boolean stale = now - store.lastFetch().optLong("t", 0) > 5 * 60_000L;
                 if (store.monitoring() && stale && (!marketOnly || Market.isOpen(now))) {
                     Checker.run(c, true);           // service isn't running: check and alert here
-                } else {
-                    Widgets.updateAll(c);
                 }
             } catch (Exception ignored) {
             } finally {

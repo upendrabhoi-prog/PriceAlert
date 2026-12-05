@@ -36,8 +36,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
         bridge = new Bridge(this, web);
-        NewsJob.schedule(this);
-        NewsJob.catchUp(this);
+        NewsJob.cancel(this);                // News tab removed (v4.6): no more news downloads
         web.addJavascriptInterface(bridge, "Android");
 
         // Android 15+ draws apps edge to edge: keep the page clear of the status bar,
@@ -175,6 +174,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        if (web != null) { web.onResume(); web.resumeTimers(); }
         boolean was = Lock.locked(this);
         Lock.onStart(this);
         if (!was && Lock.locked(this) && bridge != null) bridge.emit("lock", "");
@@ -183,6 +183,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onStop() {
         Lock.onStop();
+        // Battery: nothing on the page runs while Wealthora is not on screen.
+        if (web != null) { web.onPause(); web.pauseTimers(); }
         super.onStop();
     }
 
