@@ -171,9 +171,14 @@ public class MainActivity extends Activity {
         super.startActivityForResult(intent, requestCode, options);
     }
 
+    /** True while Wealthora is on screen: prices are checked at full speed only then. */
+    public static volatile boolean visible = false;
+
     @Override
     protected void onStart() {
         super.onStart();
+        visible = true;
+        PriceService.kick();                 // fresh prices as soon as the app opens
         if (web != null) { web.onResume(); web.resumeTimers(); }
         boolean was = Lock.locked(this);
         Lock.onStart(this);
@@ -182,6 +187,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onStop() {
+        visible = false;
+        PriceService.kick();                 // switch the checker to the battery-saving pace
         Lock.onStop();
         // Battery: nothing on the page runs while Wealthora is not on screen.
         if (web != null) { web.onPause(); web.pauseTimers(); }

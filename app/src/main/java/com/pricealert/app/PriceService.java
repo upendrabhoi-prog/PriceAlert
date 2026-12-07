@@ -34,10 +34,12 @@ public class PriceService extends Service {
     private long lastFull = 0;
     /** While the phone is locked, stocks far from any alert / target are checked this often. */
     private static final long SLOW_MS = 5 * 60_000L;
+    /** While the app is closed, stocks close to an alert / target are checked at most this often. */
+    private static final long CLOSE_MS = 60_000L;
     /** Screen on: check everything now so the screen is fresh. Screen off: switch to the slow pace. */
     private final BroadcastReceiver screenOn = new BroadcastReceiver() {
         @Override
-        public void onReceive(Context c, Intent i) { kick(); }
+        public void onReceive(Context c, Intent i) { }   // v4.7: pace follows the app being open, not the screen
     };
 
     public static void start(Context c) {
@@ -123,7 +125,8 @@ public class PriceService extends Service {
         try { Sheets.maybeSync(this); } catch (Exception ignored) { }
 
         if (!marketOnly || Market.isOpen(now)) {
-            boolean screen = pm == null || pm.isInteractive();
+            // v4.7: full speed only while Wealthora itself is on screen (not just any app).
+            boolean screen = MainActivity.visible;
             boolean full = screen || now - lastFull >= SLOW_MS - 5_000L;
             Set<String> close = full ? null : Checker.closeSymbols(store);
             if (full || !close.isEmpty()) {
@@ -139,15 +142,16 @@ public class PriceService extends Service {
             }
             long spent = System.currentTimeMillis() - now;
             long next = Math.max(3_000L, pollMs - spent);
-            boolean screenNow = pm == null || pm.isInteractive();
-            if (!screenNow && Checker.closeSymbols(store).isEmpty()) {
-                // Locked and nothing close to an alert: sleep until the next 5-minute check.
-                next = Math.max(next, lastFull + SLOW_MS - System.currentTimeMillis());
-                scheduleWake(System.currentTimeMillis() + next);
-            } else if (!screenNow) {
-                // Locked but a stock is close: stay on your chosen speed. A short hold
-                // keeps the timer running until the next check, then it is released.
-                wakeLock.acquire(next + 30_000L);
+            if (!MainActivity.visible) {
+                if (Checker.closeSymbols(store).isEmpty()) {
+                    // Nothing close to an alert / target: next look at the 5-minute check.
+                    next = Math.max(next, lastFull + SLOW_MS - System.currentTimeMillis());
+                } else {
+                    // A stock is close: your speed, but at most once a minute while the app is closed.
+                    next = Math.max(next, CLOSE_MS - spent);
+                }
+                // An exact alarm wakes the phone for the next check; it sleeps in between.
+                scheduleExact(System.currentTimeMillis() + next);
             }
             handler.postDelayed(tick, next);
         } else {
@@ -156,6 +160,22 @@ public class PriceService extends Service {
             scheduleWake(open);
             handler.postDelayed(tick, Math.min(15 * 60_000L, Math.max(60_000L, open - now)));
         }
+    }
+
+    /** Wakes the phone at exactly this time (falls back to an inexact wake-up if not allowed). */
+    private void scheduleExact(long at) {
+        AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+        Intent i = new Intent(this, ActionReceiver.class);
+        i.setAction(ActionReceiver.ACTION_KICK);
+        PendingIntent pi = PendingIntent.getBroadcast(this, 7, i,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        try {
+            if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+                return;
+            }
+        } catch (Exception ignored) { }
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
     }
 
     private void scheduleWake(long at) {

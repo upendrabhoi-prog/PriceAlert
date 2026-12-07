@@ -67,6 +67,8 @@ public final class PriceFetcher {
         c.setRequestProperty("Accept", json ? "application/json, text/plain, */*"
                 : "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
         if (referer != null) c.setRequestProperty("Referer", referer);
+        // v4.7: no disconnect() on success, so the same connection is reused for the next
+        // request (fewer handshakes = less radio time).
         try {
             int code = c.getResponseCode();
             if (code < 200 || code >= 300) throw new HttpError(code);
@@ -77,8 +79,9 @@ public final class PriceFetcher {
                 while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
                 return new String(out.toByteArray(), StandardCharsets.UTF_8);
             }
-        } finally {
+        } catch (IOException e) {
             c.disconnect();
+            throw e;
         }
     }
 
@@ -345,12 +348,75 @@ public final class PriceFetcher {
         return q;
     }
 
+    /** During market hours a batch price older than this is not trusted; NSE is asked instead. */
+    private static final long BATCH_STALE_MS = 3 * 60_000L;
+
+    /**
+     * v4.7 battery saver: up to 20 stocks in one small request (about 1 KB each), instead of one
+     * request per stock (and a ~200 KB Google page for NIFTY / BANK NIFTY). Anything missing or
+     * not fresh is left out, and fetchAll then asks NSE / Google / Yahoo for it the old way.
+     */
+    private static void batch(Collection<String> want, Map<String, Quote> out, List<String> errors) {
+        Map<String, String> code2sym = new HashMap<>();
+        List<String> codes = new ArrayList<>();
+        for (String s : want) {
+            String[] idx = INDICES.get(s);
+            String code = idx == null ? s + ".NS" : idx[1];
+            if (code == null || code2sym.containsKey(code)) continue;
+            code2sym.put(code, s);
+            codes.add(code);
+        }
+        long now = System.currentTimeMillis();
+        boolean open = Market.isOpen(now);
+        for (int i = 0; i < codes.size(); i += 20) {
+            List<String> part = codes.subList(i, Math.min(codes.size(), i + 20));
+            StringBuilder q = new StringBuilder();
+            for (String c : part) { if (q.length() > 0) q.append(','); q.append(enc(c)); }
+            try {
+                String body = get("https://query1.finance.yahoo.com/v7/finance/spark?symbols=" + q
+                        + "&range=1d&interval=1d", null, true);
+                JSONObject spark = new JSONObject(body).optJSONObject("spark");
+                JSONArray res = spark == null ? null : spark.optJSONArray("result");
+                if (res == null) continue;
+                for (int k = 0; k < res.length(); k++) {
+                    JSONObject r = res.optJSONObject(k);
+                    if (r == null) continue;
+                    String sym = code2sym.get(r.optString("symbol", ""));
+                    JSONArray rs = r.optJSONArray("response");
+                    JSONObject meta = rs == null || rs.optJSONObject(0) == null ? null : rs.optJSONObject(0).optJSONObject("meta");
+                    if (sym == null || meta == null) continue;
+                    double p = meta.optDouble("regularMarketPrice", Double.NaN);
+                    if (Double.isNaN(p) || p <= 0) continue;
+                    long t = meta.optLong("regularMarketTime", 0) * 1000L;
+                    if (open && now - t > BATCH_STALE_MS) continue;     // not fresh: ask NSE
+                    Quote qt = new Quote();
+                    qt.sym = sym;
+                    qt.price = p;
+                    qt.src = "Yahoo Finance";
+                    String[] idx = INDICES.get(sym);
+                    qt.name = idx != null ? idx[2] : meta.optString("longName", meta.optString("shortName", ""));
+                    double prev = meta.optDouble("chartPreviousClose", meta.optDouble("previousClose", 0));
+                    if (prev > 0) {
+                        qt.chg = p - prev;
+                        qt.pchg = qt.chg / prev * 100.0;
+                        qt.hasChange = true;
+                    }
+                    out.put(sym, qt);
+                }
+            } catch (Exception e) {
+                errors.add("Yahoo batch: " + e.getMessage());
+            }
+        }
+    }
+
     public static Map<String, Quote> fetchAll(Collection<String> symbols) {
         Set<String> want = new LinkedHashSet<>(symbols);
         Map<String, Quote> out = new HashMap<>();
         List<String> errors = java.util.Collections.synchronizedList(new ArrayList<>());
         if (want.isEmpty()) { lastError = ""; return out; }
-        warmNse(false);
+        batch(want, out, errors);
+        want.removeAll(out.keySet());
+        if (want.isEmpty()) { lastError = ""; return out; }
         Map<String, java.util.concurrent.Future<Quote>> jobs = new HashMap<>();
         for (String s : want) jobs.put(s, POOL.submit(() -> one(s, errors)));
         for (Map.Entry<String, java.util.concurrent.Future<Quote>> e : jobs.entrySet()) {
