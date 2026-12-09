@@ -7,6 +7,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -59,6 +60,109 @@ public final class Checker {
             if (p <= 0 || p >= target * 0.99) out.add(sym);
         }
         return out;
+    }
+
+    /** v4.8: which stocks need a price now, and when the next one will. */
+    public static final class Plan {
+        public final Set<String> due = new LinkedHashSet<>();
+        public long next = Long.MAX_VALUE;
+    }
+
+    /** Longest wait between checks of any stock while the app is closed. */
+    private static final long MAX_GAP = 5 * 60_000L;
+    /** Stocks due within this window join the current check, so they share one wake-up. */
+    private static final long JOIN_MS = 2 * 60_000L;
+
+    /** Wait for a stock this far (in %) from its next alert: 0.5% -> 1 min, 1% -> 2 min ... 2.5%+ -> 5 min. */
+    private static long gap(double distPct, long step) {
+        if (distPct <= 0) return 0;
+        long min = (long) Math.ceil(distPct / 0.5);
+        long g = Math.max(1, Math.min(5, min)) * 60_000L;
+        return Math.max(g, step);
+    }
+
+    private static void due(Map<String, Long> at, String sym, long t) {
+        Long old = at.get(sym);
+        if (old == null || t < old) at.put(sym, t);
+    }
+
+    /**
+     * Battery saver for when Wealthora is closed: each stock is checked as often as its distance
+     * from its next alert (buy alert, near-warning or sell target) needs. Stocks that already hit
+     * are checked when the repeat alert is due; paused stocks only every 5 minutes.
+     * step = the shortest gap allowed (your chosen speed, at least 1 minute).
+     */
+    public static Plan plan(Store store, long now, long step) {
+        Map<String, Long> at = new HashMap<>();
+        JSONObject quotes = store.quotes();
+        JSONObject settings = store.settings();
+        long repeatMs = Math.max(1, settings.optInt("repeatMin", 5)) * 60_000L;
+        boolean nearWarn = settings.optBoolean("nearWarn", true);
+        double nearPct = settings.optDouble("nearPct", 2);
+        JSONObject aState = store.alertState();
+        JSONObject tState = store.targetState();
+
+        JSONArray slots = store.slots();
+        for (int i = 0; i < slots.length(); i++) {
+            JSONObject s = slots.optJSONObject(i);
+            if (s == null) continue;
+            String sym = s.optString("sym", "").trim();
+            if (sym.isEmpty()) continue;
+            JSONObject q = quotes.optJSONObject(sym);
+            long last = q == null ? 0 : q.optLong("t", 0);
+            double p = q == null ? 0 : q.optDouble("price", 0);
+            due(at, sym, last + MAX_GAP);
+            double alert = s.optDouble("alert", 0);
+            if (alert <= 0) continue;
+            JSONObject st = aState.optJSONObject(sym);
+            if (st == null) st = new JSONObject();
+            if (st.optLong("pausedUntil", 0) > now) continue;
+            if (p <= 0) { due(at, sym, now); continue; }
+            if (p <= alert) {
+                long hit = st.optLong("lastHit", 0);
+                due(at, sym, hit == 0 ? now : hit + repeatMs - 5_000L);
+            } else {
+                double level = nearWarn && !st.optBoolean("nearSent", false) ? alert * (1 + nearPct / 100.0) : alert;
+                due(at, sym, last + gap((p - level) / level * 100.0, step));
+            }
+        }
+
+        JSONArray holds = store.holdings();
+        for (int i = 0; i < holds.length(); i++) {
+            JSONObject h = holds.optJSONObject(i);
+            if (h == null) continue;
+            String sym = h.optString("sym", "").trim();
+            if (sym.isEmpty()) continue;
+            JSONObject q = quotes.optJSONObject(sym);
+            long last = q == null ? 0 : q.optLong("t", 0);
+            double p = q == null ? 0 : q.optDouble("price", 0);
+            due(at, sym, last + MAX_GAP);
+            double target = h.optDouble("target", 0);
+            if (target <= 0) continue;
+            JSONObject ps = aState.optJSONObject(sym);
+            if (ps != null && ps.optLong("pausedUntil", 0) > now) continue;
+            if (p <= 0) { due(at, sym, now); continue; }
+            if (p >= target) {
+                JSONObject st = tState.optJSONObject(String.valueOf(i));
+                long hit = st == null ? 0 : st.optLong("lastHit", 0);
+                due(at, sym, hit == 0 ? now : hit + repeatMs - 5_000L);
+            } else {
+                due(at, sym, last + gap((target - p) / target * 100.0, step));
+            }
+        }
+
+        Plan pl = new Plan();
+        for (Map.Entry<String, Long> e : at.entrySet()) {
+            if (e.getValue() <= now + 5_000L) pl.due.add(e.getKey());
+            else pl.next = Math.min(pl.next, e.getValue());
+        }
+        if (!pl.due.isEmpty()) {
+            // Waking anyway: bring in everything due soon, so it doesn't need its own wake-up.
+            for (Map.Entry<String, Long> e : at.entrySet()) {
+                if (e.getValue() <= now + JOIN_MS) pl.due.add(e.getKey());
+            }
+        }
+        return pl;
     }
 
     /** only == null: every stock (plus NIFTY / BANK NIFTY). Otherwise just those symbols. */

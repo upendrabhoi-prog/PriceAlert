@@ -125,35 +125,41 @@ public class PriceService extends Service {
         try { Sheets.maybeSync(this); } catch (Exception ignored) { }
 
         if (!marketOnly || Market.isOpen(now)) {
-            // v4.7: full speed only while Wealthora itself is on screen (not just any app).
-            boolean screen = MainActivity.visible;
-            boolean full = screen || now - lastFull >= SLOW_MS - 5_000L;
-            Set<String> close = full ? null : Checker.closeSymbols(store);
-            if (full || !close.isEmpty()) {
-                // Keep the phone awake only for the check itself.
+            if (MainActivity.visible) {
+                // App on screen: every stock at your chosen speed.
                 wakeLock.acquire(90_000L);
                 try {
-                    Checker.run(this, true, close);
-                    if (full) lastFull = System.currentTimeMillis();
+                    Checker.run(this, true, null);
+                    lastFull = System.currentTimeMillis();
                 } catch (Exception ignored) {
                 } finally {
                     if (wakeLock.isHeld()) wakeLock.release();
                 }
-            }
-            long spent = System.currentTimeMillis() - now;
-            long next = Math.max(3_000L, pollMs - spent);
-            if (!MainActivity.visible) {
-                if (Checker.closeSymbols(store).isEmpty()) {
-                    // Nothing close to an alert / target: next look at the 5-minute check.
-                    next = Math.max(next, lastFull + SLOW_MS - System.currentTimeMillis());
-                } else {
-                    // A stock is close: your speed, but at most once a minute while the app is closed.
-                    next = Math.max(next, CLOSE_MS - spent);
+                long spent = System.currentTimeMillis() - now;
+                handler.postDelayed(tick, Math.max(3_000L, pollMs - spent));
+            } else {
+                // v4.8: app closed. Each stock is checked as often as its distance from its next
+                // alert needs (1-5 minutes); stocks due close together share one wake-up.
+                long step = Math.max(CLOSE_MS, pollMs);
+                Checker.Plan pl = Checker.plan(store, now, step);
+                if (!pl.due.isEmpty()) {
+                    wakeLock.acquire(90_000L);
+                    try {
+                        Checker.run(this, true, pl.due);
+                    } catch (Exception ignored) {
+                    } finally {
+                        if (wakeLock.isHeld()) wakeLock.release();
+                    }
                 }
+                long t = System.currentTimeMillis();
+                Checker.Plan after = Checker.plan(store, t, step);
+                long at = after.due.isEmpty() ? after.next : t + step;   // a failed fetch retries in a minute
+                if (at == Long.MAX_VALUE) at = t + SLOW_MS;
+                at = Math.max(at, t + CLOSE_MS - 5_000L);
                 // An exact alarm wakes the phone for the next check; it sleeps in between.
-                scheduleExact(System.currentTimeMillis() + next);
+                scheduleExact(at);
+                handler.postDelayed(tick, at - t);
             }
-            handler.postDelayed(tick, next);
         } else {
             if (wakeLock.isHeld()) wakeLock.release();
             long open = Market.nextOpen(now);

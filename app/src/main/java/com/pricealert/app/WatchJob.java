@@ -18,13 +18,18 @@ public class WatchJob extends JobService {
     public static void schedule(Context c) {
         try {
             JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
-            if (js == null || js.getPendingJob(JOB_ID) != null) return;
-            JobInfo job = new JobInfo.Builder(JOB_ID, new ComponentName(c, WatchJob.class))
-                    .setPeriodic(15 * 60_000L)
+            if (js == null) return;
+            // v4.8: every 15 minutes during market hours only; otherwise one wake-up at the next open.
+            long now = System.currentTimeMillis();
+            boolean open = Market.isOpen(now);
+            JobInfo pending = js.getPendingJob(JOB_ID);
+            if (pending != null && pending.isPeriodic() == open) return;
+            JobInfo.Builder b = new JobInfo.Builder(JOB_ID, new ComponentName(c, WatchJob.class))
                     .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                    .setPersisted(true)
-                    .build();
-            js.schedule(job);
+                    .setPersisted(true);
+            if (open) b.setPeriodic(15 * 60_000L);
+            else b.setMinimumLatency(Math.max(60_000L, Market.nextOpen(now) - now));
+            js.schedule(b.build());
         } catch (Exception ignored) { }
     }
 
@@ -40,12 +45,15 @@ public class WatchJob extends JobService {
                 long now = System.currentTimeMillis();
                 boolean marketOnly = store.settings().optBoolean("marketOnly", true);
                 boolean stale = now - store.lastFetch().optLong("t", 0) > 5 * 60_000L;
-                if (store.monitoring() && stale && (!marketOnly || Market.isOpen(now))) {
-                    Checker.run(c, true);           // service isn't running: check and alert here
+                // Only a safety net: checks here only if the main checker has stopped.
+                if (store.monitoring() && PriceService.running == null && stale
+                        && (!marketOnly || Market.isOpen(now))) {
+                    Checker.run(c, true);
                 }
             } catch (Exception ignored) {
             } finally {
                 jobFinished(params, false);
+                schedule(c);                        // switch between market-hours and overnight timing
             }
         }, "watch-job").start();
         return true;

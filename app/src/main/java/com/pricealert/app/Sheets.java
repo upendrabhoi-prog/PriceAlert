@@ -117,6 +117,9 @@ public final class Sheets {
 
     /** Called from the background loop: syncs when the chosen interval has passed. */
     public static void maybeSync(Context c) {
+        // v4.8: no automatic sheet downloads at night (11 PM - 8 AM). Tap refresh any time.
+        int h = java.time.ZonedDateTime.now(Market.IST).getHour();
+        if (h < 8 || h >= 23) return;
         Store s = Store.get(c);
         if (url(s).isEmpty()) return;
         long last = s.realised().optLong("tried", 0);
