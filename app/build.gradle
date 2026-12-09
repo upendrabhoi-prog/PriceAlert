@@ -10,8 +10,8 @@ android {
         applicationId "com.pricealert.app"
         minSdk 26
         targetSdk 36
-        versionCode 44
-        versionName "4.8"
+        versionCode 45
+        versionName "4.9"
     }
 
     // One permanent signing key (the key file itself is kept only as a GitHub secret), so every new version installs
