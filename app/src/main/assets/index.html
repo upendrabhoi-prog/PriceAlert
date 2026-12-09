@@ -755,6 +755,35 @@ body{background:transparent}
 .wrow[class*=" s"],.gix[class*=" s"],.brow.gl,.prow[class*=" s"],.rtr[class*=" s"],.ggift[class*=" s"],.wrow[class*=" s"] :not(.pc):not(.pc *):not(.dpc):not(.pp):not(.pp *):not(.pv):not(.tg):not(.tag2):not(.stag):not(.stag *):not(.cc):not(.ic):not(.fno):not(.fno *),.gix[class*=" s"] :not(.pc):not(.pc *):not(.dpc):not(.pp):not(.pp *):not(.pv):not(.tg):not(.tag2):not(.stag):not(.stag *):not(.cc):not(.ic):not(.fno):not(.fno *),.brow.gl :not(.pc):not(.pc *):not(.dpc):not(.pp):not(.pp *):not(.pv):not(.tg):not(.tag2):not(.stag):not(.stag *):not(.cc):not(.ic):not(.fno):not(.fno *),.prow[class*=" s"] :not(.pc):not(.pc *):not(.dpc):not(.pp):not(.pp *):not(.pv):not(.tg):not(.tag2):not(.stag):not(.stag *):not(.cc):not(.ic):not(.fno):not(.fno *),.rtr[class*=" s"] :not(.pc):not(.pc *):not(.dpc):not(.pp):not(.pp *):not(.pv):not(.tg):not(.tag2):not(.stag):not(.stag *):not(.cc):not(.ic):not(.fno):not(.fno *),.ggift[class*=" s"] :not(.pc):not(.pc *):not(.dpc):not(.pp):not(.pp *):not(.pv):not(.tg):not(.tag2):not(.stag):not(.stag *):not(.cc):not(.ic):not(.fno):not(.fno *){color:#0A0F1C!important}
 /* ---------- dashboard: blue border when under 2% ---------- */
 .brow.gl.bl{border:2px solid #38BDF8!important;box-shadow:0 0 0 3px rgba(56,189,248,.28),0 0 18px rgba(56,189,248,.55),inset 0 1px 0 rgba(255,255,255,.55)!important}
+/* ENTRY tab: trades still to be added from the demat statement */
+.enote{font-size:12px;color:var(--mut);line-height:1.5;margin:0 2px 12px}
+.efilt{display:flex;gap:6px;margin:0 0 12px}
+.efilt button{height:32px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--mut);font-size:12.5px;font-weight:700;padding:0 14px}
+.efilt button.on{background:#7DD3FC;border-color:#7DD3FC;color:#0A0F1C}
+.eday{font-size:12px;font-weight:700;color:var(--mut);margin:14px 2px 8px;letter-spacing:.3px}
+.elist{display:flex;flex-direction:column;gap:8px}
+.erow{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px 12px 12px 14px;border:1px solid rgba(255,255,255,.55);position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.erow::before{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0));pointer-events:none}
+.erow.b{background:linear-gradient(120deg,rgba(134,239,172,.92),rgba(134,239,172,.66));box-shadow:0 4px 14px rgba(34,197,94,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.erow.s{background:linear-gradient(120deg,rgba(252,165,165,.92),rgba(252,165,165,.66));box-shadow:0 4px 14px rgba(239,68,68,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.erow .bs{flex-shrink:0;font-size:11px;font-weight:800;border-radius:8px;padding:5px 8px;color:#fff;letter-spacing:.5px}
+.erow.b .bs{background:#15803D}.erow.s .bs{background:#B91C1C}
+.erow .nm{flex:1;min-width:0;color:#0A0F1C}
+.erow .nm b{display:block;font-size:15px}
+.erow .nm small{display:block;font-size:11.5px;font-family:var(--mono);margin-top:2px}
+.erow .nm i{display:block;font-style:normal;font-size:11px;margin-top:2px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.erow .done{flex-shrink:0;height:36px;border-radius:10px;border:1px solid rgba(10,15,28,.35);background:rgba(255,255,255,.55);color:#0A0F1C;font-weight:800;font-size:12.5px;padding:0 10px;display:flex;align-items:center;gap:5px}
+.eempty{text-align:center;color:var(--mut);font-size:13px;line-height:1.6;padding:34px 16px;border:1px dashed var(--line2);border-radius:16px}
+.eempty b{display:block;color:var(--tx);font-size:15px;margin-bottom:4px}
+.ebs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+.ebs button{height:46px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:var(--mut);font-weight:800;font-size:15px}
+.ebs button.b.on{background:#22C55E;border-color:#22C55E;color:#0A0F1C}.ebs button.s.on{background:#EF4444;border-color:#EF4444;color:#fff}
+.efld{display:block;margin-bottom:10px}
+.efld span{display:block;font-size:11.5px;color:var(--mut);margin:0 0 4px 2px}
+.efld input,.efld select{width:100%;height:44px;border-radius:12px;border:1px solid var(--line2);background:#0B1222;color:var(--tx);font-size:15px;padding:0 12px;box-sizing:border-box}
+.erow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eundo{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;background:#1E293B;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;font-size:13px}
+.eundo span{flex:1}.eundo button{height:34px;border-radius:10px;border:0;background:#7DD3FC;color:#0A0F1C;font-weight:800;padding:0 14px}
 /* v4.6 battery: glass colours stay, live blur off (it made the GPU redraw every row on every frame) */
 *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
@@ -835,7 +864,7 @@ body{background:transparent}
     <!-- ABOUT -->
     <section class="view" id="v-about">
       <div class="abt">
-        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">4.8</span> · Portfolio &amp; price alerts</small></div>
+        <div class="top"><div class="lg"><svg width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="abG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="abB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#abG)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#abB)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#abG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></div><b>Wealthora</b><small>Version <span id="abVer">4.9</span> · Portfolio &amp; price alerts</small></div>
         <div class="dev"><small>DEVELOPED BY</small><b>Prof. Upendra R. Bhoi</b><p>A personal app to track stocks, alerts and funds across all trading accounts.</p></div>
         <div class="ft"><h3>Features</h3><div class="g"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Buy &amp; target alerts</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/></svg>Portfolio by account</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/></svg>Watchlist &amp; Dashboard</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/></svg>Realised P&amp;L</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Fund growth chart</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fingerprint / PIN lock</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Backup &amp; restore</div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Battery-saving checks</div></div></div>
         <div class="inf">
@@ -854,6 +883,15 @@ body{background:transparent}
       <div class="list" id="hlist"></div>
       <button class="addmore" id="addStock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add stock</button>
       <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Enter the NSE symbol, your buy price and quantity, then tap Add. Add a target price to get a notification when the price reaches or goes above it (repeated at your "Repeat alert after" setting). These stocks make up your Portfolio and the "My stocks" section of the Watchlist.</p>
+    </section>
+
+    <!-- ENTRY -->
+    <section class="view" id="v-entry">
+      <div class="sect" style="margin-top:8px"><b>ENTRY</b><small id="entCount"></small></div>
+      <p class="enote">Note each trade when you buy or sell. Next day, add it to Wealthora from your demat statement, then tap <b>Done</b> to remove it here.</p>
+      <div class="efilt" id="entFilt"><button data-f="all" class="on">All</button><button data-f="B">Buy</button><button data-f="S">Sell</button></div>
+      <div id="entList"></div>
+      <button class="addmore" id="entAdd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add entry</button>
     </section>
 
     <!-- ALERTS -->
@@ -1000,7 +1038,7 @@ body{background:transparent}
 
       <button class="btn" id="testBtn">Send test notification</button>
       <button class="btn" id="chanBtn" style="margin-top:8px">Notification sound &amp; style settings</button>
-      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v4.8 · Prices may be delayed. Not investment advice.</p>
+      <p style="font-size:11px;color:var(--mut);text-align:center;margin:16px 8px;line-height:1.5">Wealthora v4.9 · Prices may be delayed. Not investment advice.</p>
     </section>
   </main>
 
@@ -1016,6 +1054,7 @@ body{background:transparent}
     <div class="dh"><i style="background:linear-gradient(135deg,#0B5D4B,#062A2A)"><svg width="40" height="40" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lgG2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDE68A"/></linearGradient><linearGradient id="lgB2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#A7F3D0"/></linearGradient></defs><g transform="translate(-10 -6) scale(1.2)"><path d="M30,78h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z M30,71h18a3,3 0 0 1 0,6h-18a3,3 0 0 1 0,-6z" fill="url(#lgG2)"/><path d="M52,66h8a2,2 0 0 1 2,2v16h-12v-16a2,2 0 0 1 2,-2z M66,56h8a2,2 0 0 1 2,2v26h-12v-26a2,2 0 0 1 2,-2z" fill="url(#lgB2)"/><path d="M28,62L44,48L54,55L74,34" fill="none" stroke="url(#lgG2)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,32L78,29L76,44Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/></g></svg></i><div><b>Wealthora</b><small>Manage your stocks &amp; alerts</small></div></div>
     <div class="sec">MANAGE</div>
     <button class="di" data-v="my"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 11v5M9.5 13.5h5"/></svg></span><span><b>My Stocks</b><small>Add or edit what you own</small></span></button>
+    <button class="di" data-v="entry"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M16 5h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2"/><path d="M9 12h6M9 16h4"/></svg></span><span><b>ENTRY</b><small>Trades to add from demat statement</small></span><i class="bd" id="entBadge"></i></button>
     <button class="di" data-v="alerts"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span><b>Alerts</b><small>Set buy-price alerts</small></span></button>
     <button class="di" data-v="history"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>History</b><small>Alerts &amp; targets hit</small></span><span class="bd" id="histBadge"></span></button>
     <button class="di" data-v="bio"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span><span><b>Biometric</b><small>Fingerprint or PIN app lock</small></span><span class="bd bio off" id="bioBadge">OFF</span></button>
@@ -2456,6 +2495,8 @@ body{background:transparent}
     if (view === 'port') renderPortfolio();
     if (view === 'real') { renderRealised(); renderRAdd(); }
     if (view === 'acct') renderAccount();
+    if (view === 'entry') renderEntry();
+    renderEntryBadge();
     if (view === 'bio') renderBio();
     if (view === 'news') renderNews();
     if (view === 'global') renderGlobal();
@@ -2510,7 +2551,7 @@ body{background:transparent}
     view = v;
     $('searchBox').style.display = v === 'alerts' ? 'flex' : 'none';
     closeDrawer();
-    ['dashboard', 'port', 'real', 'watch', 'acct', 'my', 'alerts', 'history', 'news', 'global', 'bio', 'about', 'settings'].forEach(function (n) {
+    ['dashboard', 'port', 'real', 'watch', 'acct', 'my', 'entry', 'alerts', 'history', 'news', 'global', 'bio', 'about', 'settings'].forEach(function (n) {
       $('v-' + n).className = 'view' + (n === v ? ' on' : '');
     });
     Array.prototype.forEach.call(document.querySelectorAll('nav.bot button'), function (b) {
@@ -2522,8 +2563,112 @@ body{background:transparent}
     window.scrollTo(0, 0);
     applyPriv();
     renderIdx();
-    if (S) { if (v === 'settings') renderSettings(); if (v === 'dashboard') renderDashboard(); if (v === 'watch') renderWatch(); if (v === 'port') renderPortfolio(); if (v === 'real') renderRealised(); if (v === 'acct') renderAccount(); if (v === 'news') { try { localStorage.setItem('newsSeen', Date.now()); } catch (e) {} renderNews(); } if (v === 'global') renderGlobal(); if (v === 'bio') renderBio(); if (v === 'about' && S.appVersion) $('abVer').textContent = S.appVersion; renderHistory(); }
+    if (S) { if (v === 'settings') renderSettings(); if (v === 'dashboard') renderDashboard(); if (v === 'watch') renderWatch(); if (v === 'port') renderPortfolio(); if (v === 'real') renderRealised(); if (v === 'acct') renderAccount(); if (v === 'entry') renderEntry(); if (v === 'news') { try { localStorage.setItem('newsSeen', Date.now()); } catch (e) {} renderNews(); } if (v === 'global') renderGlobal(); if (v === 'bio') renderBio(); if (v === 'about' && S.appVersion) $('abVer').textContent = S.appVersion; renderHistory(); }
   }
+
+  // ---------- ENTRY: trades still to be added from the demat statement ----------
+  var entF = 'all';
+  function entries() { var e = S && S.settings && S.settings.entries; return Array.isArray(e) ? e : []; }
+  function saveEntries(list) { S.settings.entries = list; A.saveSettings(JSON.stringify({ entries: list })); renderEntry(); renderEntryBadge(); }
+  function todayISO() { return new Date(Date.now() + 19800000).toISOString().slice(0, 10); }
+  function isoLabel(d) {
+    var t = todayISO(), y = new Date(Date.parse(t) - 86400000).toISOString().slice(0, 10);
+    if (d === t) return 'TODAY';
+    if (d === y) return 'YESTERDAY';
+    var p = d.split('-'); var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1] - 1];
+    return (+p[2]) + ' ' + m + ' ' + p[0];
+  }
+  function renderEntryBadge() {
+    var b = $('entBadge'); if (!b) return;
+    var n = entries().length;
+    b.textContent = n; b.style.display = n ? 'inline-block' : 'none';
+  }
+  function renderEntry() {
+    if (!$('entList')) return;
+    var all = entries(), nb = 0, ns = 0;
+    all.forEach(function (e) { if (e.t === 'S') ns++; else nb++; });
+    $('entCount').textContent = all.length ? all.length + ' pending · ' + nb + ' buy · ' + ns + ' sell' : '';
+    Array.prototype.forEach.call($('entFilt').children, function (b) { b.className = b.dataset.f === entF ? 'on' : ''; });
+    var list = all.filter(function (e) { return entF === 'all' || (e.t || 'B') === entF; });
+    if (!all.length) {
+      $('entList').innerHTML = '<div class="eempty"><b>Nothing pending</b>Tap <b style="display:inline;font-size:13px">Add entry</b> after you buy or sell a stock.</div>';
+      return;
+    }
+    if (!list.length) { $('entList').innerHTML = '<div class="eempty">No ' + (entF === 'B' ? 'buy' : 'sell') + ' entries.</div>'; return; }
+    list = list.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (b.ts || 0) - (a.ts || 0); });
+    var h = '', day = null;
+    list.forEach(function (e) {
+      if (e.date !== day) { if (day !== null) h += '</div>'; day = e.date; h += '<div class="eday">' + isoLabel(e.date) + '</div><div class="elist">'; }
+      var sell = e.t === 'S', q = +e.qty || 0, p = +e.price || 0;
+      var amt = q && p ? q + ' × ₹' + fmt(p) + ' = ₹' + fmt(q * p) : q ? q + ' shares' : p ? '@ ₹' + fmt(p) : 'Qty / price from statement';
+      h += '<div class="erow ' + (sell ? 's' : 'b') + '"><span class="bs">' + (sell ? 'SELL' : 'BUY') + '</span>' +
+        '<div class="nm"><b>' + esc(e.sym) + '</b><small>' + amt + '</small><i>' + esc(acctName(e.acct)) + (e.note ? ' · ' + esc(e.note) : '') + '</i></div>' +
+        '<button class="done" data-id="' + esc(e.id) + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Done</button></div>';
+    });
+    h += '</div>';
+    $('entList').innerHTML = h;
+    Array.prototype.forEach.call($('entList').querySelectorAll('.done'), function (b) {
+      b.onclick = function () { entryDone(b.dataset.id); };
+    });
+    Array.prototype.forEach.call($('entList').querySelectorAll('.erow'), function (r, k) {
+      r.querySelector('.nm').onclick = function () { entryForm(list[k]); };
+    });
+  }
+  var undoT;
+  function entryDone(id) {
+    var all = entries(), gone = null, at = -1;
+    all.forEach(function (e, k) { if (e.id === id) { gone = e; at = k; } });
+    if (!gone) return;
+    saveEntries(all.filter(function (e) { return e.id !== id; }));
+    var old = document.querySelector('.eundo'); if (old) old.remove();
+    var u = document.createElement('div');
+    u.className = 'eundo';
+    u.innerHTML = '<span>' + esc(gone.sym) + ' removed</span><button>Undo</button>';
+    document.body.appendChild(u);
+    u.querySelector('button').onclick = function () {
+      var now = entries().slice(); now.splice(Math.min(at, now.length), 0, gone);
+      u.remove(); saveEntries(now);
+    };
+    clearTimeout(undoT); undoT = setTimeout(function () { u.remove(); }, 5000);
+  }
+  function entryForm(e) {
+    var edit = !!e;
+    e = e || { t: 'B', sym: '', qty: '', price: '', acct: accounts()[0].id, date: todayISO(), note: '' };
+    var syms = {};
+    (S.slots || []).forEach(function (x) { if (x.sym) syms[x.sym] = 1; });
+    holdings().forEach(function (x) { if (x.sym) syms[x.sym] = 1; });
+    var m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML = '<div class="box" role="dialog" aria-label="Entry"><h3>' + (edit ? 'Edit entry' : 'Add entry') + '</h3><p>Just enough to remember it. Exact figures come from your demat statement.</p>' +
+      '<div class="ebs"><button class="b" data-t="B">BUY</button><button class="s" data-t="S">SELL</button></div>' +
+      '<label class="efld"><span>Stock (NSE symbol)</span><input id="enSym" list="enSyms" autocapitalize="characters" autocomplete="off" value="' + esc(e.sym) + '" placeholder="e.g. TCS"></label>' +
+      '<datalist id="enSyms">' + Object.keys(syms).sort().map(function (k) { return '<option value="' + esc(k) + '">'; }).join('') + '</datalist>' +
+      '<div class="erow2"><label class="efld"><span>Quantity (optional)</span><input id="enQty" type="number" inputmode="numeric" value="' + esc(e.qty) + '"></label>' +
+      '<label class="efld"><span>Price ₹ (optional)</span><input id="enPx" type="number" inputmode="decimal" step="0.05" value="' + esc(e.price) + '"></label></div>' +
+      '<div class="erow2"><label class="efld"><span>Account</span><select id="enAcct">' + accounts().map(function (a) { return '<option value="' + esc(a.id) + '"' + (a.id === e.acct ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="efld"><span>Date</span><input id="enDate" type="date" value="' + esc(e.date) + '"></label></div>' +
+      '<label class="efld"><span>Note (optional)</span><input id="enNote" value="' + esc(e.note) + '" placeholder="e.g. GTT order, partial sell"></label>' +
+      '<div class="act"><button id="enNo">Cancel</button><button class="pri" id="enYes">' + (edit ? 'Save' : 'Add') + '</button></div></div>';
+    document.body.appendChild(m);
+    var t = e.t || 'B';
+    function bs() { Array.prototype.forEach.call(m.querySelectorAll('.ebs button'), function (b) { b.className = (b.dataset.t === 'B' ? 'b' : 's') + (b.dataset.t === t ? ' on' : ''); }); }
+    bs();
+    Array.prototype.forEach.call(m.querySelectorAll('.ebs button'), function (b) { b.onclick = function () { t = b.dataset.t; bs(); }; });
+    $('enNo').onclick = function () { m.remove(); };
+    m.onclick = function (ev) { if (ev.target === m) m.remove(); };
+    $('enYes').onclick = function () {
+      var sym = $('enSym').value.trim().toUpperCase().replace(/\.NS$/, '');
+      if (!sym) { toast('Enter the stock symbol', true); return; }
+      var ne = { id: edit ? e.id : 'e' + Date.now().toString(36), t: t, sym: sym, qty: $('enQty').value ? +$('enQty').value : '', price: $('enPx').value ? +$('enPx').value : '',
+        acct: $('enAcct').value, date: $('enDate').value || todayISO(), note: $('enNote').value.trim(), ts: edit ? e.ts : Date.now() };
+      var all = entries().slice();
+      if (edit) all = all.map(function (x) { return x.id === e.id ? ne : x; }); else all.push(ne);
+      m.remove(); saveEntries(all);
+      toast(edit ? 'Entry saved' : (t === 'S' ? 'Sell' : 'Buy') + ' entry added · ' + sym);
+    };
+  }
+  $('entAdd').onclick = function () { entryForm(null); };
+  Array.prototype.forEach.call($('entFilt').children, function (b) { b.onclick = function () { entF = b.dataset.f; renderEntry(); }; });
 
   // ---------- side menu ----------
   function openDrawer() { document.body.classList.add('dopen'); }
